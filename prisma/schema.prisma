@@ -1,0 +1,306 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN
+  BRAND
+  INFLUENCER
+}
+
+enum Platform {
+  INSTAGRAM
+  TIKTOK
+  YOUTUBE
+  TWITTER
+  FACEBOOK
+  LINKEDIN
+  SNAPCHAT
+}
+
+enum CampaignStatus {
+  DRAFT
+  ACTIVE
+  COMPLETED
+  CANCELLED
+}
+
+enum DeliverableStatus {
+  PENDING
+  SUBMITTED
+  APPROVED
+  REVISION_REQUESTED
+  REJECTED
+}
+
+enum InvoiceStatus {
+  DRAFT
+  SENT
+  PAID
+  OVERDUE
+  CANCELLED
+}
+
+enum PaymentStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  REFUNDED
+}
+
+model User {
+  id            String    @id @default(uuid())
+  email         String    @unique
+  name          String?
+  password      String?
+  role          UserRole  @default(BRAND)
+  image         String?
+  emailVerified DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  accounts      Account[]
+  sessions      Session[]
+  brand         Brand?
+  influencer    Influencer?
+}
+
+model Account {
+  id                String  @id @default(uuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(uuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Brand {
+  id          String   @id @default(uuid())
+  userId      String   @unique
+  companyName String
+  website     String?
+  industry    String?
+  contactName String?
+  phone       String?
+  address     String?
+  logo        String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  campaigns   Campaign[]
+  invoices    Invoice[]
+}
+
+model Influencer {
+  id              String   @id @default(uuid())
+  userId          String   @unique
+  stageName       String
+  realName        String?
+  email           String?
+  phone           String?
+  bio             String?  @db.Text
+  location        String?
+  profileImage    String?
+  headline        String?  @db.Text
+  categories      String[]
+  minRate         Decimal? @db.Decimal
+  maxRate         Decimal? @db.Decimal
+  availability    Boolean  @default(true)
+  totalFollowers  Int      @default(0)
+  avgEngagement   Decimal? @db.Decimal
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  user            User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  platforms       InfluencerPlatform[]
+  mediaKitItems   MediaKitItem[]
+  campaignDeliverables CampaignDeliverable[]
+  payouts         Payout[]
+}
+model InfluencerPlatform {
+  id        String   @id @default(uuid())
+  influencerId String
+  platform  Platform
+  handle    String
+  url       String?
+  followers Int      @default(0)
+  engagementRate Decimal? @db.Decimal
+  isPrimary Boolean  @default(false)
+
+  influencer Influencer @relation(fields: [influencerId], references: [id], onDelete: Cascade)
+
+  @@index([influencerId])
+}
+
+model MediaKitItem {
+  id          String   @id @default(uuid())
+  influencerId String
+  title       String
+  type        String
+  url         String
+  description String? @db.Text
+  createdAt   DateTime @default(now())
+
+  influencer Influencer @relation(fields: [influencerId], references: [id], onDelete: Cascade)
+
+  @@index([influencerId])
+}
+
+model Campaign {
+  id          String     @id @default(uuid())
+  brandId     String
+  title       String
+  description String?    @db.Text
+  brief       String?    @db.Text
+  status      CampaignStatus @default(DRAFT)
+  budget      Decimal    @db.Decimal
+  currency    String     @default("USD")
+  startDate   DateTime?
+  endDate     DateTime?
+  deliverablesDue DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  brand       Brand      @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  deliverables CampaignDeliverable[]
+  invoices    Invoice[]
+}
+
+model CampaignDeliverable {
+  id            String              @id @default(uuid())
+  campaignId    String
+  influencerId  String
+  platform      Platform
+  type          String
+  description   String?             @db.Text
+  dueDate       DateTime?
+  status        DeliverableStatus   @default(PENDING)
+  submissionUrl String?
+  submissionNote String?           @db.Text
+  approvedAt    DateTime?
+  feedback      String?             @db.Text
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  campaign      Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  influencer    Influencer @relation(fields: [influencerId], references: [id], onDelete: Cascade)
+
+  @@index([campaignId])
+  @@index([influencerId])
+}
+
+model Invoice {
+  id          String     @id @default(uuid())
+  brandId     String
+  campaignId  String?
+  invoiceNumber String @unique
+  status      InvoiceStatus @default(DRAFT)
+  subtotal    Decimal    @db.Decimal
+  tax         Decimal    @db.Decimal @default(0)
+  total       Decimal    @db.Decimal
+  currency    String     @default("USD")
+  issuedAt    DateTime?
+  dueDate     DateTime?
+  paidAt      DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  brand       Brand @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  campaign    Campaign? @relation(fields: [campaignId], references: [id], onDelete: SetNull)
+  lineItems   InvoiceLineItem[]
+  payments    Payment[]
+}
+
+model InvoiceLineItem {
+  id          String   @id @default(uuid())
+  invoiceId   String
+  description String
+  quantity    Int      @default(1)
+  unitPrice   Decimal  @db.Decimal
+  amount      Decimal  @db.Decimal
+
+  invoice Invoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+
+  @@index([invoiceId])
+}
+
+model Payment {
+  id          String   @id @default(uuid())
+  invoiceId   String
+  amount      Decimal  @db.Decimal
+  currency    String   @default("USD")
+  status      PaymentStatus @default(PENDING)
+  stripePaymentIntentId String?
+  stripeReceiptUrl String?
+  paidAt      DateTime?
+  createdAt   DateTime @default(now())
+
+  invoice Invoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+
+  @@index([invoiceId])
+}
+
+model Payout {
+  id          String   @id @default(uuid())
+  influencerId String
+  amount      Decimal  @db.Decimal
+  currency    String   @default("USD")
+  status      PaymentStatus @default(PENDING)
+  paidAt      DateTime?
+  createdAt   DateTime @default(now())
+
+  influencer Influencer @relation(fields: [influencerId], references: [id], onDelete: Cascade)
+
+  @@index([influencerId])
+}
+
+model Commission {
+  id          String   @id @default(uuid())
+  influencerId String
+  campaignId  String?
+  amount      Decimal  @db.Decimal
+  rate        Decimal  @db.Decimal
+  createdAt   DateTime @default(now())
+
+  influencer Influencer @relation(fields: [influencerId], references: [id], onDelete: Cascade)
+  campaign    Campaign? @relation(fields: [campaignId], references: [id], onDelete: SetNull)
+
+  @@index([influencerId])
+}
+
+model AuditLog {
+  id        String   @id @default(uuid())
+  userId    String?
+  action    String
+  entity    String
+  entityId  String?
+  metadata  String? @db.Text
+  createdAt DateTime @default(now())
+}
