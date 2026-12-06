@@ -13,7 +13,8 @@ export function ArtistCard({ artist }: { artist: DemoArtist }) {
         </Badge>
       </div>
 
-      <Link href={`/roster/${artist.id}`} className="relative block aspect-[4/5] overflow-hidden border-b border-white/15 bg-gradient-to-br from-white/[0.07] to-transparent">
+      <Link href={`/roster/${artist.id}`} className="relative block aspect-[4/5] overflow-hidden border-b border-white/15 bg-white/[0.02]">
+        <span className="pointer-events-none absolute inset-0 gz-grid-lines opacity-60" aria-hidden="true" />
         <span
           className="pointer-events-none absolute inset-0 bg-grain opacity-[0.1] mix-blend-screen"
           aria-hidden="true"

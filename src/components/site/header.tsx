@@ -29,7 +29,7 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <header className="sticky top-0 z-50 border-b border-white/15 bg-void/95 backdrop-blur-sm">
+      <header className="sticky top-0 z-50 border-b border-white/15 bg-void">
         <div className="gz-container flex h-16 items-center justify-between gap-6">
           <Logo />
 
