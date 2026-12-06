@@ -57,6 +57,12 @@ source of truth and do not invent product facts:
   `/brands/dashboard`, `/influencer/dashboard`, `/admin`.
 - **Commercial rules**: creators free; 20% commission charged to the brand; 30-day creator payouts;
   plans £0 / £499 / £1,499. All sourced from `src/lib/site.ts`.
+- **Discovery engine** (`src/lib/discovery/`): Instagram creator discovery for India. Factual
+  filters exclude; keywords only rank. Scores are explainable 100-point breakdowns normalised
+  over components that had data, compared against niche × follower-bracket peers. Missing
+  metrics are null and excluded, never zero. Only the sample dataset adapter is operational;
+  the others declare requirements and stay `not_configured`. Never describe sample records as
+  live Instagram data.
 - **Discovery features**: shortlists persist in `localStorage` (no account, no DB) and the
   planner prices a creator mix from the rate cards plus 20% brand-side commission. Both are
   demo-mode by design — do not describe them as saved to an account.
