@@ -73,6 +73,8 @@ export const campaignBriefSchema = z.object({
   objective: z.string().max(60).optional().or(z.literal('')),
   niche: z.string().max(60).optional().or(z.literal('')),
   creator: z.string().max(60).optional().or(z.literal('')),
+  creators: z.string().max(2000).optional().or(z.literal('')),
+  estimate: z.string().max(40).optional().or(z.literal('')),
   consent: z.union([z.boolean(), z.literal('on')]).optional(),
 });
 

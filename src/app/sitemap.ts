@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/services', priority: 0.9, changeFrequency: 'monthly' },
     { path: '/pricing', priority: 0.9, changeFrequency: 'monthly' },
     { path: '/brief', priority: 0.9, changeFrequency: 'monthly' },
+    { path: '/planner', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/for-brands', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/for-creators', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/creators/apply', priority: 0.7, changeFrequency: 'monthly' },

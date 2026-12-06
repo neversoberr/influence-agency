@@ -8,12 +8,36 @@ import { formatDate, formatMoney } from '@/lib/utils';
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Campaigns', robots: { index: false, follow: false } };
 
+type CampaignRecord = {
+  id: string;
+  title: string;
+  description: string | null;
+  status: string;
+  budget: unknown;
+  startDate: Date | null;
+};
+
 const nav = [
   { href: '/brands/dashboard', label: 'Overview' },
   { href: '/brands/dashboard/campaigns', label: 'Campaigns' },
   { href: '/brands/dashboard/deliverables', label: 'Deliverables' },
   { href: '/brands/dashboard/invoices', label: 'Invoices' },
+  { href: '/shortlist', label: 'Shortlist' },
+  { href: '/planner', label: 'Planner' },
 ];
+
+type CampaignRow = {
+  id: string;
+  code: string;
+  title: string;
+  channel: string;
+  status: string;
+  budget: number;
+  date: string;
+  creators: string[];
+  deliverables: number;
+  completed: number;
+};
 
 export default async function CampaignsPage() {
   const user = await getSessionUser();
@@ -28,9 +52,9 @@ export default async function CampaignsPage() {
   );
 
   const isDemo = !hasDatabase || !campaigns;
-  const rows = isDemo
-    ? demoCampaigns.map((c) => ({ ...c }))
-    : campaigns!.map((c) => ({
+  const rows: CampaignRow[] = isDemo
+    ? demoCampaigns.map((c) => ({ ...c, date: c.date }))
+    : (campaigns as unknown as CampaignRecord[]).map((c) => ({
         id: c.id,
         code: c.id.slice(0, 8).toUpperCase(),
         title: c.title,

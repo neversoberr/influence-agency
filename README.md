@@ -44,6 +44,10 @@ Component classes live in `src/app/globals.css` (`.gz-container`, `.gz-section`,
 |---|---|---|
 | Marketing site | `/`, `/about`, `/services`, `/pricing`, `/for-brands`, `/for-creators`, `/faq`, `/contact` | Statically rendered, JSON-LD on every page |
 | Roster + SEO | `/creators`, `/creators/[id]`, `/niches/[niche]`, `/platforms/[platform]` | 12 creators, 12 niche pages, 7 platform pages |
+| Discovery | `/creators` filters, quick-view drawer, comparison tray | Filter by niche, platform, rate and audience; shortlist and compare without an account |
+| Shortlist | `/shortlist` | Named lists, per-creator notes, indicative cost, markdown export, one-click brief |
+| Planner | `/planner` | Creator mix + deliverables + usage → live budget with commission and CPM |
+| Discovery | `/discovery`, `/discovery/brief`, `/discovery/creators/[id]`, `/discovery/compare`, `/discovery/sources` | Instagram creator search for India: factual filters, explainable 100-point ranking, verification levels, freshness, source register |
 | Lead capture | `/brief`, `/creators/apply`, `/creators/join`, `/register` | zod-validated, persisted and/or forwarded to `LEADS_WEBHOOK_URL` |
 | Editorial | `/resources`, `/resources/[slug]` | 6 long-form playbook entries |
 | Legal | `/legal/[slug]` | Terms, privacy, cookies, creator terms, disclosure |
@@ -51,6 +55,36 @@ Component classes live in `src/app/globals.css` (`.gz-container`, `.gz-section`,
 | Creator workspace | `/influencer/dashboard` (+ `deliverables`, `payouts`) | Campaigns, assets owed, payout ledger |
 | Admin | `/admin` | Briefs, applications, finance |
 | Machine-readable | `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest`, `/api/health`, `/api/briefs`, `/api/creators/apply` | |
+
+### Shortlists and the planner
+
+Both are **client-side demo features**: the shortlist lives in `localStorage`
+(`gz.shortlists.v1`) so a brand can build, annotate, compare and export a list with no
+account and no database. `/shortlist` is `noindex`. The planner (`src/lib/estimate.ts`)
+derives every figure from the roster rate cards — mid-point fee per creator, +30% per extra
+asset, 60% for an integration, 15% for paid usage, 25% for perpetual — then adds the 20%
+commission charged to the brand. Labels say *indicative* everywhere because rates are always
+negotiated in writing.
+
+### Discovery engine
+
+`src/lib/discovery/` implements Instagram creator discovery: brief parsing (natural language
+included), provider adapters, content relevance, peer-relative scoring, verification levels and
+freshness. **Only the bundled sample dataset adapter is operational** — Meta Creator
+Marketplace, approved providers, creator-authorised connections and self-registration are
+declared with their access requirements and refuse to run until configured. Every discovery
+screen labels its data as illustrative.
+
+```bash
+curl -s -X POST localhost:3000/api/v1/discovery/instagram/search \
+  -H 'content-type: application/json' \
+  -d '{"campaign":{"country":"IN","niches":["Fashion"],"followers":{"min":50000,"max":100000}}}'
+```
+
+Design docs: [`docs/discovery-architecture.md`](docs/discovery-architecture.md),
+[`docs/discovery-database.md`](docs/discovery-database.md),
+[`docs/discovery-api.md`](docs/discovery-api.md),
+[`docs/discovery-permissions.md`](docs/discovery-permissions.md).
 
 ### Commercial rules (single source of truth: `src/lib/site.ts`)
 
@@ -79,7 +113,8 @@ npm run dev
 
 ### Demo mode
 
-Without `DATABASE_URL` the site still runs. Workspaces render illustrative records from
+Without `DATABASE_URL` the site still runs. `src/lib/db.ts` never constructs a Prisma client
+unless `DATABASE_URL` is set, so an ungenerated client cannot take a preview down. Workspaces render illustrative records from
 `src/lib/demo.ts` behind a **demo data** banner, and `src/middleware.ts` leaves workspace routes
 open so they can be explored. The booking and application APIs validate, forward to
 `LEADS_WEBHOOK_URL` if set, and return `{ ok: true, persisted: false }`. Set `DATABASE_URL` and the
@@ -125,12 +160,17 @@ src/
   app/                    routes (marketing, creators, workspaces, APIs)
   components/
     site/                 header, footer, logo, marquee, breadcrumb
-    creators/             creator card, roster filters
+    creators/             creator card, filters, quick view, compare tray
+    shortlist/            shortlist store provider, toggle, board
+    planner/              live budget builder
+    discovery/            results table, compare table, score and provenance components
     forms/                brief, application, register
     dashboard/            workspace shell, stats, status chips
     ui/                   button, badge, card, input, table, form
     seo/                  JSON-LD injector
-  lib/                    site copy, roster, articles, legal, demo, seo, db, auth, validations
+  lib/                    site copy, roster, articles, legal, demo, seo, db, auth, validations,
+                          shortlist store, fee estimator, discovery engine
+docs/                   discovery architecture, database, API and permissions
 prisma/                   schema + seed
 .agents/skills, .claude/skills   vendored marketing-skills library
 ```

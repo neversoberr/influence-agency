@@ -1,10 +1,11 @@
 'use client';
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Input, Select, Textarea, Label } from '@/components/ui/input';
+import { useShortlist } from '@/components/shortlist/shortlist-provider';
 
 type Props = {
   creators: { id: string; name: string }[];
@@ -23,8 +24,20 @@ const objectives = ['Awareness', 'Consideration', 'Conversion', 'Content supply'
 
 export function BriefForm({ creators, niches }: Props) {
   const searchParams = useSearchParams();
+  const shortlist = useShortlist();
   const presetCreator = searchParams.get('creator') ?? '';
   const presetNiche = searchParams.get('niche') ?? '';
+  const presetBudget = searchParams.get('budget') ?? '';
+  const presetEstimate = searchParams.get('estimate') ?? '';
+  const [attached, setAttached] = useState<string[]>(
+    (searchParams.get('creators') ?? '').split(',').filter(Boolean).slice(0, 24)
+  );
+
+  const nameById = useMemo(
+    () => new Map(creators.map((c) => [c.id, c.name])),
+    [creators]
+  );
+  const attachedNames = attached.map((id) => nameById.get(id) ?? id);
 
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [error, setError] = useState<string | null>(null);
@@ -32,7 +45,20 @@ export function BriefForm({ creators, niches }: Props) {
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
-    const data = Object.fromEntries(new FormData(form).entries());
+    const data: Record<string, string> = Object.fromEntries(
+      new FormData(form).entries()
+    ) as Record<string, string>;
+    if (attached.length > 0) {
+      data.creators = attachedNames.join(', ');
+      data.creator = data.creator || attached[0];
+      if (!data.message.includes(attachedNames[0])) {
+        data.message = `${data.message}\n\nShortlisted creators: ${attachedNames.join(', ')}.`;
+      }
+    }
+    if (presetEstimate) {
+      data.estimate = presetEstimate;
+      data.message = `${data.message}\n\nIndicative estimate from the planner: ${presetEstimate}.`;
+    }
     setStatus('loading');
     setError(null);
 
@@ -79,6 +105,49 @@ export function BriefForm({ creators, niches }: Props) {
 
   return (
     <form onSubmit={onSubmit} className="space-y-4" aria-describedby={error ? 'form-error' : undefined}>
+      {(attached.length > 0 || presetEstimate) && (
+        <div className="border border-acid/60 bg-acid/[0.06] p-3">
+          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-acid">
+            GZ_ATTACHED{attached.length > 0 ? ` / ${String(attached.length).padStart(2, '0')} CREATORS` : ''}
+          </p>
+          {attached.length > 0 && (
+            <ul className="mt-2 flex flex-wrap gap-1.5">
+              {attached.map((id) => (
+                <li key={id}>
+                  <button
+                    type="button"
+                    onClick={() => setAttached((list) => list.filter((x) => x !== id))}
+                    className="group flex items-center gap-1.5 border border-white/25 px-2 py-1 font-mono text-[9px] uppercase tracking-[0.1em] text-industrial transition-colors hover:border-red-400 hover:text-red-400"
+                    aria-label={`Detach ${nameById.get(id) ?? id}`}
+                  >
+                    {nameById.get(id) ?? id}
+                    <span aria-hidden="true" className="text-concrete group-hover:text-red-400">✕</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+          {presetEstimate && (
+            <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.1em] text-concrete">
+              INDICATIVE ESTIMATE: {presetEstimate}
+            </p>
+          )}
+          <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.1em] text-concrete">
+            SENT WITH THE BRIEF · REMOVE ANY YOU DO NOT WANT QUOTED
+          </p>
+        </div>
+      )}
+
+      {shortlist.ready && shortlist.count > 0 && attached.length === 0 && (
+        <button
+          type="button"
+          onClick={() => setAttached(shortlist.ids.slice(0, 24))}
+          className="flex w-full items-center justify-between border border-white/25 px-3 py-2.5 text-left font-mono text-[10px] uppercase tracking-[0.12em] text-industrial transition-colors hover:border-acid hover:text-acid"
+        >
+          <span>Attach my shortlist ({shortlist.count})</span>
+          <span aria-hidden="true">+</span>
+        </button>
+      )}
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <Label htmlFor="name">Your name *</Label>
@@ -117,7 +186,7 @@ export function BriefForm({ creators, niches }: Props) {
         </div>
         <div>
           <Label htmlFor="budget">Budget *</Label>
-          <Select id="budget" name="budget" required defaultValue="">
+          <Select id="budget" name="budget" required defaultValue={presetBudget}>
             <option value="" disabled>
               SELECT A RANGE
             </option>

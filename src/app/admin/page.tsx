@@ -16,6 +16,18 @@ const nav = [
   { href: '/admin#finance', label: 'Finance' },
 ];
 
+type BriefRow = {
+  id: string;
+  name: string;
+  email: string;
+  company: string | null;
+  budgetMin: number | null;
+  budgetMax: number | null;
+  platforms: string[];
+  status: string;
+  createdAt: Date;
+};
+
 export default async function AdminPage() {
   const user = await getSessionUser();
 
@@ -43,7 +55,7 @@ export default async function AdminPage() {
   }, null);
 
   const requests = await safeQuery(async () => {
-    const rows = await prisma.brief.findMany({ orderBy: { createdAt: 'desc' }, take: 10 });
+    const rows = (await prisma.brief.findMany({ orderBy: { createdAt: 'desc' }, take: 10 })) as BriefRow[];
     return rows.map((b) => ({
       id: b.id,
       code: `GZ_R${b.id.slice(0, 3).toUpperCase()}`,
@@ -59,7 +71,19 @@ export default async function AdminPage() {
   }, null);
 
   const isDemo = !stats;
-  const requestRows = requests ?? demoBriefs.map((r) => ({ ...r, budgetMin: r.budget, budgetMax: 0 }));
+  type BriefRowView = {
+    id: string;
+    code: string;
+    name: string;
+    email: string;
+    company: string;
+    budgetMin: number;
+    budgetMax: number;
+    status: string;
+    createdAt: string;
+  };
+  const requestRows: BriefRowView[] =
+    requests ?? demoBriefs.map((r) => ({ ...r, budgetMin: r.budget, budgetMax: 0 }));
   const invoiceRows = demoInvoices;
   const bookingRows = demoCampaigns;
 

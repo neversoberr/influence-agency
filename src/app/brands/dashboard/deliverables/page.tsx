@@ -7,11 +7,23 @@ import { formatDate } from '@/lib/utils';
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Deliverables', robots: { index: false, follow: false } };
 
+type DeliverableRecord = {
+  id: string;
+  platform: string;
+  type: string;
+  status: string;
+  dueDate: Date | null;
+  campaign: { title: string } | null;
+  influencer: { stageName: string } | null;
+};
+
 const nav = [
   { href: '/brands/dashboard', label: 'Overview' },
   { href: '/brands/dashboard/campaigns', label: 'Bookings' },
   { href: '/brands/dashboard/deliverables', label: 'Deliverables' },
   { href: '/brands/dashboard/invoices', label: 'Invoices' },
+  { href: '/shortlist', label: 'Shortlist' },
+  { href: '/planner', label: 'Planner' },
 ];
 
 export default async function ClientDeliverablesPage() {
@@ -21,11 +33,11 @@ export default async function ClientDeliverablesPage() {
     async () => {
       const brand = await prisma.brand.findUnique({ where: { userId: user?.id ?? '' } });
       if (!brand) return null;
-      return prisma.campaignDeliverable.findMany({
+      return (await prisma.campaignDeliverable.findMany({
         where: { campaign: { brandId: brand.id } },
         include: { campaign: true, influencer: true },
         orderBy: { dueDate: 'asc' },
-      });
+      })) as unknown as DeliverableRecord[];
     },
     null
   );

@@ -8,11 +8,24 @@ import { commission, site } from '@/lib/site';
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Invoices', robots: { index: false, follow: false } };
 
+type InvoiceRecord = {
+  id: string;
+  invoiceNumber: string;
+  status: string;
+  subtotal: unknown;
+  total: unknown;
+  tax: unknown;
+  dueDate: Date | null;
+  campaign: { title: string } | null;
+};
+
 const nav = [
   { href: '/brands/dashboard', label: 'Overview' },
   { href: '/brands/dashboard/campaigns', label: 'Bookings' },
   { href: '/brands/dashboard/deliverables', label: 'Deliverables' },
   { href: '/brands/dashboard/invoices', label: 'Invoices' },
+  { href: '/shortlist', label: 'Shortlist' },
+  { href: '/planner', label: 'Planner' },
 ];
 
 export default async function ClientInvoicesPage() {
@@ -22,11 +35,11 @@ export default async function ClientInvoicesPage() {
     async () => {
       const brand = await prisma.brand.findUnique({ where: { userId: user?.id ?? '' } });
       if (!brand) return null;
-      return prisma.invoice.findMany({
+      return (await prisma.invoice.findMany({
         where: { brandId: brand.id },
         include: { campaign: true },
         orderBy: { createdAt: 'desc' },
-      });
+      })) as unknown as InvoiceRecord[];
     },
     null
   );
