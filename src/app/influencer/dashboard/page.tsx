@@ -9,6 +9,12 @@ import { creatorPlan } from '@/lib/site';
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Creator workspace', robots: { index: false, follow: false } };
 
+type CreatorRecord = {
+  stageName: string;
+  platforms: { platform: string; followers: number; engagementRate: unknown }[];
+  payouts: { id: string; amount: unknown; status: string; paidAt: Date | null }[];
+};
+
 const nav = [
   { href: '/influencer/dashboard', label: 'Overview' },
   { href: '/influencer/dashboard/deliverables', label: 'Deliverables' },
@@ -24,7 +30,7 @@ export default async function CreatorDashboardPage() {
         where: { userId: user?.id ?? '' },
         include: { payouts: true, platforms: true },
       });
-      return influencer;
+      return influencer as unknown as CreatorRecord | null;
     },
     null
   );

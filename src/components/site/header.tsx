@@ -5,11 +5,13 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { Logo } from '@/components/site/logo';
 import { nav, site } from '@/lib/site';
+import { useShortlist } from '@/components/shortlist/shortlist-provider';
 import { cn } from '@/lib/utils';
 
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const shortlist = useShortlist();
 
   useEffect(() => setOpen(false), [pathname]);
 
@@ -19,7 +21,7 @@ export function SiteHeader() {
       <div className="border-b border-white/15 bg-void">
         <div className="gz-container flex h-8 items-center justify-between gap-4">
           <p className="gz-label truncate">
-            {site.registered} <span className="mx-2 text-acid">/</span> BOOKINGS OPEN{' '}
+            {site.registered} <span className="mx-2 text-acid">/</span> BRIEFS OPEN{' '}
             <span className="mx-2 text-acid">/</span> EU + UK
           </p>
           <p className="gz-label hidden shrink-0 items-center gap-2 sm:flex">
@@ -54,6 +56,17 @@ export function SiteHeader() {
           </nav>
 
           <div className="hidden items-center gap-3 lg:flex">
+            <Link
+              href="/shortlist"
+              className="group flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-industrial transition-colors hover:text-acid"
+            >
+              Shortlist
+              {shortlist.ready && shortlist.count > 0 && (
+                <span className="flex h-4 min-w-4 items-center justify-center bg-acid px-1 font-mono text-[9px] tabular-nums text-void">
+                  {shortlist.count}
+                </span>
+              )}
+            </Link>
             <Link
               href="/login"
               className="font-mono text-[11px] uppercase tracking-[0.16em] text-industrial transition-colors hover:text-offwhite"
@@ -98,7 +111,14 @@ export function SiteHeader() {
                 <span aria-hidden="true">↗</span>
               </Link>
             ))}
-            <div className="flex gap-2 py-4">
+            <Link
+              href="/shortlist"
+              className="flex items-center justify-between py-3 font-mono text-[12px] uppercase tracking-[0.16em] text-industrial hover:text-acid"
+            >
+              Shortlist{shortlist.ready && shortlist.count > 0 ? ` (${shortlist.count})` : ''}
+              <span aria-hidden="true">↗</span>
+            </Link>
+            <div className="flex gap-2 pb-4 pt-2">
               <Link
                 href="/login"
                 className="flex-1 border border-white/25 py-3 text-center font-mono text-[11px] uppercase tracking-[0.16em] text-industrial"

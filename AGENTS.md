@@ -52,11 +52,14 @@ source of truth and do not invent product facts:
   gaming, travel, parenting, money & finance, sustainability, entertainment.
 - **Channels modelled**: Instagram, TikTok, YouTube, Twitch, Pinterest, LinkedIn, X.
 - **Domain objects**: `User`, `Brand`, `Influencer`, `Campaign`, `Deliverable`, `Invoice`, `Payment`, `Payout`.
-- **Surfaces**: `/` (marketing), `/creators`, `/creators/[id]`, `/niches/[niche]`,
+- **Surfaces**: `/` (marketing), `/planner` (budget builder), `/shortlist` (client-side), `/creators`, `/creators/[id]`, `/niches/[niche]`,
   `/platforms/[platform]`, `/brief`, `/creators/apply`, `/for-brands`, `/for-creators`,
   `/brands/dashboard`, `/influencer/dashboard`, `/admin`.
 - **Commercial rules**: creators free; 20% commission charged to the brand; 30-day creator payouts;
   plans £0 / £499 / £1,499. All sourced from `src/lib/site.ts`.
+- **Discovery features**: shortlists persist in `localStorage` (no account, no DB) and the
+  planner prices a creator mix from the rate cards plus 20% brand-side commission. Both are
+  demo-mode by design — do not describe them as saved to an account.
 - **Design language**: void/acid/concrete/industrial/offwhite tokens, square corners, monospace
   metadata, 150ms transitions, 28s marquee. See `README.md` and `src/app/globals.css`.
 

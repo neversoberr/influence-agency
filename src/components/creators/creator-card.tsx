@@ -1,9 +1,11 @@
 import Link from 'next/link';
 import { Badge } from '@/components/ui/badge';
+import { ShortlistToggle } from '@/components/shortlist/shortlist-toggle';
 import { formatCount, formatMoney } from '@/lib/utils';
+import { baseFeeFor } from '@/lib/estimate';
 import type { DemoCreator } from '@/lib/roster';
 
-export function CreatorCard({ creator }: { creator: DemoCreator }) {
+export function CreatorCard({ creator, shortlist = false }: { creator: DemoCreator; shortlist?: boolean }) {
   return (
     <article className="group relative flex h-full flex-col border border-white/15 bg-void transition-colors duration-fast hover:border-acid/60">
       <div className="flex items-center justify-between border-b border-white/15 px-4 py-2.5">
@@ -50,21 +52,32 @@ export function CreatorCard({ creator }: { creator: DemoCreator }) {
           ))}
         </div>
 
-        <div className="mt-auto flex items-end justify-between border-t border-white/15 pt-3">
+        <div className="mt-auto flex items-end justify-between gap-3 border-t border-white/15 pt-3">
           <div>
             <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-concrete">RATE / POST</p>
             <p className="mt-1 font-mono text-[11px] tracking-[0.04em] text-offwhite">
               {formatMoney(creator.rateMin)}–{formatMoney(creator.rateMax)}
             </p>
           </div>
-          <Link
-            href={`/creators/${creator.id}`}
-            aria-label={`View ${creator.name}`}
-            className="flex h-8 w-8 items-center justify-center border border-white/20 font-mono text-xs text-acid transition-colors duration-fast hover:border-acid hover:bg-acid hover:text-void"
-          >
-            ↗
-          </Link>
+          <div className="flex items-center gap-2">
+            {shortlist && (
+              <ShortlistToggle creatorId={creator.id} creatorName={creator.name} />
+            )}
+            <Link
+              href={`/creators/${creator.id}`}
+              aria-label={`View ${creator.name}`}
+              className="flex h-8 w-8 items-center justify-center border border-white/20 font-mono text-xs text-acid transition-colors duration-fast hover:border-acid hover:bg-acid hover:text-void"
+            >
+              ↗
+            </Link>
+          </div>
         </div>
+
+        {shortlist && (
+          <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.12em] text-concrete">
+            INDICATIVE FROM {formatMoney(baseFeeFor(creator))} · USAGE EXTRA
+          </p>
+        )}
       </div>
     </article>
   );

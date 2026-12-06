@@ -7,6 +7,15 @@ import { formatDate } from '@/lib/utils';
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'My deliverables', robots: { index: false, follow: false } };
 
+type DeliverableRecord = {
+  id: string;
+  platform: string;
+  type: string;
+  status: string;
+  dueDate: Date | null;
+  campaign: { title: string } | null;
+};
+
 const nav = [
   { href: '/influencer/dashboard', label: 'Overview' },
   { href: '/influencer/dashboard/deliverables', label: 'Deliverables' },
@@ -20,11 +29,11 @@ export default async function CreatorDeliverablesPage() {
     async () => {
       const influencer = await prisma.influencer.findUnique({ where: { userId: user?.id ?? '' } });
       if (!influencer) return null;
-      return prisma.campaignDeliverable.findMany({
+      return (await prisma.campaignDeliverable.findMany({
         where: { influencerId: influencer.id },
         include: { campaign: true },
         orderBy: { dueDate: 'asc' },
-      });
+      })) as unknown as DeliverableRecord[];
     },
     null
   );

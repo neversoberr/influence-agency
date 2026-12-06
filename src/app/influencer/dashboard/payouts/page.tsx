@@ -8,6 +8,8 @@ import { commission } from '@/lib/site';
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Payouts', robots: { index: false, follow: false } };
 
+type PayoutRecord = { id: string; amount: unknown; status: string; paidAt: Date | null };
+
 const nav = [
   { href: '/influencer/dashboard', label: 'Overview' },
   { href: '/influencer/dashboard/deliverables', label: 'Deliverables' },
@@ -23,7 +25,7 @@ export default async function CreatorPayoutsPage() {
         where: { userId: user?.id ?? '' },
         include: { payouts: { orderBy: { createdAt: 'desc' } } },
       });
-      return influencer?.payouts ?? null;
+      return (influencer?.payouts ?? null) as unknown as PayoutRecord[] | null;
     },
     null
   );

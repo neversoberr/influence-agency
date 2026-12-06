@@ -4,6 +4,7 @@ import { SiteHeader } from '@/components/site/header';
 import { SiteFooter } from '@/components/site/footer';
 import { Marquee } from '@/components/site/marquee';
 import { RosterFilters } from '@/components/creators/roster-filters';
+import { CompareTray } from '@/components/creators/compare-tray';
 import { demoCreators, rosterNiches, rosterPlatforms } from '@/lib/roster';
 import { BreadcrumbTrail } from '@/components/site/breadcrumb';
 import { breadcrumbSchema, pageMetadata } from '@/lib/seo';
@@ -36,22 +37,31 @@ export default function CreatorsPage() {
                 </h1>
                 <p className="mt-4 max-w-xl text-sm leading-relaxed text-industrial sm:text-base">
                   Every creator here has been vetted for audience authenticity, content quality and
-                  reliability. Filter by niche, platform and audience — or send a brief and we will
-                  shortlist.
+                  reliability. Filter by niche, platform, rate and audience, add creators to a
+                  shortlist, compare them side by side — or send a brief and we will do it for you.
                 </p>
               </div>
-              <Link
-                href="/brief"
-                className="inline-flex h-12 shrink-0 items-center justify-center gap-3 border border-acid bg-acid px-5 font-mono text-[11px] uppercase tracking-[0.16em] text-void transition-colors duration-fast hover:bg-void hover:text-acid"
-              >
-                Send a brief ↗
-              </Link>
+              <div className="flex shrink-0 flex-wrap gap-2">
+                <Link
+                  href="/shortlist"
+                  className="inline-flex h-12 items-center justify-center gap-2 border border-white/30 px-5 font-mono text-[11px] uppercase tracking-[0.16em] text-offwhite transition-colors duration-fast hover:border-acid hover:text-acid"
+                >
+                  My shortlist
+                </Link>
+                <Link
+                  href="/brief"
+                  className="inline-flex h-12 items-center justify-center gap-3 border border-acid bg-acid px-5 font-mono text-[11px] uppercase tracking-[0.16em] text-void transition-colors duration-fast hover:bg-void hover:text-acid"
+                >
+                  Send a brief ↗
+                </Link>
+              </div>
             </div>
           </div>
         </section>
 
         <section className="gz-container py-8">
           <RosterFilters creators={demoCreators} niches={rosterNiches} platforms={rosterPlatforms} />
+          <CompareTray creators={demoCreators} />
 
           <div className="mt-10 grid gap-px border border-white/15 bg-white/15 sm:grid-cols-3">
             {[

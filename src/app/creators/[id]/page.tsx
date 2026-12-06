@@ -5,6 +5,7 @@ import { SiteHeader } from '@/components/site/header';
 import { SiteFooter } from '@/components/site/footer';
 import { Marquee } from '@/components/site/marquee';
 import { Badge } from '@/components/ui/badge';
+import { ShortlistToggle } from '@/components/shortlist/shortlist-toggle';
 import { BreadcrumbTrail } from '@/components/site/breadcrumb';
 import { demoCreators, getDemoCreator } from '@/lib/roster';
 import { breadcrumbSchema, pageMetadata, profileSchema } from '@/lib/seo';
@@ -202,6 +203,12 @@ export default function CreatorProfilePage({ params }: Params) {
                       </li>
                     ))}
                   </ul>
+                  <ShortlistToggle
+                    creatorId={creator.id}
+                    creatorName={creator.name}
+                    variant="full"
+                    className="mb-2 w-full"
+                  />
                   <Link
                     href={`/brief?creator=${creator.id}`}
                     className="group mt-5 flex h-12 items-center justify-between border border-acid bg-acid px-4 font-mono text-[11px] uppercase tracking-[0.16em] text-void transition-colors duration-fast hover:bg-void hover:text-acid"
@@ -225,8 +232,8 @@ export default function CreatorProfilePage({ params }: Params) {
                   Most always-on programmes run eight to twenty creators. Send one brief with budget
                   and cadence and we will build the pool.
                 </p>
-                <Link href="/brief" className="mt-3 inline-block font-mono text-[10px] uppercase tracking-[0.16em] text-acid hover:text-offwhite">
-                  Build a creator pool →
+                <Link href="/planner" className="mt-3 inline-block font-mono text-[10px] uppercase tracking-[0.16em] text-acid hover:text-offwhite">
+                  Price a creator mix →
                 </Link>
               </div>
 

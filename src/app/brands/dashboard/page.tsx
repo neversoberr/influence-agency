@@ -9,11 +9,22 @@ import { commission } from '@/lib/site';
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Brand workspace', robots: { index: false, follow: false } };
 
+type CampaignRecord = {
+  id: string;
+  title: string;
+  description: string | null;
+  status: string;
+  budget: unknown;
+  startDate: Date | null;
+};
+
 const nav = [
   { href: '/brands/dashboard', label: 'Overview' },
   { href: '/brands/dashboard/campaigns', label: 'Campaigns' },
   { href: '/brands/dashboard/deliverables', label: 'Deliverables' },
   { href: '/brands/dashboard/invoices', label: 'Invoices' },
+  { href: '/shortlist', label: 'Shortlist' },
+  { href: '/planner', label: 'Planner' },
 ];
 
 export default async function BrandDashboardPage() {
@@ -23,11 +34,11 @@ export default async function BrandDashboardPage() {
     async () => {
       const brand = await prisma.brand.findUnique({ where: { userId: user?.id ?? '' } });
       if (!brand) return null;
-      return prisma.campaign.findMany({
+      return (await prisma.campaign.findMany({
         where: { brandId: brand.id },
         orderBy: { startDate: 'desc' },
         take: 5,
-      });
+      })) as CampaignRecord[];
     },
     null
   );

@@ -50,6 +50,7 @@ export const commission = {
 
 export const nav = [
   { href: '/creators', label: 'Creators' },
+  { href: '/planner', label: 'Planner' },
   { href: '/services', label: 'Services' },
   { href: '/pricing', label: 'Rates' },
   { href: '/for-brands', label: 'For brands' },
