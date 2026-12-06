@@ -1,216 +1,191 @@
-import { prisma } from '@/lib/db';
-import { getServerSession } from 'next-auth';
-import { authOptions } from '@/lib/auth';
-import { redirect } from 'next/navigation';
-import { formatCurrency } from '@/lib/validations';
-import { Button } from '@/components/ui/button';
-import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from '@/components/ui/table';
-import { Badge } from '@/components/ui/badge';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { prisma, safeQuery } from '@/lib/db';
+import { getSessionUser } from '@/lib/auth';
+import { Badge, statusVariant } from '@/components/ui/badge';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { DashboardShell, DemoBanner, StatCards } from '@/components/dashboard/shell';
+import { demoApplications, demoBriefs, demoCampaigns, demoInvoices } from '@/lib/demo';
+import { formatDate, formatMoney } from '@/lib/utils';
 
 export const dynamic = 'force-dynamic';
+export const metadata: Metadata = { title: 'Agency admin', robots: { index: false, follow: false } };
 
-async function getAdminStats() {
-  const [users, influencers, brands, campaigns, invoices, payouts, commissions] = await Promise.all([
-    prisma.user.count(),
-    prisma.influencer.count(),
-    prisma.brand.count(),
-    prisma.campaign.count(),
-    prisma.invoice.aggregate({ _sum: { total: true }, _avg: { total: true } }),
-    prisma.payout.aggregate({ _sum: { amount: true } }),
-    prisma.commission.aggregate({ _sum: { amount: true } }),
-  ]);
-
-  const totalRevenue = Number(invoices._sum.total || 0);
-  const totalCommission = Number(commissions._sum.amount || 0);
-  const totalPayouts = Number(payouts._sum.amount || 0);
-
-  return {
-    users,
-    influencers,
-    brands,
-    campaigns,
-    totalRevenue,
-    totalCommission,
-    totalPayouts,
-    netRevenue: totalRevenue - totalPayouts,
-  };
-}
+const nav = [
+  { href: '/admin', label: 'Overview' },
+  { href: '/admin#briefs', label: 'Briefs' },
+  { href: '/admin#applications', label: 'Applications' },
+  { href: '/admin#finance', label: 'Finance' },
+];
 
 export default async function AdminPage() {
-  const session = await getServerSession(authOptions);
-  if (!session || (session.user as any).role !== 'ADMIN') {
-    redirect('/login');
-  }
+  const user = await getSessionUser();
 
-  const stats = await getAdminStats();
-
-  const recentUsers = await prisma.user.findMany({
-    include: { brand: true, influencer: true },
-    orderBy: { createdAt: 'desc' },
-    take: 10,
-  });
-
-  const recentCampaigns = await prisma.campaign.findMany({
-    include: { brand: true, _count: { select: { deliverables: true } } },
-    orderBy: { createdAt: 'desc' },
-    take: 10,
-  });
-
-  const roleBadge = (role: string) => {
-    const variants: Record<string, string> = {
-      ADMIN: 'bg-purple-100 text-purple-700',
-      BRAND: 'bg-blue-100 text-blue-700',
-      INFLUENCER: 'bg-green-100 text-green-700',
+  const stats = await safeQuery(async () => {
+    const [users, creators, brands, campaigns, invoices, payouts, briefs] = await Promise.all([
+      prisma.user.count(),
+      prisma.influencer.count(),
+      prisma.brand.count(),
+      prisma.campaign.count(),
+      prisma.invoice.aggregate({ _sum: { total: true } }),
+      prisma.payout.aggregate({ _sum: { amount: true } }),
+      prisma.brief.count(),
+    ]);
+    const openBriefs = await prisma.brief.count({ where: { status: 'NEW' } });
+    return {
+      users,
+      creators,
+      brands,
+      campaigns,
+      revenue: Number(invoices._sum.total ?? 0),
+      payouts: Number(payouts._sum.amount ?? 0),
+      briefs,
+      openBriefs,
     };
-    return <Badge variant="outline" className={variants[role]}>
-      {role}
-    </Badge>;
-  };
+  }, null);
 
-  const campaignStatusBadge = (status: string) => {
-    const variants: Record<string, string> = {
-      DRAFT: 'bg-slate-100 text-slate-600',
-      ACTIVE: 'bg-green-100 text-green-700',
-      COMPLETED: 'bg-blue-100 text-blue-700',
-      CANCELLED: 'bg-red-100 text-red-700',
-    };
-    return <Badge variant="outline" className={variants[status]}>
-      {status}
-    </Badge>;
-  };
+  const briefs = await safeQuery(async () => {
+    const rows = await prisma.brief.findMany({ orderBy: { createdAt: 'desc' }, take: 10 });
+    return rows.map((b) => ({
+      id: b.id,
+      name: b.name,
+      email: b.email,
+      company: b.company ?? '—',
+      budget: b.budgetMin ?? 0,
+      platforms: b.platforms,
+      status: b.status,
+      createdAt: b.createdAt.toISOString(),
+    }));
+  }, null);
 
   return (
-    <div className="min-h-screen bg-slate-50">
-      <nav className="border-b border-slate-200 bg-white sticky top-0 z-40">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-purple-600 rounded-lg flex items-center justify-center text-white font-bold">
-                IA
-              </div>
-              <span className="font-bold text-xl tracking-tight">Influence<span className="text-purple-600">Agency</span></span>
-            </div>
-            <div className="hidden md:flex items-center gap-6">
-              <a href="/admin" className="text-sm font-medium text-purple-600">Admin Dashboard</a>
-              <a href="/influencers" className="text-sm font-medium text-slate-600 hover:text-sky-600 transition">Talent</a>
-              <a href="/campaigns" className="text-sm font-medium text-slate-600 hover:text-sky-600 transition">Campaigns</a>
-            </div>
-            <div className="flex items-center gap-3">
-              <span className="text-sm text-slate-600">{session.user.name}</span>
-              <span className="text-xs bg-purple-100 text-purple-600 px-2 py-1 rounded-full font-medium">ADMIN</span>
-            </div>
-          </div>
+    <DashboardShell
+      role="ADMIN"
+      email={user?.email ?? 'admin@influenceagency.com'}
+      nav={nav}
+      active="/admin"
+      title="Agency operations"
+      subtitle="Pipeline, roster and finance across every brand and creator."
+    >
+      {!stats && <DemoBanner />}
+
+      <StatCards
+        stats={
+          stats
+            ? [
+                { label: 'Open briefs', value: String(stats.openBriefs), hint: `${stats.briefs} total` },
+                { label: 'Revenue invoiced', value: formatMoney(stats.revenue) },
+                { label: 'Creator payouts', value: formatMoney(stats.payouts) },
+                { label: 'Roster', value: String(stats.creators), hint: `${stats.brands} brands` },
+              ]
+            : [
+                { label: 'Open briefs', value: '1', hint: '4 total' },
+                { label: 'Revenue invoiced', value: formatMoney(39_196) },
+                { label: 'Creator payouts', value: formatMoney(6_400) },
+                { label: 'Roster', value: '12', hint: '6 brands' },
+              ]
+        }
+      />
+
+      <section id="briefs" className="mt-6 rounded-2xl border border-slate-200 bg-white">
+        <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+          <h2 className="font-semibold text-slate-900">Inbound briefs</h2>
+          <Link href="/brief" className="text-sm font-medium text-sky-700 hover:underline">
+            Open brief form
+          </Link>
         </div>
-      </nav>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="mb-8">
-          <h1 className="text-2xl font-bold text-slate-900">Admin Dashboard</h1>
-          <p className="text-slate-600 mt-1">Platform overview, user management, and financial tracking</p>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-6 mb-8">
-          <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-            <div className="text-slate-500 text-sm font-medium mb-1">Total Users</div>
-            <div className="text-2xl font-bold text-slate-900">{stats.users}</div>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Contact</TableHead>
+              <TableHead>Company</TableHead>
+              <TableHead>Budget</TableHead>
+              <TableHead>Platforms</TableHead>
+              <TableHead>Received</TableHead>
+              <TableHead>Status</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {(briefs ?? demoBriefs).map((b) => (
+              <TableRow key={b.id}>
+                <TableCell>
+                  <p className="font-medium text-slate-900">{b.name}</p>
+                  <p className="text-xs text-slate-500">{b.email}</p>
+                </TableCell>
+                <TableCell className="text-slate-700">{b.company}</TableCell>
+                <TableCell>{formatMoney(b.budget)}</TableCell>
+                <TableCell className="text-xs text-slate-600">{b.platforms.join(', ')}</TableCell>
+                <TableCell className="text-sm text-slate-600">{formatDate(b.createdAt)}</TableCell>
+                <TableCell>
+                  <Badge variant={statusVariant(b.status)}>{b.status}</Badge>
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </section>
+
+      <div className="mt-6 grid gap-6 lg:grid-cols-2">
+        <section id="applications" className="rounded-2xl border border-slate-200 bg-white">
+          <div className="border-b border-slate-100 px-5 py-4">
+            <h2 className="font-semibold text-slate-900">Creator applications</h2>
           </div>
-          <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-            <div className="text-slate-500 text-sm font-medium mb-1">Influencers</div>
-            <div className="text-2xl font-bold text-slate-900">{stats.influencers}</div>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Creator</TableHead>
+                <TableHead>Niche</TableHead>
+                <TableHead>Audience</TableHead>
+                <TableHead>Status</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {demoApplications.map((a) => (
+                <TableRow key={a.id}>
+                  <TableCell className="font-medium text-slate-900">{a.name}</TableCell>
+                  <TableCell className="text-slate-600">{a.niche}</TableCell>
+                  <TableCell className="text-slate-600">{(a.audience / 1000).toFixed(0)}K · {a.engagement}%</TableCell>
+                  <TableCell>
+                    <Badge variant={statusVariant(a.status)}>{a.status}</Badge>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </section>
+
+        <section id="finance" className="rounded-2xl border border-slate-200 bg-white">
+          <div className="border-b border-slate-100 px-5 py-4">
+            <h2 className="font-semibold text-slate-900">Finance snapshot</h2>
           </div>
-          <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-            <div className="text-slate-500 text-sm font-medium mb-1">Brands</div>
-            <div className="text-2xl font-bold text-slate-900">{stats.brands}</div>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Invoice</TableHead>
+                <TableHead>Campaign</TableHead>
+                <TableHead>Total</TableHead>
+                <TableHead>Status</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {demoInvoices.map((i) => (
+                <TableRow key={i.id}>
+                  <TableCell className="font-medium text-slate-900">{i.number}</TableCell>
+                  <TableCell className="max-w-[180px] truncate text-slate-600">{i.campaign}</TableCell>
+                  <TableCell>{formatMoney(i.total)}</TableCell>
+                  <TableCell>
+                    <Badge variant={statusVariant(i.status)}>{i.status}</Badge>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+          <div className="border-t border-slate-100 px-5 py-4 text-sm text-slate-600">
+            {demoCampaigns.filter((c) => c.status === 'ACTIVE').length} active campaigns ·{' '}
+            {demoCampaigns.filter((c) => c.status === 'DRAFT').length} in draft
           </div>
-          <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-            <div className="text-slate-500 text-sm font-medium mb-1">Campaigns</div>
-            <div className="text-2xl font-bold text-slate-900">{stats.campaigns}</div>
-          </div>
-          <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-            <div className="text-slate-500 text-sm font-medium mb-1">Platform Revenue</div>
-            <div className="text-2xl font-bold text-slate-900">{formatCurrency(stats.totalRevenue)}</div>
-          </div>
-          <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-            <div className="text-slate-500 text-sm font-medium mb-1">Agency Commission</div>
-            <div className="text-2xl font-bold text-slate-900">{formatCurrency(stats.totalCommission)}</div>
-          </div>
-        </div>
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-            <h2 className="text-lg font-bold text-slate-900 mb-6">Financial Summary</h2>
-            <div className="space-y-4 text-sm">
-              <div className="flex justify-between border-b border-slate-100 pb-2">
-                <span className="text-slate-600">Total Revenue</span>
-                <span className="font-medium text-slate-900">{formatCurrency(stats.totalRevenue)}</span>
-              </div>
-              <div className="flex justify-between border-b border-slate-100 pb-2">
-                <span className="text-slate-600">Total Payouts to Influencers</span>
-                <span className="font-medium text-slate-900">{formatCurrency(stats.totalPayouts)}</span>
-              </div>
-              <div className="flex justify-between border-b border-slate-100 pb-2">
-                <span className="text-slate-600">Agency Commission Retained</span>
-                <span className="font-medium text-slate-900">{formatCurrency(stats.totalCommission)}</span>
-              </div>
-              <div className="flex justify-between pt-2">
-                <span className="text-slate-600">Net Platform Revenue</span>
-                <span className="font-medium text-slate-900">{formatCurrency(stats.netRevenue)}</span>
-              </div>
-            </div>
-          </div>
-          <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-            <h2 className="text-lg font-bold text-slate-900 mb-6">Recent Users</h2>
-            <div className="overflow-hidden">
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead className="px-4 py-3 text-sm font-semibold text-slate-600">Name</TableHead>
-                    <TableHead className="px-4 py-3 text-sm font-semibold text-slate-600">Email</TableHead>
-                    <TableHead className="px-4 py-3 text-sm font-semibold text-slate-600">Role</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {recentUsers.map((user) => (
-                    <TableRow key={user.id} className="border-b border-slate-50 hover:bg-slate-50 transition">
-                      <TableCell className="px-4 py-4 font-medium text-slate-900">
-                        {user.name || 'No name'}
-                      </TableCell>
-                      <TableCell className="px-4 py-4 text-sm text-slate-600">{user.email}</TableCell>
-                      <TableCell className="px-4 py-4">{roleBadge(user.role)}</TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </div>
-          </div>
-          <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-            <h2 className="text-lg font-bold text-slate-900 mb-6">Recent Campaigns</h2>
-            <div className="overflow-hidden">
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead className="px-4 py-3 text-sm font-semibold text-slate-600">Campaign</TableHead>
-                    <TableHead className="px-4 py-3 text-sm font-semibold text-slate-600">Brand</TableHead>
-                    <TableHead className="px-4 py-3 text-sm font-semibold text-slate-600">Status</TableHead>
-                    <TableHead className="px-4 py-3 text-sm font-semibold text-slate-600 text-right">Budget</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {recentCampaigns.map((campaign) => (
-                    <TableRow key={campaign.id} className="border-b border-slate-50 hover:bg-slate-50 transition">
-                      <TableCell className="px-4 py-4 font-medium text-slate-900">
-                        {campaign.title}
-                      </TableCell>
-                      <TableCell className="px-4 py-4 text-sm text-slate-600">{campaign.brand.companyName}</TableCell>
-                      <TableCell className="px-4 py-4">{campaignStatusBadge(campaign.status)}</TableCell>
-                      <TableCell className="px-4 py-4 text-right text-sm font-medium text-slate-900">
-                        {formatCurrency(Number(campaign.budget))}
-                      </TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </div>
-          </div>
-        </div>
+        </section>
       </div>
-    </div>
+    </DashboardShell>
   );
 }

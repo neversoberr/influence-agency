@@ -17,9 +17,9 @@
     "skills:restore": "npx -y skills install -p -y"
   },
   "dependencies": {
-    "@prisma/client": "^5.7.0",
     "@headlessui/react": "^1.7.17",
     "@heroicons/react": "^2.1.1",
+    "@prisma/client": "^6.1.0",
     "bcryptjs": "^2.4.3",
     "clsx": "^2.0.0",
     "lucide-react": "^0.294.0",
@@ -38,7 +38,7 @@
     "@types/react-dom": "^18.2.0",
     "autoprefixer": "^10.4.16",
     "postcss": "^8.4.32",
-    "prisma": "^5.7.0",
+    "prisma": "^6.1.0",
     "tailwindcss": "^3.4.0",
     "typescript": "^5.3.0"
   }

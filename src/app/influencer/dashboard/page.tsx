@@ -1,103 +1,167 @@
-import { prisma } from '@/lib/db';
-import { getServerSession } from 'next-auth';
-import { authOptions } from '@/lib/auth';
-import { redirect } from 'next/navigation';
-import { formatCurrency } from '@/lib/validations';
-import { Button } from '@/components/ui/button';
-import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from '@/components/ui/table';
-import { Badge } from '@/components/ui/badge';
+import type { Metadata } from 'next';
+import { prisma, safeQuery } from '@/lib/db';
+import { getSessionUser } from '@/lib/auth';
+import { Badge, statusVariant } from '@/components/ui/badge';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { DashboardShell, DemoBanner, StatCards } from '@/components/dashboard/shell';
+import { demoDeliverables, demoPayouts } from '@/lib/demo';
+import { formatDate, formatMoney } from '@/lib/utils';
+import { platformLabels } from '@/lib/constants';
 
 export const dynamic = 'force-dynamic';
+export const metadata: Metadata = { title: 'Creator dashboard', robots: { index: false, follow: false } };
 
-async function getInfluencerData(userId: string) {
-  const influencer = await prisma.influencer.findUnique({
-    where: { userId },
-    include: {
-      campaignDeliverables: {
-        include: { campaign: { include: { brand: true } } },
-        orderBy: { createdAt: 'desc' },
-      },
-      payouts: { orderBy: { createdAt: 'desc' }, take: 5 },
-      commissions: { orderBy: { createdAt: 'desc' }, take: 5 },
-    },
-  });
-
-  if (!influencer) redirect('/influencers');
-
-  const totalEarned = influencer.payouts.reduce((sum, p) => sum + (p.status === 'COMPLETED' ? Number(p.amount) : 0), 0);
-  const pendingPayouts = influencer.payouts.reduce((sum, p) => sum + (p.status === 'PENDING' ? Number(p.amount) : 0), 0);
-  const totalCommission = influencer.commissions.reduce((sum, c) => sum + Number(c.amount), 0);
-
-  return { influencer, totalEarned, pendingPayouts, totalCommission };
-}
+const nav = [
+  { href: '/influencer/dashboard', label: 'Overview' },
+  { href: '/influencer/dashboard/deliverables', label: 'Deliverables' },
+  { href: '/influencer/dashboard/payouts', label: 'Payouts' },
+  { href: '/creators/apply', label: 'Profile & listing' },
+];
 
 export default async function InfluencerDashboardPage() {
-  const session = await getServerSession(authOptions);
-  if (!session || (session.user as any).role !== 'INFLUENCER') {
-    redirect('/login');
-  }
+  const user = await getSessionUser();
+  const influencer = await safeQuery(async () => {
+    if (!user) return null;
+    return prisma.influencer.findUnique({
+      where: { userId: user.id },
+      include: {
+        campaignDeliverables: {
+          include: { campaign: { include: { brand: true } } },
+          orderBy: { dueDate: 'asc' },
+        },
+        payouts: { orderBy: { createdAt: 'desc' } },
+      },
+    });
+  }, null);
 
-  const { influencer, totalEarned, pendingPayouts, totalCommission } = await getInfluencerData((session.user as any).id);
+  const deliverables = influencer
+    ? influencer.campaignDeliverables.map((d) => ({
+        id: d.id,
+        campaign: d.campaign.title,
+        brand: d.campaign.brand.companyName,
+        platform: platformLabels[d.platform] ?? d.platform,
+        type: d.type,
+        status: d.status,
+        dueDate: d.dueDate?.toISOString() ?? null,
+      }))
+    : demoDeliverables.map((d) => ({
+        id: d.id,
+        campaign: d.campaign,
+        brand: 'Sample Brand Co.',
+        platform: d.platform,
+        type: d.type,
+        status: d.status,
+        dueDate: d.dueDate,
+      }));
 
-  const deliverableStatusBadge = (status: string) => {
-    const variants: Record<string, string> = {
-      PENDING: 'bg-slate-100 text-slate-600',
-      SUBMITTED: 'bg-blue-100 text-blue-700',
-      APPROVED: 'bg-green-100 text-green-700',
-      REVISION_REQUESTED: 'bg-yellow-100 text-yellow-700',
-      REJECTED: 'bg-red-100 text-red-700',
-    };
-    return <Badge variant="outline" className={variants[status]}>
-      {status.replace(/_/g, ' ')}
-    </Badge>;
-  };
+  const payouts = influencer
+    ? influencer.payouts.map((p) => ({
+        id: p.id,
+        amount: Number(p.amount),
+        status: p.status,
+        paidAt: p.paidAt?.toISOString() ?? null,
+      }))
+    : demoPayouts.map((p) => ({ id: p.id, amount: p.amount, status: p.status, paidAt: p.paidAt }));
+
+  const earned = payouts.filter((p) => p.status === 'COMPLETED').reduce((s, p) => s + p.amount, 0);
+  const pending = payouts.filter((p) => p.status === 'PENDING').reduce((s, p) => s + p.amount, 0);
+  const toSubmit = deliverables.filter((d) => d.status === 'PENDING').length;
 
   return (
-    <div className="min-h-screen bg-slate-50">
-      <nav className="border-b border-slate-200 bg-white sticky top-0 z-40">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-sky-500 rounded-lg flex items-center justify-center text-white font-bold">
-                IA
-              </div>
-              <span className="font-bold text-xl tracking-tight">Influence<span className="text-sky-500">Agency</span></span>
-            </div>
-            <div className="hidden md:flex items-center gap-6">
-              <a href="/influencer/dashboard" className="text-sm font-medium text-sky-600">Dashboard</a>
-            </div>
-            <div className="flex items-center gap-3">
-              <span className="text-sm text-slate-600">{influencer.stageName}</span>
-            </div>
+    <DashboardShell
+      role="INFLUENCER"
+      email={user?.email ?? 'creator@example.com'}
+      nav={nav}
+      active="/influencer/dashboard"
+      title={`Hi${influencer ? `, ${influencer.stageName}` : ''}`}
+      subtitle="Your briefs, deliverables and payouts. Commission is charged to the brand, never to you."
+    >
+      {!influencer && <DemoBanner />}
+
+      <StatCards
+        stats={[
+          { label: 'Paid to you', value: formatMoney(earned), hint: 'Completed payouts' },
+          { label: 'Pending', value: formatMoney(pending), hint: 'Awaiting approval or terms' },
+          { label: 'To submit', value: String(toSubmit), hint: 'Live links needed' },
+          { label: 'Live deliverables', value: String(deliverables.length) },
+        ]}
+      />
+
+      <div className="mt-6 grid gap-6 lg:grid-cols-[1.6fr_1fr]">
+        <section className="rounded-2xl border border-slate-200 bg-white">
+          <div className="border-b border-slate-100 px-5 py-4">
+            <h2 className="font-semibold text-slate-900">Deliverables</h2>
           </div>
-        </div>
-      </nav>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="mb-8">
-          <h1 className="text-2xl font-bold text-slate-900">Creator Dashboard</h1>
-          <p className="text-slate-600 mt-1">Manage your brand collaborations and track earnings</p>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-          <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-            <div className="text-slate-500 text-sm font-medium mb-1">Total Earned</div>
-            <div className="text-2xl font-bold text-slate-900">{formatCurrency(totalEarned)}</div>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Deliverable</TableHead>
+                <TableHead>Platform</TableHead>
+                <TableHead>Due</TableHead>
+                <TableHead>Status</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {deliverables.map((d) => (
+                <TableRow key={d.id}>
+                  <TableCell>
+                    <p className="font-medium text-slate-900">{d.type}</p>
+                    <p className="text-xs text-slate-500">
+                      {d.brand} · {d.campaign}
+                    </p>
+                  </TableCell>
+                  <TableCell className="text-slate-600">{d.platform}</TableCell>
+                  <TableCell className="text-sm text-slate-600">{formatDate(d.dueDate)}</TableCell>
+                  <TableCell>
+                    <Badge variant={statusVariant(d.status)}>{d.status.replace('_', ' ')}</Badge>
+                  </TableCell>
+                </TableRow>
+              ))}
+              {deliverables.length === 0 && (
+                <TableRow>
+                  <TableCell colSpan={4} className="py-8 text-center text-slate-500">
+                    No deliverables assigned yet.
+                  </TableCell>
+                </TableRow>
+              )}
+            </TableBody>
+          </Table>
+        </section>
+
+        <section className="rounded-2xl border border-slate-200 bg-white">
+          <div className="border-b border-slate-100 px-5 py-4">
+            <h2 className="font-semibold text-slate-900">Payouts</h2>
           </div>
-          <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-            <div className="text-slate-500 text-sm font-medium mb-1">Pending Payouts</div>
-            <div className="text-2xl font-bold text-slate-900">{formatCurrency(pendingPayouts)}</div>
-          </div>
-          <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-            <div className="text-slate-500 text-sm font-medium mb-1">Agency Commission Paid</div>
-            <div className="text-2xl font-bold text-slate-900">{formatCurrency(totalCommission)}</div>
-          </div>
-          <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-            <div className="text-slate-500 text-sm font-medium mb-1">Active Deliverables</div>
-            <div className="text-2xl font-bold text-slate-900">
-              {influencer.campaignDeliverables.filter((d) => d.status === 'PENDING' || d.status === 'SUBMITTED').length}
-            </div>
-          </div>
-        </div>
+          <ul className="divide-y divide-slate-100">
+            {payouts.map((p) => (
+              <li key={p.id} className="flex items-center justify-between px-5 py-3.5">
+                <div>
+                  <p className="font-medium text-slate-900">{formatMoney(p.amount)}</p>
+                  <p className="text-xs text-slate-500">
+                    {p.paidAt ? `Paid ${formatDate(p.paidAt)}` : 'Awaiting payment'}
+                  </p>
+                </div>
+                <Badge variant={statusVariant(p.status)}>{p.status}</Badge>
+              </li>
+            ))}
+            {payouts.length === 0 && <li className="px-5 py-8 text-center text-sm text-slate-500">No payouts yet.</li>}
+          </ul>
+        </section>
       </div>
-    </div>
+
+      <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-5">
+        <h2 className="font-semibold text-slate-900">Keep your listing current</h2>
+        <p className="mt-1.5 text-sm text-slate-600">
+          Accurate audience numbers and a current rate range are what get you matched to briefs.
+          Update your profile or reapply if your niche has changed.
+        </p>
+        <a
+          href="/creators/apply"
+          className="mt-4 inline-flex rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+        >
+          Update profile details
+        </a>
+      </section>
+    </DashboardShell>
   );
 }
