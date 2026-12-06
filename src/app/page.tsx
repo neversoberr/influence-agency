@@ -1,245 +1,255 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import {
-  ArrowRight,
-  BadgeCheck,
-  BarChart3,
-  Check,
-  ClipboardList,
-  HeartHandshake,
-  LayoutDashboard,
-  Receipt,
-  Search,
-  ShieldCheck,
-  Sparkles,
-  Users,
-} from 'lucide-react';
 import { SiteHeader } from '@/components/site/header';
 import { SiteFooter } from '@/components/site/footer';
+import { Marquee } from '@/components/site/marquee';
 import { Badge } from '@/components/ui/badge';
 import {
-  brandSteps,
-  creatorSteps,
+  artistSteps,
+  bookerSteps,
   differentiators,
   faqs,
+  manifesto,
+  marqueeWords,
   plans,
   proofPoints,
   services,
   site,
 } from '@/lib/site';
+import { demoRoster } from '@/lib/roster';
 import { faqSchema, pageMetadata, productSchema, serviceSchema } from '@/lib/seo';
 import { JsonLd } from '@/components/seo/json-ld';
+import { formatCount, formatFee } from '@/lib/utils';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Influencer Marketing Agency & Creator Platform',
+  title: 'Underground artist booking & management',
   description:
-    'One partner for influencer campaigns: vetted creators, managed campaigns, content review, consolidated invoicing and creator payouts. Send one brief and get a shortlist in 48 hours.',
+    'GATEZERO books, manages and runs campaigns for underground electronic artists. Vetted roster of DJs and producers, contracted bookings, one consolidated invoice, thirty-day artist payouts.',
   path: '/',
   keywords: [
-    'influencer marketing agency',
-    'influencer agency',
-    'creator marketplace',
-    'influencer campaign management',
+    'underground artist booking agency',
+    'hard techno booking agency',
+    'DJ booking agency UK',
+    'electronic music talent agency',
+    'underground music management',
   ],
 });
 
-const icons = {
-  search: Search,
-  layout: LayoutDashboard,
-  receipt: Receipt,
-  users: Users,
-  chart: BarChart3,
-  shield: ShieldCheck,
-  sparkles: Sparkles,
-  badge: BadgeCheck,
-} as const;
-
-function Icon({ name, className = 'h-5 w-5' }: { name: keyof typeof icons; className?: string }) {
-  const Cmp = icons[name] ?? Sparkles;
-  return <Cmp className={className} aria-hidden="true" />;
-}
-
-const audienceCards = [
-  {
-    href: '/for-brands',
-    eyebrow: 'For brands & agencies',
-    title: 'Book creators without the spreadsheet',
-    body: 'One brief, a vetted shortlist in 48 hours, content review before anything goes live, and a single consolidated invoice at the end.',
-    points: ['Vetted roster', 'Managed campaigns', 'One invoice'],
-    cta: 'See how it works for brands',
-  },
-  {
-    href: '/for-creators',
-    eyebrow: 'For creators',
-    title: 'Get paid work that fits your niche',
-    body: 'Free to join. Briefs matched to your audience, rates you agree to, contracts reviewed, and payouts within 30 days of approval.',
-    points: ['No listing fees', 'Rate stays yours', '30-day payouts'],
-    cta: 'Join the roster',
-  },
-];
-
 export default function HomePage() {
-  const featured = services.slice(0, 6);
+  const featured = demoRoster.filter((a) => a.availability).slice(0, 4);
 
   return (
     <>
       <SiteHeader />
       <main id="main">
-        {/* Hero */}
-        <section className="relative overflow-hidden border-b border-slate-200 bg-gradient-to-b from-slate-50 via-white to-white">
-          <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-sky-100/60 blur-3xl" />
-          <div className="pointer-events-none absolute -left-24 top-40 h-72 w-72 rounded-full bg-indigo-100/50 blur-3xl" />
-          <div className="container-page relative grid gap-12 py-16 lg:grid-cols-2 lg:items-center lg:py-24">
+        {/* ── HERO ─────────────────────────────────────────────────────── */}
+        <section className="relative overflow-hidden border-b border-white/15">
+          <div className="pointer-events-none absolute inset-0 gz-grid-lines opacity-[0.35]" aria-hidden="true" />
+          <div
+            className="pointer-events-none absolute inset-0 bg-grain opacity-[0.05] mix-blend-screen"
+            aria-hidden="true"
+          />
+          <div className="gz-container relative grid gap-10 py-12 lg:grid-cols-[1.45fr_1fr] lg:items-end lg:py-16">
             <div>
-              <span className="eyebrow">
-                <Sparkles className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
-                Agency + software in one
-              </span>
-              <h1 className="h1 mt-5">
-                Influencer campaigns,
-                <span className="text-sky-600"> handled end to end</span>
-              </h1>
-              <p className="lead mt-5 max-w-xl">
-                {site.name} is a talent agency and a campaign workspace. We find the creators, run
-                the campaign, review the content, pay the creators and send you one invoice.
-              </p>
-
-              <ul className="mt-7 space-y-2.5">
-                {[
-                  'Vetted creators across Instagram, TikTok, YouTube, LinkedIn and more',
-                  'Shortlist within 48 hours of your brief',
-                  'Content reviewed before it goes live',
-                  'One consolidated invoice, one payment',
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-2.5 text-slate-700">
-                    <Check className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />
-                    <span className="text-sm sm:text-base">{item}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                <Link
-                  href="/brief"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-sky-600 px-6 py-3.5 text-base font-semibold text-white shadow-sm transition hover:bg-sky-700"
-                >
-                  Send a brief — free
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-                <Link
-                  href="/influencers"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-3.5 text-base font-medium text-slate-700 transition hover:bg-slate-50"
-                >
-                  Browse the roster
-                </Link>
+              <div className="flex flex-wrap items-center gap-3">
+                <Badge variant="acid">BOOKINGS OPEN</Badge>
+                <span className="gz-label">GZ_001 / EST. LONDON</span>
               </div>
 
-              <p className="mt-4 text-sm text-slate-500">
-                No minimum spend on self-serve. Creators are never charged to be listed.
-              </p>
-            </div>
+              <h1 className="gz-display mt-6 text-[clamp(2.75rem,8.4vw,7rem)] text-offwhite">
+                BOOK
+                <br />
+                THE
+                <br />
+                <span className="text-acid">UNDER</span>
+                <br />
+                GROUND<span className="text-acid">.</span>
+              </h1>
 
-            {/* Product preview */}
-            <div className="relative">
-              <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-xl">
-                <div className="flex items-center justify-between border-b border-slate-100 pb-4">
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Campaign</p>
-                    <p className="font-semibold text-slate-900">Spring launch — 6 creators</p>
-                  </div>
-                  <Badge variant="success">Active</Badge>
-                </div>
-                <div className="grid grid-cols-3 gap-3 py-4">
-                  {[
-                    { label: 'Budget', value: '£24,000' },
-                    { label: 'Deliverables', value: '14 / 18' },
-                    { label: 'Approved', value: '11' },
-                  ].map((stat) => (
-                    <div key={stat.label} className="rounded-xl bg-slate-50 p-3">
-                      <p className="text-xs text-slate-500">{stat.label}</p>
-                      <p className="text-lg font-semibold text-slate-900">{stat.value}</p>
-                    </div>
-                  ))}
-                </div>
+              <div className="mt-8 grid gap-6 border-t border-white/15 pt-6 sm:grid-cols-2">
+                <p className="text-base leading-relaxed text-industrial sm:text-lg">
+                  {site.name} is a booking desk and management agency for underground electronic
+                  artists. Vetted DJs, producers and live acts — contracted, invoiced and paid
+                  properly.
+                </p>
                 <ul className="space-y-2">
                   {[
-                    { name: 'Maya R.', platform: 'Instagram', status: 'Approved', variant: 'success' as const },
-                    { name: 'Jonas K.', platform: 'TikTok', status: 'In review', variant: 'warning' as const },
-                    { name: 'Priya S.', platform: 'YouTube', status: 'Scheduled', variant: 'sky' as const },
-                  ].map((row) => (
-                    <li
-                      key={row.name}
-                      className="flex items-center justify-between rounded-xl border border-slate-100 px-3 py-2.5"
-                    >
-                      <div className="flex items-center gap-2.5">
-                        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-xs font-bold text-slate-600">
-                          {row.name.slice(0, 1)}
-                        </span>
-                        <div>
-                          <p className="text-sm font-medium text-slate-900">{row.name}</p>
-                          <p className="text-xs text-slate-500">{row.platform}</p>
-                        </div>
-                      </div>
-                      <Badge variant={row.variant}>{row.status}</Badge>
+                    'Shortlist in 48 hours',
+                    'One invoice per night',
+                    'Artists paid in 30 days',
+                    'Rights agreed in writing',
+                  ].map((item) => (
+                    <li key={item} className="flex items-baseline gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-offwhite">
+                      <span className="text-acid">▸</span>
+                      {item}
                     </li>
                   ))}
                 </ul>
-                <div className="mt-4 flex items-center justify-between rounded-xl bg-slate-900 px-4 py-3 text-white">
-                  <span className="text-sm">Consolidated invoice</span>
-                  <span className="text-sm font-semibold">£24,000 · due 30 days</span>
+              </div>
+
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <Link
+                  href="/book"
+                  className="group inline-flex h-14 items-center justify-between gap-6 border border-acid bg-acid px-6 font-mono text-xs uppercase tracking-[0.18em] text-void transition-colors duration-fast hover:bg-void hover:text-acid"
+                >
+                  Request a date
+                  <span aria-hidden="true" className="transition-transform duration-fast group-hover:translate-x-1 group-hover:-translate-y-1">
+                    ↗
+                  </span>
+                </Link>
+                <Link
+                  href="/roster"
+                  className="inline-flex h-14 items-center justify-center border border-white/30 px-6 font-mono text-xs uppercase tracking-[0.18em] text-offwhite transition-colors duration-fast hover:border-acid hover:text-acid"
+                >
+                  View the roster
+                </Link>
+              </div>
+            </div>
+
+            {/* Technical side panel — dense metadata block */}
+            <aside className="border border-white/15">
+              <div className="flex items-center justify-between border-b border-white/15 px-4 py-3">
+                <span className="gz-label-acid">GZ_STATUS</span>
+                <span className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-acid">
+                  <span className="inline-block h-1.5 w-1.5 animate-blink bg-acid" aria-hidden="true" />
+                  LIVE
+                </span>
+              </div>
+              <dl className="divide-y divide-white/10">
+                {[
+                  ['ARTISTS ON ROSTER', String(demoRoster.length).padStart(2, '0')],
+                  ['GENRES COVERED', '12'],
+                  ['SHORTLIST TURNAROUND', '48H'],
+                  ['INVOICE PER BOOKING', '01'],
+                  ['ARTIST PAYOUT TERMS', '30D'],
+                ].map(([label, value]) => (
+                  <div key={label} className="flex items-baseline justify-between gap-4 px-4 py-3">
+                    <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-concrete">{label}</dt>
+                    <dd className="font-sans text-xl font-bold leading-none text-offwhite">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <div className="border-t border-white/15 bg-white/[0.03] px-4 py-3">
+                <p className="font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em] text-industrial">
+                  {site.address}
+                  <br />
+                  <span className="text-concrete">BOOKINGS@GATEZERO.CO</span>
+                </p>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <Marquee items={marqueeWords} ariaLabel="GATEZERO keywords" />
+
+        {/* ── MANIFESTO ────────────────────────────────────────────────── */}
+        <section className="relative overflow-hidden border-b border-white/15 bg-acid text-void">
+          <div
+            className="pointer-events-none absolute inset-0 bg-grain opacity-[0.12] mix-blend-multiply"
+            aria-hidden="true"
+          />
+          <div className="gz-container relative grid gap-8 py-14 lg:grid-cols-[1fr_auto] lg:items-end lg:py-20">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-void/70">
+                GZ_001 — DESIGN DNA
+              </p>
+              <h2 className="gz-display mt-4 text-[clamp(2rem,6.4vw,5rem)]">
+                {manifesto.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ))}
+              </h2>
+            </div>
+            <div className="grid grid-cols-2 gap-x-8 gap-y-4 border-t border-void/30 pt-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+              {[
+                ['VISUAL', 'INDUSTRIAL BRUTALISM'],
+                ['COLOUR', 'ACID × VOID'],
+                ['TYPE', 'SANS × MONO'],
+                ['ENERGY', 'RAW × UNDERGROUND'],
+              ].map(([k, v]) => (
+                <div key={k}>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-void/60">{k}</p>
+                  <p className="mt-1 font-mono text-[11px] font-bold uppercase tracking-[0.1em]">{v}</p>
                 </div>
-              </div>
-              <div className="absolute -bottom-6 -left-4 hidden rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-lg sm:block">
-                <p className="text-xs text-slate-500">Shortlist turnaround</p>
-                <p className="text-xl font-bold text-slate-900">48 hours</p>
-              </div>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* Proof points */}
-        <section aria-label="How we work" className="border-b border-slate-200 bg-white">
-          <div className="container-page grid grid-cols-2 gap-6 py-10 sm:grid-cols-4">
+        {/* ── PROOF STRIP ──────────────────────────────────────────────── */}
+        <section aria-label="Operating rules" className="border-b border-white/15">
+          <div className="gz-container grid grid-cols-2 divide-white/15 sm:grid-cols-4 sm:divide-x">
             {proofPoints.map((point) => (
-              <div key={point.label}>
-                <p className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">{point.value}</p>
-                <p className="mt-1 text-sm text-slate-600">{point.label}</p>
+              <div key={point.code} className="border-b border-white/15 py-6 sm:border-b-0 sm:px-5 sm:first:pl-0">
+                <p className="gz-label">{point.code}</p>
+                <p className="mt-2 font-sans text-3xl font-black leading-none tracking-[-0.03em] text-offwhite sm:text-4xl">
+                  {point.value}
+                </p>
+                <p className="mt-2 text-[13px] leading-snug text-industrial">{point.label}</p>
               </div>
             ))}
           </div>
         </section>
 
-        {/* Two audiences */}
-        <section className="section">
-          <div className="container-page">
-            <div className="mx-auto max-w-2xl text-center">
-              <h2 className="h2">One platform, two audiences</h2>
-              <p className="lead mt-3">
-                Brands get campaigns run for them. Creators get paid work without the admin.
+        {/* ── TWO AUDIENCES ────────────────────────────────────────────── */}
+        <section className="gz-section">
+          <div className="gz-container">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <h2 className="gz-h2">
+                Two doors.
+                <br />
+                <span className="text-concrete">One gate.</span>
+              </h2>
+              <p className="max-w-sm text-sm leading-relaxed text-industrial">
+                Promoters and brands book from the roster. Artists join it. Both sides get a
+                contract, a schedule and a real invoice.
               </p>
             </div>
-            <div className="mt-12 grid gap-6 lg:grid-cols-2">
-              {audienceCards.map((card) => (
-                <div
-                  key={card.href}
-                  className="flex flex-col rounded-3xl border border-slate-200 bg-white p-8 shadow-sm"
-                >
-                  <p className="text-xs font-semibold uppercase tracking-wider text-sky-600">{card.eyebrow}</p>
-                  <h3 className="mt-3 text-2xl font-bold text-slate-900">{card.title}</h3>
-                  <p className="mt-3 text-slate-600">{card.body}</p>
+
+            <div className="mt-10 grid gap-px border border-white/15 bg-white/15 lg:grid-cols-2">
+              {[
+                {
+                  href: '/for-bookers',
+                  num: '01',
+                  label: 'FOR PROMOTERS, VENUES & BRANDS',
+                  title: 'SHORTLIST IN 48H',
+                  body: 'One request: date, capacity, budget, sound. You get available artists with fees, riders and recent sets — then a contract.',
+                  points: ['Vetted roster', 'Contracted dates', 'One invoice'],
+                  cta: 'How booking works',
+                },
+                {
+                  href: '/for-artists',
+                  num: '02',
+                  label: 'FOR ARTISTS, DJS & PRODUCERS',
+                  title: 'FEE STAYS YOURS',
+                  body: 'Get listed free, get matched to dates that fit your sound, and get paid within thirty days. Commission is charged to the booker.',
+                  points: ['No listing fee', 'No exclusivity', '30-day payout'],
+                  cta: 'How representation works',
+                },
+              ].map((card) => (
+                <div key={card.href} className="group relative flex flex-col bg-void p-6 transition-colors duration-fast hover:bg-white/[0.03] sm:p-8">
+                  <div className="flex items-start justify-between gap-4">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-concrete">{card.label}</span>
+                    <span className="font-mono text-[10px] tracking-[0.1em] text-acid">{card.num}</span>
+                  </div>
+                  <h3 className="gz-display mt-6 text-[clamp(1.75rem,3.6vw,2.75rem)] text-offwhite">
+                    {card.title}
+                  </h3>
+                  <p className="mt-4 max-w-md text-sm leading-relaxed text-industrial">{card.body}</p>
                   <ul className="mt-5 flex flex-wrap gap-2">
                     {card.points.map((p) => (
-                      <li key={p} className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">
+                      <li key={p} className="border border-white/20 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-industrial">
                         {p}
                       </li>
                     ))}
                   </ul>
                   <Link
                     href={card.href}
-                    className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-sky-700 hover:text-sky-800"
+                    className="mt-7 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-acid transition-colors hover:text-offwhite"
                   >
                     {card.cta}
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    <span aria-hidden="true" className="transition-transform duration-fast group-hover:translate-x-1">→</span>
                   </Link>
                 </div>
               ))}
@@ -247,140 +257,242 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Services */}
-        <section id="services" className="section border-y border-slate-200 bg-slate-50">
-          <div className="container-page">
-            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-              <div className="max-w-2xl">
-                <h2 className="h2">Six things that make one partner enough</h2>
-                <p className="lead mt-3">
-                  Every campaign runs through the same six workstreams — managed by people, tracked
-                  in the platform.
-                </p>
+        {/* ── ROSTER PREVIEW ───────────────────────────────────────────── */}
+        <section className="gz-section border-t border-white/15">
+          <div className="gz-container">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="gz-label-acid">GZ_ROSTER / AVAILABLE NOW</p>
+                <h2 className="gz-h2 mt-3">Bookable this quarter</h2>
               </div>
-              <Link href="/services" className="text-sm font-semibold text-sky-700 hover:text-sky-800">
-                All services →
+              <Link
+                href="/roster"
+                className="font-mono text-[11px] uppercase tracking-[0.16em] text-offwhite transition-colors hover:text-acid"
+              >
+                All {demoRoster.length} artists ↗
               </Link>
             </div>
 
-            <div className="card-grid mt-12">
-              {featured.map((service) => (
-                <div key={service.slug} className="rounded-2xl border border-slate-200 bg-white p-6">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-sky-50 text-sky-700">
-                    <Icon name={service.icon as keyof typeof icons} />
-                  </span>
-                  <h3 className="mt-4 text-lg font-semibold text-slate-900">{service.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{service.summary}</p>
-                  <p className="mt-4 border-t border-slate-100 pt-4 text-sm font-medium text-slate-900">
-                    {service.outcome}
+            <div className="mt-8 grid gap-px border border-white/15 bg-white/15 sm:grid-cols-2 lg:grid-cols-4">
+              {featured.map((artist) => (
+                <Link
+                  key={artist.id}
+                  href={`/roster/${artist.id}`}
+                  className="group flex flex-col bg-void p-5 transition-colors duration-fast hover:bg-white/[0.04]"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-[10px] tracking-[0.14em] text-concrete">{artist.code}</span>
+                    <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-acid">
+                      {artist.availability ? 'AVAILABLE' : 'ON HOLD'}
+                    </span>
+                  </div>
+
+                  {/* Portrait placeholder — brutalist monogram block */}
+                  <div className="relative mt-4 aspect-[4/5] overflow-hidden border border-white/15 bg-gradient-to-br from-white/[0.06] to-transparent">
+                    <div
+                      className="pointer-events-none absolute inset-0 bg-grain opacity-[0.1] mix-blend-screen"
+                      aria-hidden="true"
+                    />
+                    <span className="absolute inset-0 flex items-center justify-center font-sans text-[clamp(2rem,4vw,3rem)] font-black tracking-[-0.05em] text-white/[0.14] transition-transform duration-300 group-hover:scale-105">
+                      {artist.name.slice(0, 2)}
+                    </span>
+                    <span className="absolute bottom-0 left-0 border-t border-r border-white/15 bg-void px-2 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-industrial">
+                      {artist.genre}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-4 font-sans text-lg font-black uppercase leading-none tracking-[-0.02em] text-offwhite group-hover:text-acid">
+                    {artist.name}
+                  </h3>
+                  <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-concrete">
+                    {artist.city} · DRAW {formatCount(artist.draw)}
                   </p>
-                </div>
+
+                  <div className="mt-4 flex items-end justify-between border-t border-white/15 pt-3">
+                    <span className="font-mono text-[11px] tracking-[0.06em] text-offwhite">
+                      {formatFee(artist.feeMin, artist.feeMax)}
+                    </span>
+                    <span aria-hidden="true" className="font-mono text-xs text-acid transition-transform duration-fast group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                      ↗
+                    </span>
+                  </div>
+                </Link>
               ))}
             </div>
           </div>
         </section>
 
-        {/* How it works */}
-        <section className="section">
-          <div className="container-page grid gap-14 lg:grid-cols-2">
+        {/* ── SERVICES ─────────────────────────────────────────────────── */}
+        <section className="gz-section border-t border-white/15">
+          <div className="gz-container grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
+            <div className="lg:sticky lg:top-28 lg:self-start">
+              <p className="gz-label-acid">GZ_SERVICES / 06</p>
+              <h2 className="gz-h2 mt-3">
+                Six things
+                <br />
+                we actually do
+              </h2>
+              <p className="mt-4 max-w-sm text-sm leading-relaxed text-industrial">
+                No strategy decks. Booking, management, campaigns, production, ticketing and rights —
+                all run by people who go to the nights.
+              </p>
+              <Link
+                href="/services"
+                className="mt-6 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-acid hover:text-offwhite"
+              >
+                Full service detail →
+              </Link>
+            </div>
+
+            <div className="divide-y divide-white/15 border-y border-white/15">
+              {services.map((service) => (
+                <Link
+                  key={service.slug}
+                  href={`/services#${service.slug}`}
+                  className="group grid gap-2 py-5 transition-colors duration-fast hover:bg-white/[0.03] sm:grid-cols-[auto_1fr_auto] sm:items-start sm:gap-6 sm:px-2"
+                >
+                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-concrete">
+                    {service.code.replace('GZ_SRV_', '')}
+                  </span>
+                  <div>
+                    <h3 className="font-sans text-xl font-bold uppercase tracking-[-0.01em] text-offwhite group-hover:text-acid">
+                      {service.title}
+                    </h3>
+                    <p className="mt-1.5 max-w-lg text-sm leading-relaxed text-industrial">{service.summary}</p>
+                  </div>
+                  <span aria-hidden="true" className="hidden font-mono text-sm text-acid transition-transform duration-fast group-hover:translate-x-1 sm:block">
+                    →
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── PROCESS ──────────────────────────────────────────────────── */}
+        <section className="gz-section border-t border-white/15">
+          <div className="gz-container grid gap-12 lg:grid-cols-2">
             {[
-              { title: 'How it works for brands', steps: brandSteps, href: '/for-brands', cta: 'Brand overview' },
-              { title: 'How it works for creators', steps: creatorSteps, href: '/for-creators', cta: 'Creator overview' },
+              { title: 'PROMOTERS / BOOKERS', steps: bookerSteps, href: '/for-bookers', cta: 'Booking process' },
+              { title: 'ARTISTS / PRODUCERS', steps: artistSteps, href: '/for-artists', cta: 'Representation process' },
             ].map((group) => (
               <div key={group.title}>
-                <h2 className="h2">{group.title}</h2>
-                <ol className="mt-8 space-y-6">
-                  {group.steps.map((step, i) => (
-                    <li key={step.title} className="flex gap-4">
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-900 text-sm font-bold text-white">
-                        {i + 1}
-                      </span>
+                <h2 className="gz-label-acid">{group.title}</h2>
+                <ol className="mt-5 border-t border-white/15">
+                  {group.steps.map((step) => (
+                    <li key={step.title} className="grid grid-cols-[auto_1fr] gap-4 border-b border-white/15 py-4">
+                      <span className="font-mono text-[10px] tracking-[0.14em] text-acid">{step.code}</span>
                       <div>
-                        <p className="font-semibold text-slate-900">{step.title}</p>
-                        <p className="mt-1 text-sm leading-relaxed text-slate-600">{step.body}</p>
+                        <p className="font-sans text-base font-bold uppercase tracking-[-0.01em] text-offwhite">
+                          {step.title}
+                        </p>
+                        <p className="mt-1 text-sm leading-relaxed text-industrial">{step.body}</p>
                       </div>
                     </li>
                   ))}
                 </ol>
                 <Link
                   href={group.href}
-                  className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-sky-700 hover:text-sky-800"
+                  className="mt-5 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-acid hover:text-offwhite"
                 >
-                  {group.cta}
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  {group.cta} →
                 </Link>
               </div>
             ))}
           </div>
         </section>
 
-        {/* Why us */}
-        <section className="section border-y border-slate-200 bg-slate-50">
-          <div className="container-page">
-            <div className="mx-auto max-w-2xl text-center">
-              <h2 className="h2">Built for the parts that usually go wrong</h2>
-              <p className="lead mt-3">
-                Rate disputes, ghosting, missing disclosures, twenty invoices. Each one has a
-                defined process here.
-              </p>
-            </div>
-            <div className="card-grid mt-12">
+        {/* ── WHY ──────────────────────────────────────────────────────── */}
+        <section className="gz-section border-t border-white/15">
+          <div className="gz-container">
+            <h2 className="gz-h2 max-w-xl">
+              Built for the parts
+              <br />
+              <span className="text-concrete">that usually go wrong.</span>
+            </h2>
+            <div className="mt-10 grid gap-px border border-white/15 bg-white/15 sm:grid-cols-2 lg:grid-cols-3">
               {differentiators.map((item) => (
-                <div key={item.title} className="rounded-2xl border border-slate-200 bg-white p-6">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-900 text-white">
-                    <Icon name={item.icon as keyof typeof icons} className="h-5 w-5" />
-                  </span>
-                  <h3 className="mt-4 font-semibold text-slate-900">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.body}</p>
+                <div key={item.code} className="bg-void p-6">
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-[10px] tracking-[0.16em] text-acid">{item.code}</span>
+                    <span aria-hidden="true" className="h-1.5 w-1.5 bg-acid/40" />
+                  </div>
+                  <h3 className="mt-5 font-sans text-lg font-bold uppercase leading-tight tracking-[-0.01em] text-offwhite">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-industrial">{item.body}</p>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Pricing teaser */}
-        <section className="section">
-          <div className="container-page">
-            <div className="mx-auto max-w-2xl text-center">
-              <h2 className="h2">Start free, add a manager when you need one</h2>
-              <p className="lead mt-3">
-                Creators are paid their rate plus commission. Managed plans add campaign managers
-                and unlimited briefs.
-              </p>
+        {/* ── RATES TEASER ─────────────────────────────────────────────── */}
+        <section className="gz-section border-t border-white/15">
+          <div className="gz-container">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="gz-label-acid">GZ_RATES</p>
+                <h2 className="gz-h2 mt-3">No surprises on the invoice</h2>
+              </div>
+              <Link
+                href="/pricing"
+                className="font-mono text-[11px] uppercase tracking-[0.16em] text-offwhite hover:text-acid"
+              >
+                Full rate card ↗
+              </Link>
             </div>
-            <div className="mt-12 grid gap-6 lg:grid-cols-3">
+
+            <div className="mt-8 grid gap-px border border-white/15 bg-white/15 lg:grid-cols-3">
               {plans.map((plan) => (
                 <div
                   key={plan.slug}
-                  className={`flex flex-col rounded-3xl border p-7 ${
+                  className={
                     plan.highlight
-                      ? 'border-sky-300 bg-sky-50/40 shadow-md ring-1 ring-sky-200'
-                      : 'border-slate-200 bg-white'
-                  }`}
+                      ? 'relative bg-acid p-6 text-void sm:p-7'
+                      : 'flex flex-col bg-void p-6 sm:p-7'
+                  }
                 >
                   <div className="flex items-center justify-between">
-                    <h3 className="font-semibold text-slate-900">{plan.name}</h3>
-                    {plan.highlight && <Badge variant="sky">Most popular</Badge>}
+                    <span
+                      className={`font-mono text-[10px] uppercase tracking-[0.18em] ${
+                        plan.highlight ? 'text-void/70' : 'text-concrete'
+                      }`}
+                    >
+                      {plan.code}
+                    </span>
+                    {plan.highlight && (
+                      <span className="border border-void/30 px-2 py-1 font-mono text-[9px] uppercase tracking-[0.16em]">
+                        RECOMMENDED
+                      </span>
+                    )}
                   </div>
-                  <p className="mt-4 flex items-baseline gap-1">
-                    <span className="text-3xl font-bold text-slate-900">{plan.priceLabel}</span>
-                    <span className="text-sm text-slate-500">{plan.cadence}</span>
+                  <h3 className="mt-5 font-sans text-xl font-black uppercase tracking-[-0.02em]">{plan.name}</h3>
+                  <p className="mt-3 flex items-baseline gap-2">
+                    <span className="font-sans text-4xl font-black leading-none tracking-[-0.04em]">
+                      {plan.priceLabel}
+                    </span>
+                    <span className={`font-mono text-[10px] uppercase tracking-[0.14em] ${plan.highlight ? 'text-void/70' : 'text-concrete'}`}>
+                      {plan.cadence}
+                    </span>
                   </p>
-                  <p className="mt-3 text-sm text-slate-600">{plan.summary}</p>
+                  <p className={`mt-3 text-sm leading-relaxed ${plan.highlight ? 'text-void/80' : 'text-industrial'}`}>
+                    {plan.summary}
+                  </p>
                   <ul className="mt-5 flex-1 space-y-2">
                     {plan.features.slice(0, 4).map((f) => (
-                      <li key={f} className="flex items-start gap-2 text-sm text-slate-700">
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
-                        {f}
+                      <li key={f} className="flex items-start gap-2 text-[13px] leading-snug">
+                        <span className={plan.highlight ? 'text-void' : 'text-acid'}>▸</span>
+                        <span className={plan.highlight ? 'text-void/90' : 'text-industrial'}>{f}</span>
                       </li>
                     ))}
                   </ul>
                   <Link
                     href={plan.href}
-                    className={`mt-6 inline-flex items-center justify-center rounded-xl px-4 py-2.5 text-sm font-semibold ${
+                    className={`mt-6 inline-flex h-11 items-center justify-center border font-mono text-[11px] uppercase tracking-[0.16em] transition-colors duration-fast ${
                       plan.highlight
-                        ? 'bg-sky-600 text-white hover:bg-sky-700'
-                        : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                        ? 'border-void bg-void text-acid hover:bg-transparent hover:text-void'
+                        : 'border-white/30 text-offwhite hover:border-acid hover:bg-acid hover:text-void'
                     }`}
                   >
                     {plan.cta}
@@ -388,74 +500,82 @@ export default function HomePage() {
                 </div>
               ))}
             </div>
-            <p className="mt-6 text-center text-sm text-slate-500">
-              <Link href="/pricing" className="font-semibold text-sky-700 hover:text-sky-800">
-                See the full pricing comparison →
-              </Link>
+            <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.14em] text-concrete">
+              ARTIST FEES + 20% COMMISSION BILLED SEPARATELY · ITEMISED ON EVERY INVOICE
             </p>
           </div>
         </section>
 
-        {/* FAQ */}
-        <section id="faq" className="section border-y border-slate-200 bg-slate-50">
-          <div className="container-page grid gap-10 lg:grid-cols-[1fr_1.4fr]">
+        {/* ── FAQ ──────────────────────────────────────────────────────── */}
+        <section className="gz-section border-t border-white/15">
+          <div className="gz-container grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
             <div>
-              <h2 className="h2">Questions we get every week</h2>
-              <p className="lead mt-3">
-                Still unsure? Email{' '}
-                <a href={`mailto:${site.email}`} className="font-semibold text-sky-700 hover:underline">
+              <p className="gz-label-acid">GZ_FAQ</p>
+              <h2 className="gz-h2 mt-3">Asked at the door</h2>
+              <p className="mt-4 max-w-sm text-sm leading-relaxed text-industrial">
+                Still unclear? Email{' '}
+                <a href={`mailto:${site.email}`} className="gz-link-underline text-offwhite">
                   {site.email}
                 </a>{' '}
-                and a human answers.
+                — a human replies.
               </p>
-              <Link
-                href="/faq"
-                className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-sky-700 hover:text-sky-800"
-              >
-                Read the full FAQ
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <Link href="/faq" className="mt-5 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-acid hover:text-offwhite">
+                Full FAQ →
               </Link>
             </div>
-            <div className="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
-              {faqs.slice(0, 6).map((faq) => (
-                <details key={faq.question} className="group px-5 py-4">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-slate-900">
-                    {faq.question}
-                    <span className="text-slate-400 transition group-open:rotate-45">+</span>
+            <div className="border-t border-white/15">
+              {faqs.slice(0, 6).map((faq, i) => (
+                <details key={faq.question} className="group border-b border-white/15">
+                  <summary className="flex cursor-pointer list-none items-start justify-between gap-4 py-4">
+                    <span className="flex gap-3">
+                      <span className="font-mono text-[10px] leading-5 tracking-[0.14em] text-concrete">
+                        {String(i + 1).padStart(2, '0')}
+                      </span>
+                      <span className="font-sans text-base font-semibold leading-snug text-offwhite group-hover:text-acid">
+                        {faq.question}
+                      </span>
+                    </span>
+                    <span className="shrink-0 font-mono text-base leading-5 text-acid transition-transform duration-fast group-open:rotate-45" aria-hidden="true">
+                      +
+                    </span>
                   </summary>
-                  <p className="mt-3 text-sm leading-relaxed text-slate-600">{faq.answer}</p>
+                  <p className="pb-4 pl-9 pr-8 text-sm leading-relaxed text-industrial">{faq.answer}</p>
                 </details>
               ))}
             </div>
           </div>
         </section>
 
-        {/* CTA */}
-        <section className="section">
-          <div className="container-page">
-            <div className="relative overflow-hidden rounded-3xl bg-slate-900 px-6 py-14 text-center sm:px-12">
-              <div className="pointer-events-none absolute inset-x-0 -top-24 mx-auto h-64 w-64 rounded-full bg-sky-500/20 blur-3xl" />
-              <HeartHandshake className="mx-auto h-10 w-10 text-sky-400" aria-hidden="true" />
-              <h2 className="mt-4 text-3xl font-bold text-white sm:text-4xl">Send one brief. Get a real shortlist.</h2>
-              <p className="mx-auto mt-3 max-w-xl text-slate-300">
-                Tell us the goal, budget and platforms. You get vetted creators with rates and
-                audience data within two working days.
+        {/* ── CTA ──────────────────────────────────────────────────────── */}
+        <section className="border-t border-white/15 bg-acid text-void">
+          <div className="gz-container relative flex flex-col gap-8 py-14 lg:flex-row lg:items-end lg:justify-between lg:py-20">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-void/70">GZ_END</p>
+              <h2 className="gz-display mt-3 text-[clamp(2rem,6vw,4.5rem)]">
+                BUILT FOR THE
+                <br />
+                UNDERGROUND.
+              </h2>
+              <p className="mt-4 max-w-md font-mono text-[11px] uppercase leading-relaxed tracking-[0.12em] text-void/70">
+                NOT MADE TO FIT IN. SEND A DATE, A BUDGET AND A SOUND.
               </p>
-              <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-                <Link
-                  href="/brief"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-3.5 text-base font-semibold text-slate-900 hover:bg-slate-100"
-                >
-                  <ClipboardList className="h-4 w-4" aria-hidden="true" />
-                  Start a brief
-                </Link>
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center justify-center rounded-xl border border-slate-700 px-6 py-3.5 text-base font-medium text-white hover:bg-slate-800"
-                >
-                  Book a 15-minute call
-                </Link>
-              </div>
+            </div>
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <Link
+                href="/book"
+                className="group inline-flex h-14 items-center justify-between gap-8 border border-void bg-void px-6 font-mono text-xs uppercase tracking-[0.18em] text-acid transition-colors duration-fast hover:bg-transparent hover:text-void"
+              >
+                Get access
+                <span aria-hidden="true" className="transition-transform duration-fast group-hover:translate-x-1 group-hover:-translate-y-1">
+                  ↗
+                </span>
+              </Link>
+              <Link
+                href="/artists/apply"
+                className="inline-flex h-14 items-center justify-center border border-void/40 px-6 font-mono text-xs uppercase tracking-[0.18em] text-void transition-colors duration-fast hover:border-void hover:bg-void hover:text-acid"
+              >
+                Join the roster
+              </Link>
             </div>
           </div>
         </section>

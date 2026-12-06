@@ -1,8 +1,9 @@
-# Influence Agency — Agent Guide
+# GATEZERO — Agent Guide
 
-Influencer & social media talent agency platform (Next.js 14 App Router, Prisma/Postgres,
-NextAuth, Stripe, Tailwind). Brands discover talent, book campaigns, review deliverables,
-and pay invoices; influencers manage profiles and deliverables; admins oversee both.
+Artist booking desk and talent agency for underground electronic culture (Next.js 14 App Router,
+Prisma/Postgres, NextAuth, Stripe, Tailwind). Promoters, venues and brands book vetted DJs,
+producers and live acts; artists approve dates and track payouts; the desk oversees requests,
+vetting and finance.
 
 ## Installed agent skills
 
@@ -22,11 +23,11 @@ needs — focused sets outperform the full bundle. Update them with `npm run ski
 
 | Task | Skills |
 |---|---|
-| Influencer/creator program strategy, outreach, rates | `influencer-marketing`, `creator-program`, `affiliate-marketing` |
-| Talent-facing SEO landing pages, programmatic `/influencers/[id]` pages | `seo-strategy`, `programmatic-seo`, `website-structure`, `seo-audit` |
+| Artist roster strategy, genre positioning, fee cards | `influencer-marketing`, `creator-program`, `pricing-page-generator` |
+| Roster-facing SEO pages, programmatic `/roster/[id]`, `/genres/[genre]` pages | `seo-strategy`, `programmatic-seo`, `website-structure`, `seo-audit` |
 | Metadata, titles, schema, internal links on marketing pages | `page-metadata`, `schema-markup`, `internal-links`, `sitemap` (`xml-sitemap`), `robots` |
-| Campaign landing pages, CTAs, pricing page | `landing-page-generator`, `pricing-page-generator`, `cta-generator`, `testimonials-generator` |
-| Email sequences for brands/creators, newsletter capture | `email-marketing`, `newsletter-signup-generator` |
+| Booking funnel, CTAs, rate card page | `landing-page-generator`, `pricing-page-generator`, `cta-generator` |
+| Email sequences for bookers/artists, newsletter capture | `email-marketing`, `newsletter-signup-generator` |
 | Launch, positioning, first customers | `product-launch`, `gtm-strategy`, `cold-start-strategy` |
 | Social posts announcing campaigns | `linkedin-posts`, `tiktok-captions`, `youtube-seo`, `reddit-posts` |
 | Paid acquisition for the agency itself | `paid-ads-strategy`, `meta-ads`, `google-ads`, `linkedin-ads` |
@@ -44,15 +45,22 @@ The installed skills expect a root `{project}.md` context file when using
 [Contextus](https://github.com/kostja94/contextus). Until one exists, treat this file as the
 source of truth and do not invent product facts:
 
-- **Product**: marketplace + agency console for influencer marketing.
-- **Audience**: (1) brands/agencies booking creators, (2) influencers/creators managing deals.
-- **Platforms modelled**: Instagram, TikTok, YouTube, X, Facebook, LinkedIn, Snapchat.
-- **Domain objects**: `User`, `Brand`, `Influencer`, `Campaign`, `Deliverable`, `Invoice`, `Payment`.
-- **Surfaces**: `/` (marketing), `/influencers`, `/influencers/[id]`, `/brands`,
-  `/campaigns`, `/campaigns/create`, `/brands/dashboard`, `/influencer/dashboard`, `/admin`.
+- **Product**: artist booking desk + talent agency + campaign platform for underground electronic music.
+- **Audience**: (1) promoters, venues and brands booking artists, (2) DJs, producers and live acts
+  using the roster for dates, campaigns and payouts.
+- **Genres modelled**: hard techno, acid, electro, breakbeat, jungle, dub techno, industrial,
+  ambient, hyperpop, bass, trance, experimental.
+- **Channels modelled**: Instagram, TikTok, SoundCloud, YouTube, Bandcamp, Twitch, Resident Advisor.
+- **Domain objects**: `User`, `Brand`, `Influencer`, `Campaign`, `Deliverable`, `Invoice`, `Payment`, `Payout`.
+- **Surfaces**: `/` (marketing), `/roster`, `/roster/[id]`, `/genres/[genre]`, `/platforms/[platform]`,
+  `/book`, `/artists/apply`, `/clients/dashboard`, `/artists/dashboard`, `/admin`.
+- **Commercial rules**: artists free; 20% commission charged to the booker; 30-day artist payouts;
+  plans £0 / £499 / £1,499. All sourced from `src/lib/site.ts`.
+- **Design language**: void/acid/concrete/industrial/offwhite tokens, square corners, monospace
+  metadata, 150ms transitions, 28s marquee. See `README.md` and `src/app/globals.css`.
 
-Unknown facts (pricing, customer counts, testimonials, case-study numbers) must be asked
-for, not fabricated.
+Unknown facts (customer counts, testimonials, case-study numbers, real artist draw figures) must
+be asked for, not fabricated. Roster names and demo records are illustrative; label them as such.
 
 ## Repo conventions
 

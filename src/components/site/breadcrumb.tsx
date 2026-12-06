@@ -1,24 +1,23 @@
 import Link from 'next/link';
-import { ChevronRight } from 'lucide-react';
 
 export function BreadcrumbTrail({ items }: { items: { name: string; path: string }[] }) {
   return (
     <nav aria-label="Breadcrumb">
-      <ol className="flex flex-wrap items-center gap-1 text-sm text-slate-500">
+      <ol className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em]">
         {items.map((item, i) => {
           const last = i === items.length - 1;
           return (
-            <li key={item.path} className="flex items-center gap-1">
+            <li key={item.path} className="flex items-center gap-2">
               {last ? (
-                <span aria-current="page" className="font-medium text-slate-700">
+                <span aria-current="page" className="text-offwhite">
                   {item.name}
                 </span>
               ) : (
-                <Link href={item.path} className="hover:text-slate-900">
+                <Link href={item.path} className="text-concrete transition-colors hover:text-acid">
                   {item.name}
                 </Link>
               )}
-              {!last && <ChevronRight className="h-3.5 w-3.5 text-slate-300" aria-hidden="true" />}
+              {!last && <span className="text-white/25" aria-hidden="true">/</span>}
             </li>
           );
         })}

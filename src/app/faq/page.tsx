@@ -8,63 +8,133 @@ import { breadcrumbSchema, faqSchema, pageMetadata } from '@/lib/seo';
 import { JsonLd } from '@/components/seo/json-ld';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Frequently asked questions',
+  title: 'FAQ — booking, fees, contracts, vetting and rights',
   description:
-    'Pricing, timelines, contracts, vetting, measurement and compliance — answers to the questions we are asked most about influencer campaigns.',
+    'Answers on commission, shortlist turnaround, minimum spend, contracts, vetting, exclusivity, usage rights and artist payouts.',
   path: '/faq',
 });
+
+const groups = [
+  {
+    code: 'GZ_FAQ_01',
+    title: 'Booking & fees',
+    indexes: [0, 1, 2, 3],
+  },
+  {
+    code: 'GZ_FAQ_02',
+    title: 'Artists & vetting',
+    indexes: [4, 7, 8],
+  },
+  {
+    code: 'GZ_FAQ_03',
+    title: 'Rights, usage & campaigns',
+    indexes: [5, 6, 9],
+  },
+];
 
 export default function FaqPage() {
   return (
     <>
       <SiteHeader />
       <main id="main">
-        <div className="border-b border-slate-200 bg-slate-50">
-          <div className="container-page py-6">
-            <BreadcrumbTrail items={[{ name: 'Home', path: '/' }, { name: 'FAQ', path: '/faq' }]} />
+        <div className="border-b border-white/15">
+          <div className="gz-container py-5">
+            <BreadcrumbTrail items={[{ name: 'GATEZERO', path: '/' }, { name: 'FAQ', path: '/faq' }]} />
           </div>
         </div>
 
-        <section className="border-b border-slate-200">
-          <div className="container-page py-12 lg:py-16">
-            <h1 className="h2">Frequently asked questions</h1>
-            <p className="lead mt-3 max-w-2xl">
+        <section className="border-b border-white/15">
+          <div className="gz-container py-12 lg:py-16">
+            <p className="gz-label-acid">GZ_FAQ / 10 ENTRIES</p>
+            <h1 className="gz-display mt-5 text-[clamp(2.5rem,7.5vw,5.5rem)] text-offwhite">
+              ASKED AT
+              <br />
+              THE DOOR<span className="text-acid">.</span>
+            </h1>
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-industrial">
               If the answer is not here, email{' '}
-              <a href={`mailto:${site.email}`} className="font-semibold text-sky-700 hover:underline">
+              <a href={`mailto:${site.email}`} className="gz-link-underline text-offwhite">
                 {site.email}
               </a>{' '}
-              — a human replies, usually within one working day.
+              — a human replies within one working day.
             </p>
           </div>
         </section>
 
-        <section className="section">
-          <div className="container-page max-w-4xl">
-            <div className="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
-              {faqs.map((faq) => (
-                <details key={faq.question} className="group px-6 py-5">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-medium text-slate-900">
-                    {faq.question}
-                    <span className="text-slate-400 transition group-open:rotate-45">+</span>
-                  </summary>
-                  <p className="mt-3 leading-relaxed text-slate-600">{faq.answer}</p>
-                </details>
-              ))}
-            </div>
+        <section className="gz-container py-10 lg:py-14">
+          <div className="grid gap-10 lg:grid-cols-[220px_1fr]">
+            <nav aria-label="FAQ sections" className="lg:sticky lg:top-24 lg:self-start">
+              <p className="gz-label mb-3">GZ_SECTIONS</p>
+              <ul className="flex gap-px overflow-x-auto border border-white/15 bg-white/15 lg:flex-col">
+                {groups.map((g) => (
+                  <li key={g.code} className="min-w-max flex-1 lg:min-w-0">
+                    <a
+                      href={`#${g.code.toLowerCase()}`}
+                      className="flex h-10 items-center bg-void px-3 font-mono text-[10px] uppercase tracking-[0.14em] text-industrial transition-colors hover:bg-white/[0.04] hover:text-acid"
+                    >
+                      {g.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
 
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-              <Link
-                href="/brief"
-                className="inline-flex justify-center rounded-xl bg-sky-600 px-5 py-3 text-sm font-semibold text-white hover:bg-sky-700"
-              >
-                Send a brief
-              </Link>
-              <Link
-                href="/for-creators#faq"
-                className="inline-flex justify-center rounded-xl border border-slate-200 px-5 py-3 text-sm font-medium text-slate-700 hover:bg-slate-50"
-              >
-                Creator questions
-              </Link>
+            <div className="space-y-10">
+              {groups.map((group) => (
+                <div key={group.code} id={group.code.toLowerCase()} className="scroll-mt-24">
+                  <div className="flex items-center justify-between border-b border-white/15 pb-2">
+                    <h2 className="font-mono text-[10px] uppercase tracking-[0.18em] text-acid">{group.title}</h2>
+                    <span className="font-mono text-[9px] tracking-[0.16em] text-concrete">{group.code}</span>
+                  </div>
+                  <div>
+                    {group.indexes.map((idx) => {
+                      const faq = faqs[idx];
+                      if (!faq) return null;
+                      return (
+                        <details key={faq.question} className="group border-b border-white/15">
+                          <summary className="flex cursor-pointer list-none items-start justify-between gap-4 py-4">
+                            <span className="flex gap-3">
+                              <span className="font-mono text-[10px] leading-5 tracking-[0.14em] text-concrete">
+                                {String(idx + 1).padStart(2, '0')}
+                              </span>
+                              <span className="font-sans text-base font-semibold leading-snug text-offwhite group-hover:text-acid">
+                                {faq.question}
+                              </span>
+                            </span>
+                            <span className="shrink-0 font-mono text-base leading-5 text-acid transition-transform duration-fast group-open:rotate-45" aria-hidden="true">
+                              +
+                            </span>
+                          </summary>
+                          <p className="pb-4 pl-9 pr-8 text-sm leading-relaxed text-industrial">{faq.answer}</p>
+                        </details>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
+
+              <div className="flex flex-col gap-3 border border-white/15 p-6 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <p className="font-sans text-base font-bold uppercase tracking-[-0.01em] text-offwhite">
+                    Still unclear?
+                  </p>
+                  <p className="mt-1 text-[13px] text-industrial">Send the date or the question. Both get answered.</p>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <Link
+                    href="/book"
+                    className="inline-flex h-11 items-center border border-acid bg-acid px-4 font-mono text-[10px] uppercase tracking-[0.16em] text-void transition-colors hover:bg-void hover:text-acid"
+                  >
+                    Request a date
+                  </Link>
+                  <Link
+                    href="/for-artists#faq"
+                    className="inline-flex h-11 items-center border border-white/25 px-4 font-mono text-[10px] uppercase tracking-[0.16em] text-industrial transition-colors hover:border-acid hover:text-acid"
+                  >
+                    Artist questions
+                  </Link>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -73,10 +143,7 @@ export default function FaqPage() {
       <JsonLd
         data={[
           faqSchema(faqs),
-          breadcrumbSchema([
-            { name: 'Home', path: '/' },
-            { name: 'FAQ', path: '/faq' },
-          ]),
+          breadcrumbSchema([{ name: 'GATEZERO', path: '/' }, { name: 'FAQ', path: '/faq' }]),
         ]}
       />
     </>

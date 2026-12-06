@@ -1,179 +1,199 @@
 'use client';
 
 import { useState } from 'react';
-import { CheckCircle2, Loader2 } from 'lucide-react';
-import { Input, Label, Select, Textarea } from '@/components/ui/input';
+import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { site } from '@/lib/site';
-import { rosterNiches } from '@/lib/roster';
+import { Input, Select, Textarea, Label } from '@/components/ui/input';
 
-export function ApplyForm() {
-  const [status, setStatus] = useState<'idle' | 'sending' | 'done' | 'error'>('idle');
-  const [error, setError] = useState('');
-  const [platforms, setPlatforms] = useState<string[]>(['Instagram']);
-
-  const toggle = (platform: string) =>
-    setPlatforms((prev) => (prev.includes(platform) ? prev.filter((p) => p !== platform) : [...prev, platform]));
+export function ApplyForm({ genres, platforms }: { genres: string[]; platforms: string[] }) {
+  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const [error, setError] = useState<string | null>(null);
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setStatus('sending');
-    setError('');
-    const form = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const fd = new FormData(form);
+    const selectedPlatforms = platforms.filter((p) => fd.get(`platform-${p}`) === 'on');
+
+    if (selectedPlatforms.length === 0) {
+      setStatus('error');
+      setError('Select at least one platform you publish on.');
+      return;
+    }
 
     const payload = {
-      name: String(form.get('name') ?? ''),
-      email: String(form.get('email') ?? ''),
-      headline: String(form.get('headline') ?? ''),
-      niche: String(form.get('niche') ?? ''),
-      bio: String(form.get('bio') ?? ''),
-      website: String(form.get('website') ?? ''),
-      audienceSize: Number(form.get('audienceSize') ?? 0) || undefined,
-      avgEngagement: Number(form.get('avgEngagement') ?? 0) || undefined,
-      rateMin: Number(form.get('rateMin') ?? 0) || undefined,
-      rateMax: Number(form.get('rateMax') ?? 0) || undefined,
-      country: String(form.get('country') ?? ''),
-      platforms,
+      name: String(fd.get('name') ?? ''),
+      email: String(fd.get('email') ?? ''),
+      genre: String(fd.get('genre') ?? ''),
+      city: String(fd.get('city') ?? ''),
+      draw: String(fd.get('draw') ?? ''),
+      link: String(fd.get('link') ?? ''),
+      bio: String(fd.get('bio') ?? ''),
+      feeMin: String(fd.get('feeMin') ?? ''),
+      platforms: selectedPlatforms,
+      consent: true,
     };
 
+    setStatus('loading');
+    setError(null);
+
     try {
-      const res = await fetch('/api/creators/apply', {
+      const res = await fetch('/api/artists/apply', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
-        throw new Error(typeof data.error === 'string' ? data.error : 'Something went wrong.');
-      }
-      setStatus('done');
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || json.ok !== true) throw new Error(json.error ?? 'Could not submit the application.');
+      setStatus('success');
+      form.reset();
     } catch (err) {
       setStatus('error');
-      setError((err as Error).message);
+      setError(err instanceof Error ? err.message : 'Something went wrong.');
     }
   }
 
-  if (status === 'done') {
+  if (status === 'success') {
     return (
-      <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-6 text-center">
-        <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-600" aria-hidden="true" />
-        <h2 className="mt-3 text-lg font-semibold text-slate-900">Application received</h2>
-        <p className="mx-auto mt-2 max-w-md text-sm text-slate-700">
-          We review applications weekly and will reply either way. Questions? Email{' '}
-          <a href={`mailto:${site.creatorEmail}`} className="font-semibold text-emerald-800 hover:underline">
-            {site.creatorEmail}
-          </a>
-          .
+      <div role="status" aria-live="polite" className="py-6">
+        <div className="flex h-12 w-12 items-center justify-center border border-acid bg-acid font-mono text-lg text-void">
+          ✓
+        </div>
+        <h2 className="gz-h2 mt-5 text-3xl">Application received</h2>
+        <p className="mt-2 text-sm leading-relaxed text-industrial">
+          Applications are reviewed weekly. If the roster has room for your sound, the desk replies
+          with next steps. If not, you will still get a reply — a real one.
         </p>
+        <div className="mt-6 flex flex-wrap gap-2">
+          <Button variant="acid" asChild>
+            <Link href="/for-artists">How representation works</Link>
+          </Button>
+          <Button variant="outline" onClick={() => setStatus('idle')}>
+            Submit another
+          </Button>
+        </div>
       </div>
     );
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-5">
+    <form onSubmit={onSubmit} className="space-y-4" noValidate>
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <Label htmlFor="name">Name</Label>
-          <Input id="name" name="name" required autoComplete="name" placeholder="Maya Rodriguez" />
+          <Label htmlFor="name">Artist name *</Label>
+          <Input id="name" name="name" required placeholder="VANTA" />
         </div>
         <div>
-          <Label htmlFor="email">Email</Label>
-          <Input id="email" name="email" type="email" required autoComplete="email" placeholder="you@email.com" />
+          <Label htmlFor="email">Email *</Label>
+          <Input id="email" name="email" type="email" required placeholder="YOU@DOMAIN.CO" />
         </div>
-      </div>
-
-      <div>
-        <Label htmlFor="headline">One line about your content</Label>
-        <Input id="headline" name="headline" required placeholder="Fashion & lifestyle creator turning everyday outfits into saves" />
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <Label htmlFor="niche">Primary niche</Label>
-          <Select id="niche" name="niche" required defaultValue="">
+          <Label htmlFor="genre">Primary genre *</Label>
+          <Select id="genre" name="genre" required defaultValue="">
             <option value="" disabled>
-              Select a niche
+              SELECT A GENRE
             </option>
-            {rosterNiches.map((n) => (
-              <option key={n} value={n}>
-                {n}
+            {genres.map((g) => (
+              <option key={g} value={g}>
+                {g.toUpperCase()}
               </option>
             ))}
-            <option value="Other">Other</option>
           </Select>
         </div>
         <div>
-          <Label htmlFor="country">Based in</Label>
-          <Input id="country" name="country" placeholder="London, UK" />
+          <Label htmlFor="city">Based in *</Label>
+          <Input id="city" name="city" required placeholder="BERLIN, DE" />
+        </div>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div>
+          <Label htmlFor="draw">Typical draw</Label>
+          <Input id="draw" name="draw" type="number" min={0} placeholder="400" />
+        </div>
+        <div>
+          <Label htmlFor="feeMin">Fee floor (GBP)</Label>
+          <Input id="feeMin" name="feeMin" type="number" min={0} placeholder="1200" />
         </div>
       </div>
 
       <fieldset>
-        <legend className="mb-2 text-sm font-medium text-slate-700">Platforms</legend>
-        <div className="flex flex-wrap gap-2">
-          {site.platforms.map((platform) => {
-            const active = platforms.includes(platform);
-            return (
-              <button
-                key={platform}
-                type="button"
-                aria-pressed={active}
-                onClick={() => toggle(platform)}
-                className={`rounded-full border px-3.5 py-1.5 text-sm font-medium transition ${
-                  active
-                    ? 'border-sky-600 bg-sky-50 text-sky-700'
-                    : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
-                }`}
-              >
-                {platform}
-              </button>
-            );
-          })}
+        <legend className="mb-2 block font-mono text-[11px] uppercase tracking-[0.18em] text-concrete">
+          Platforms *
+        </legend>
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+          {platforms.map((p) => (
+            <label
+              key={p}
+              className="flex cursor-pointer items-center gap-2 border border-white/15 px-2.5 py-2 text-[11px] uppercase tracking-[0.1em] text-industrial transition-colors hover:border-white/40 has-[:checked]:border-acid has-[:checked]:text-acid"
+            >
+              <input
+                type="checkbox"
+                name={`platform-${p}`}
+                className="h-3 w-3 appearance-none border border-white/40 checked:border-acid checked:bg-acid"
+              />
+              {p}
+            </label>
+          ))}
         </div>
       </fieldset>
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div>
-          <Label htmlFor="audienceSize">Total audience</Label>
-          <Input id="audienceSize" name="audienceSize" type="number" min="0" placeholder="250000" />
-        </div>
-        <div>
-          <Label htmlFor="avgEngagement">Average engagement %</Label>
-          <Input id="avgEngagement" name="avgEngagement" type="number" step="0.1" min="0" max="100" placeholder="4.2" />
-        </div>
-        <div>
-          <Label htmlFor="rateMin">Rate from (£ per post)</Label>
-          <Input id="rateMin" name="rateMin" type="number" min="0" placeholder="1500" />
-        </div>
-        <div>
-          <Label htmlFor="rateMax">Rate up to (£ per post)</Label>
-          <Input id="rateMax" name="rateMax" type="number" min="0" placeholder="4000" />
-        </div>
+      <div>
+        <Label htmlFor="link">Best set or profile link *</Label>
+        <Input id="link" name="link" type="url" required placeholder="HTTPS://SOUNDCLOUD.COM/..." />
+        <p className="mt-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-concrete">
+          A recorded set tells us more than any bio. Link the one you would want booked.
+        </p>
       </div>
 
       <div>
-        <Label htmlFor="website">Main profile link</Label>
-        <Input id="website" name="website" placeholder="https://instagram.com/yourhandle" />
+        <Label htmlFor="bio">Short bio *</Label>
+        <Textarea
+          id="bio"
+          name="bio"
+          required
+          rows={4}
+          minLength={40}
+          placeholder="WHAT YOU PLAY, WHERE YOU HAVE PLAYED, WHAT MAKES A ROOM WORK FOR YOU…"
+        />
       </div>
 
-      <div>
-        <Label htmlFor="bio">Tell us about your audience</Label>
-        <Textarea id="bio" name="bio" placeholder="Who follows you, where they are, what they buy, and what brands you have worked with." />
+      <div className="flex items-start gap-3 border border-white/15 bg-white/[0.02] p-3">
+        <input
+          id="consent"
+          name="consent"
+          type="checkbox"
+          required
+          className="mt-0.5 h-4 w-4 shrink-0 appearance-none border border-white/40 checked:border-acid checked:bg-acid"
+        />
+        <label htmlFor="consent" className="text-[12px] leading-relaxed text-industrial">
+          I agree to GATEZERO reviewing this application under the{' '}
+          <Link href="/legal/artist-terms" className="text-acid underline underline-offset-2">
+            artist terms
+          </Link>{' '}
+          and{' '}
+          <Link href="/legal/privacy" className="text-acid underline underline-offset-2">
+            privacy policy
+          </Link>
+          . *
+        </label>
       </div>
 
-      {status === 'error' && (
-        <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
-          {error || 'Something went wrong. Please email us instead.'}
+      {error && (
+        <p role="alert" className="border-l-2 border-red-500 pl-3 text-[13px] text-red-400">
+          {error}
         </p>
       )}
 
-      <div className="flex flex-col gap-3 border-t border-slate-100 pt-5 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-xs text-slate-500">Free to apply. Free to be listed. No exclusivity.</p>
-        <Button type="submit" variant="secondary" size="lg" disabled={status === 'sending'}>
-          {status === 'sending' && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
-          {status === 'sending' ? 'Submitting…' : 'Submit application'}
-        </Button>
-      </div>
+      <Button type="submit" variant="acid" size="lg" className="w-full" disabled={status === 'loading'}>
+        {status === 'loading' ? 'Submitting…' : 'Submit application ↗'}
+      </Button>
+      <p className="text-center font-mono text-[9px] uppercase tracking-[0.14em] text-concrete">
+        Free to apply · No exclusivity · Reviewed weekly
+      </p>
     </form>
   );
 }

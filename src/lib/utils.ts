@@ -30,17 +30,29 @@ export function formatCount(value: number | null | undefined) {
   return String(value);
 }
 
-export function formatRate(min?: number | null, max?: number | null) {
-  if (!min && !max) return 'On request';
+export function formatFee(min?: number | null, max?: number | null) {
+  if (!min && !max) return 'ON REQUEST';
   if (min && max && min !== max) return `${formatMoney(min)}–${formatMoney(max)}`;
   return formatMoney(min ?? max);
 }
 
+/** Event-style date: 14.03.26 — monospace metadata convention. */
 export function formatDate(value: Date | string | null | undefined) {
   if (!value) return '—';
   const d = typeof value === 'string' ? new Date(value) : value;
   if (Number.isNaN(d.getTime())) return '—';
-  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  const day = String(d.getUTCDate()).padStart(2, '0');
+  const month = String(d.getUTCMonth() + 1).padStart(2, '0');
+  const year = String(d.getUTCFullYear()).slice(2);
+  return `${day}.${month}.${year}`;
+}
+
+/** Long form for prose: 14 March 2026 */
+export function formatDateLong(value: Date | string | null | undefined) {
+  if (!value) return '—';
+  const d = typeof value === 'string' ? new Date(value) : value;
+  if (Number.isNaN(d.getTime())) return '—';
+  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 }
 
 export function titleCase(value: string) {

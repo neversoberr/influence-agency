@@ -1,94 +1,91 @@
 /**
- * Demo workspace data used when no database is connected, so the product
- * screens are explorable in a preview deployment. All figures are illustrative.
+ * Demo workspace data used when no database is connected, so product screens are
+ * explorable in a preview. All figures are illustrative.
+ * Codes use the GZ_ convention from the design language.
  */
 
-export const demoCampaigns = [
+export const demoBookings = [
   {
-    id: 'cmp-spring-launch',
-    title: 'Spring launch — 6 creators',
-    brand: 'Sample Brand Co.',
-    status: 'ACTIVE',
-    budget: 24000,
-    currency: 'GBP',
-    startDate: '2026-03-02',
-    endDate: '2026-04-12',
-    deliverables: 18,
-    approved: 11,
-    creators: ['Maya Rodriguez', 'Jonas Keller', 'Priya Shah', 'Theo Bennett', 'Aisha Noor', 'Sam Okafor'],
+    id: 'bkg-0412',
+    code: 'GZ_0412',
+    title: 'TUNNELS — all night',
+    venue: 'Tunnels Arch, London',
+    status: 'CONFIRMED',
+    fee: 8400,
+    date: '2026-03-14',
+    artists: ['VANTA', 'KRV', 'SABLE HEX'],
+    ticketsSold: 612,
+    capacity: 800,
   },
   {
-    id: 'cmp-summer-collection',
-    title: 'Summer collection teaser',
-    brand: 'Sample Brand Co.',
-    status: 'DRAFT',
-    budget: 12000,
-    currency: 'GBP',
-    startDate: '2026-05-06',
-    endDate: '2026-06-01',
-    deliverables: 6,
-    approved: 0,
-    creators: ['Lena Fischer', 'Marcus Hale'],
+    id: 'bkg-0418',
+    code: 'GZ_0418',
+    title: 'BAHN — label showcase',
+    venue: 'Bahn, Berlin',
+    status: 'HOLD',
+    fee: 5200,
+    date: '2026-04-02',
+    artists: ['NULLFIELD', 'ECHO CELL'],
+    ticketsSold: 0,
+    capacity: 450,
   },
   {
-    id: 'cmp-always-on',
-    title: 'Always-on creator programme',
-    brand: 'Sample Brand Co.',
-    status: 'ACTIVE',
-    budget: 8000,
-    currency: 'GBP',
-    startDate: '2026-01-06',
-    endDate: '2026-12-20',
-    deliverables: 12,
-    approved: 7,
-    creators: ['Ruby Chen', 'Tom Whitfield', 'Diego Santos'],
+    id: 'bkg-0421',
+    code: 'GZ_0421',
+    title: 'SECTION 8 — hard groove',
+    venue: 'Section 8, Rotterdam',
+    status: 'CONFIRMED',
+    fee: 6100,
+    date: '2026-04-18',
+    artists: ['FAULT LINE', 'IRIS VALE'],
+    ticketsSold: 488,
+    capacity: 650,
   },
   {
-    id: 'cmp-autumn-close',
-    title: 'Autumn retention push',
-    brand: 'Sample Brand Co.',
+    id: 'bkg-0399',
+    code: 'GZ_0399',
+    title: 'GRID — opening night',
+    venue: 'Grid, Manchester',
     status: 'COMPLETED',
-    budget: 18000,
-    currency: 'GBP',
-    startDate: '2025-09-01',
-    endDate: '2025-10-15',
-    deliverables: 14,
-    approved: 14,
-    creators: ['Nadia Petrova', 'Maya Rodriguez'],
+    fee: 3900,
+    date: '2026-01-24',
+    artists: ['SABLE HEX', 'MONO SHIFT'],
+    ticketsSold: 402,
+    capacity: 420,
   },
 ];
 
 export const demoDeliverables = [
-  { id: 'd1', campaign: 'Spring launch — 6 creators', creator: 'Maya Rodriguez', platform: 'Instagram', type: 'Reel', status: 'APPROVED', dueDate: '2026-03-08' },
-  { id: 'd2', campaign: 'Spring launch — 6 creators', creator: 'Jonas Keller', platform: 'TikTok', type: 'In-feed video', status: 'SUBMITTED', dueDate: '2026-03-10' },
-  { id: 'd3', campaign: 'Spring launch — 6 creators', creator: 'Priya Shah', platform: 'YouTube', type: 'Dedicated review', status: 'APPROVED', dueDate: '2026-03-14' },
-  { id: 'd4', campaign: 'Always-on creator programme', creator: 'Ruby Chen', platform: 'Instagram', type: 'Carousel', status: 'PENDING', dueDate: '2026-03-20' },
-  { id: 'd5', campaign: 'Always-on creator programme', creator: 'Tom Whitfield', platform: 'YouTube', type: 'Shorts', status: 'REVISION_REQUESTED', dueDate: '2026-03-22' },
-  { id: 'd6', campaign: 'Spring launch — 6 creators', creator: 'Sam Okafor', platform: 'Twitch', type: 'Stream segment', status: 'APPROVED', dueDate: '2026-03-26' },
+  { id: 'd1', code: 'GZ_D01', campaign: 'TUNNELS — all night', artist: 'VANTA', platform: 'SoundCloud', type: 'Recorded set', status: 'APPROVED', dueDate: '2026-03-18' },
+  { id: 'd2', code: 'GZ_D02', campaign: 'TUNNELS — all night', artist: 'KRV', platform: 'TikTok', type: 'Set clip', status: 'SUBMITTED', dueDate: '2026-03-19' },
+  { id: 'd3', code: 'GZ_D03', campaign: 'BAHN — label showcase', artist: 'NULLFIELD', platform: 'YouTube', type: 'Aftermovie', status: 'PENDING', dueDate: '2026-04-10' },
+  { id: 'd4', code: 'GZ_D04', campaign: 'SECTION 8 — hard groove', artist: 'IRIS VALE', platform: 'Instagram', type: 'Artist portrait', status: 'APPROVED', dueDate: '2026-04-14' },
+  { id: 'd5', code: 'GZ_D05', campaign: 'SECTION 8 — hard groove', artist: 'FAULT LINE', platform: 'SoundCloud', type: 'Guest mix', status: 'REVISION_REQUESTED', dueDate: '2026-04-16' },
+  { id: 'd6', code: 'GZ_D06', campaign: 'GRID — opening night', artist: 'MONO SHIFT', platform: 'Bandcamp', type: 'Limited edition', status: 'APPROVED', dueDate: '2026-02-02' },
 ];
 
 export const demoInvoices = [
-  { id: 'i1', number: 'INV-1042', campaign: 'Spring launch — 6 creators', status: 'SENT', creatorFees: 12000, commission: 2400, plan: 499, total: 14899, dueDate: '2026-04-11' },
-  { id: 'i2', number: 'INV-1039', campaign: 'Always-on creator programme', status: 'PAID', creatorFees: 4000, commission: 800, plan: 499, total: 5299, dueDate: '2026-03-05' },
-  { id: 'i3', number: 'INV-1031', campaign: 'Autumn retention push', status: 'PAID', creatorFees: 9000, commission: 1800, plan: 499, total: 11299, dueDate: '2025-11-01' },
-  { id: 'i4', number: 'INV-1044', campaign: 'Summer collection teaser', status: 'DRAFT', creatorFees: 6000, commission: 1200, plan: 499, total: 7699, dueDate: '2026-05-31' },
+  { id: 'i1', code: 'GZ_INV_1042', booking: 'TUNNELS — all night', status: 'SENT', artistFees: 6720, commission: 1344, plan: 499, total: 8563, dueDate: '2026-04-13' },
+  { id: 'i2', code: 'GZ_INV_1039', booking: 'SECTION 8 — hard groove', status: 'PAID', artistFees: 4880, commission: 976, plan: 499, total: 6355, dueDate: '2026-03-08' },
+  { id: 'i3', code: 'GZ_INV_1031', booking: 'GRID — opening night', status: 'PAID', artistFees: 3120, commission: 624, plan: 499, total: 4243, dueDate: '2025-12-01' },
+  { id: 'i4', code: 'GZ_INV_1044', booking: 'BAHN — label showcase', status: 'DRAFT', artistFees: 4160, commission: 832, plan: 499, total: 5491, dueDate: '2026-04-27' },
 ];
 
 export const demoPayouts = [
-  { id: 'p1', campaign: 'Spring launch — 6 creators', amount: 1800, status: 'COMPLETED', paidAt: '2026-03-18' },
-  { id: 'p2', campaign: 'Always-on creator programme', amount: 1400, status: 'PENDING', paidAt: null },
-  { id: 'p3', campaign: 'Autumn retention push', amount: 3200, status: 'COMPLETED', paidAt: '2025-10-29' },
+  { id: 'p1', code: 'GZ_PAY_01', booking: 'TUNNELS — all night', amount: 2240, status: 'COMPLETED', paidAt: '2026-03-30' },
+  { id: 'p2', code: 'GZ_PAY_02', booking: 'SECTION 8 — hard groove', amount: 1710, status: 'PENDING', paidAt: null },
+  { id: 'p3', code: 'GZ_PAY_03', booking: 'GRID — opening night', amount: 1280, status: 'COMPLETED', paidAt: '2025-12-10' },
 ];
 
-export const demoBriefs = [
-  { id: 'b1', name: 'Jordan Lee', email: 'jordan@northwind.example', company: 'Northwind', budget: 15000, platforms: ['Instagram', 'TikTok'], status: 'NEW', createdAt: '2026-03-01' },
-  { id: 'b2', name: 'Sasha Ivanova', email: 'sasha@lumen.example', company: 'Lumen Studio', budget: 7500, platforms: ['YouTube'], status: 'REVIEWING', createdAt: '2026-02-27' },
-  { id: 'b3', name: 'Chris Doyle', email: 'chris@kite.example', company: 'Kite', budget: 30000, platforms: ['TikTok', 'Instagram', 'YouTube'], status: 'SENT', createdAt: '2026-02-24' },
-  { id: 'b4', name: 'Amara Nwosu', email: 'amara@ardent.example', company: 'Ardent', budget: 3000, platforms: ['Instagram'], status: 'WON', createdAt: '2026-02-19' },
+export const demoRequests = [
+  { id: 'r1', code: 'GZ_R01', name: 'Jordan Lee', email: 'jordan@tunnels.example', company: 'TUNNELS', budget: 9000, platforms: ['SoundCloud', 'Instagram'], status: 'NEW', createdAt: '2026-03-01' },
+  { id: 'r2', code: 'GZ_R02', name: 'Sasha Ivanova', email: 'sasha@bahn.example', company: 'BAHN', budget: 5200, platforms: ['SoundCloud'], status: 'REVIEWING', createdAt: '2026-02-27' },
+  { id: 'r3', code: 'GZ_R03', name: 'Chris Doyle', email: 'chris@grid.example', company: 'GRID', budget: 15000, platforms: ['TikTok', 'Instagram', 'YouTube'], status: 'SENT', createdAt: '2026-02-24' },
+  { id: 'r4', code: 'GZ_R04', name: 'Amara Nwosu', email: 'amara@section8.example', company: 'SECTION 8', budget: 3000, platforms: ['Instagram'], status: 'WON', createdAt: '2026-02-19' },
 ];
 
 export const demoApplications = [
-  { id: 'a1', name: 'Ify Adeyemi', niche: 'Beauty', platforms: ['Instagram', 'TikTok'], audience: 88000, engagement: 4.6, status: 'PENDING' },
-  { id: 'a2', name: 'Rob Kaczmarek', niche: 'Gaming', platforms: ['Twitch'], audience: 240000, engagement: 6.9, status: 'PENDING' },
-  { id: 'a3', name: 'Hana Suzuki', niche: 'Travel', platforms: ['Instagram', 'YouTube'], audience: 152000, engagement: 3.4, status: 'APPROVED' },
+  { id: 'a1', code: 'GZ_A01', name: 'IFX', genre: 'Electro', platforms: ['SoundCloud', 'Bandcamp'], draw: 380, engagement: 4.6, status: 'PENDING' },
+  { id: 'a2', code: 'GZ_A02', name: 'ROB K', genre: 'Jungle', platforms: ['SoundCloud', 'TikTok'], draw: 720, engagement: 6.9, status: 'PENDING' },
+  { id: 'a3', code: 'GZ_A03', name: 'HANA', genre: 'Ambient', platforms: ['Bandcamp', 'YouTube'], draw: 160, engagement: 3.4, status: 'APPROVED' },
 ];

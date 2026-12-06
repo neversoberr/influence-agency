@@ -3,15 +3,13 @@ import { site } from '@/lib/site';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: site.name,
-    short_name: 'InfluenceAgency',
+    name: `${site.name} — underground artist booking`,
+    short_name: 'GATEZERO',
     description: site.description,
     start_url: '/',
     display: 'standalone',
-    background_color: '#ffffff',
-    theme_color: '#0284c7',
-    icons: [
-      { src: '/icon.svg', sizes: 'any', type: 'image/svg+xml' },
-    ],
+    background_color: '#0B0F00',
+    theme_color: '#C8FF00',
+    icons: [{ src: '/icon.svg', sizes: 'any', type: 'image/svg+xml' }],
   };
 }

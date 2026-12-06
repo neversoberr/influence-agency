@@ -50,7 +50,7 @@ export function organizationSchema() {
     email: site.email,
     telephone: site.phone,
     description: site.description,
-    areaServed: 'GB',
+    areaServed: ['GB', 'EU'],
     sameAs: Object.values(site.social),
   };
 }
@@ -71,13 +71,13 @@ export function serviceSchema(services: { name: string; description: string; slu
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
-    name: 'Influencer marketing and creator management',
-    serviceType: 'Influencer marketing agency',
+    name: 'Artist booking and management',
+    serviceType: 'Music talent agency',
     provider: { '@id': orgId },
-    areaServed: 'GB',
+    areaServed: ['GB', 'EU'],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'Influencer marketing services',
+      name: 'GATEZERO services',
       itemListElement: services.map((s) => ({
         '@type': 'Offer',
         itemOffered: {
@@ -120,7 +120,7 @@ export function productSchema(plans: { name: string; summary: string; priceMonth
   return {
     '@context': 'https://schema.org',
     '@type': 'Product',
-    name: `${site.name} campaign management`,
+    name: `${site.name} booking desk`,
     description: site.description,
     brand: { '@id': orgId },
     offers: plans.map((p) => ({
@@ -134,27 +134,58 @@ export function productSchema(plans: { name: string; summary: string; priceMonth
   };
 }
 
-export function profileSchema(creator: {
+export function profileSchema(artist: {
   name: string;
   headline?: string | null;
   bio?: string | null;
-  image?: string | null;
   url: string;
-  niche?: string | null;
-  followers?: number | null;
+  genre?: string | null;
   platforms?: { platform: string; handle: string; url?: string | null }[];
 }) {
   return {
     '@context': 'https://schema.org',
     '@type': 'ProfilePage',
     mainEntity: {
-      '@type': 'Person',
-      name: creator.name,
-      description: creator.headline ?? creator.bio ?? undefined,
-      image: creator.image ?? undefined,
-      jobTitle: creator.niche ? `${creator.niche} creator` : 'Content creator',
-      url: creator.url,
-      sameAs: creator.platforms?.map((p) => p.url).filter(Boolean) as string[] | undefined,
+      '@type': 'MusicGroup',
+      name: artist.name,
+      description: artist.headline ?? artist.bio ?? undefined,
+      genre: artist.genre ?? undefined,
+      url: artist.url,
+      sameAs: artist.platforms?.map((p) => p.url).filter(Boolean) as string[] | undefined,
     },
+  };
+}
+
+/** Music event schema — used for booking/event pages. */
+export function eventSchema(event: {
+  name: string;
+  startDate: string;
+  location: string;
+  url: string;
+  performers: string[];
+  price?: number;
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'MusicEvent',
+    name: event.name,
+    startDate: event.startDate,
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    location: { '@type': 'Place', name: event.location },
+    performer: event.performers.map((p) => ({ '@type': 'MusicGroup', name: p })),
+    organizer: { '@id': orgId },
+    url: event.url,
+    ...(event.price
+      ? {
+          offers: {
+            '@type': 'Offer',
+            price: event.price,
+            priceCurrency: 'GBP',
+            availability: 'https://schema.org/InStock',
+            url: event.url,
+          },
+        }
+      : {}),
   };
 }

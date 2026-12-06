@@ -6,7 +6,7 @@ import { registerSchema } from '@/lib/validations';
 export async function POST(req: Request) {
   if (!process.env.DATABASE_URL) {
     return NextResponse.json(
-      { error: 'Registration needs a database. Set DATABASE_URL and run `npm run db:push`.' },
+      { ok: false, error: 'Registration needs a database. Set DATABASE_URL and run `npm run db:push`.' },
       { status: 503 }
     );
   }
@@ -15,12 +15,12 @@ export async function POST(req: Request) {
   try {
     body = await req.json();
   } catch {
-    return NextResponse.json({ error: 'Invalid JSON body' }, { status: 400 });
+    return NextResponse.json({ ok: false, error: 'Invalid JSON body' }, { status: 400 });
   }
 
   const parsed = registerSchema.safeParse(body);
   if (!parsed.success) {
-    return NextResponse.json({ error: parsed.error.errors[0]?.message ?? 'Invalid details' }, { status: 400 });
+    return NextResponse.json({ ok: false, error: parsed.error.errors[0]?.message ?? 'Invalid details' }, { status: 400 });
   }
 
   const { name, email, password, role, companyName } = parsed.data;
@@ -28,7 +28,7 @@ export async function POST(req: Request) {
 
   const existing = await prisma.user.findUnique({ where: { email: normalised } });
   if (existing) {
-    return NextResponse.json({ error: 'An account with that email already exists.' }, { status: 409 });
+    return NextResponse.json({ ok: false, error: 'An account with that email already exists.' }, { status: 409 });
   }
 
   const hashed = await bcrypt.hash(password, 10);

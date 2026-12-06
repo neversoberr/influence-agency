@@ -1,59 +1,37 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { Check, Minus } from 'lucide-react';
 import { SiteHeader } from '@/components/site/header';
 import { SiteFooter } from '@/components/site/footer';
-import { Badge } from '@/components/ui/badge';
-import { commission, creatorPlan, plans, site } from '@/lib/site';
+import { BreadcrumbTrail } from '@/components/site/breadcrumb';
+import { artistPlan, commission, faqs, plans, site } from '@/lib/site';
 import { breadcrumbSchema, faqSchema, pageMetadata, productSchema } from '@/lib/seo';
 import { JsonLd } from '@/components/seo/json-ld';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Pricing',
+  title: 'Rates — plans, commission and artist payouts',
   description:
-    'Transparent influencer campaign pricing: free self-serve access, £499/month Managed with a dedicated campaign manager, £1,499/month Agency partner. Creators never pay to be listed.',
+    'Transparent rates: free to browse and book, £499 and £1,499 monthly plans for promoters and brands, 20% commission charged to the booker, artists paid in 30 days.',
   path: '/pricing',
+  keywords: ['DJ booking fees', 'artist agency commission', 'talent agency pricing'],
 });
 
-const comparison: { feature: string; values: (string | boolean)[] }[] = [
-  { feature: 'Talent marketplace access', values: [true, true, true] },
-  { feature: 'Briefs per month', values: ['2', 'Unlimited', 'Unlimited'] },
-  { feature: 'Creator shortlist turnaround', values: ['48h', '48h', '24h priority'] },
-  { feature: 'Dedicated campaign manager', values: [false, true, true] },
-  { feature: 'Content review and revisions', values: ['Self-managed', '2 rounds', 'Unlimited rounds'] },
-  { feature: 'Consolidated invoicing', values: ['Per campaign', 'Monthly', 'Monthly + PO support'] },
-  { feature: 'Campaign reporting', values: ['Standard', '5 working days', '5 working days + dashboard'] },
-  { feature: 'Seats included', values: ['1', '3', '10'] },
-  { feature: 'Multi-brand workspaces', values: [false, false, true] },
-  { feature: 'API and CSV export', values: [false, false, true] },
-  { feature: 'Quarterly strategy review', values: [false, false, true] },
-  { feature: 'Custom payment terms', values: [false, false, true] },
+const feeRows = [
+  ['Artist fee', 'Agreed per date with the artist', 'Paid to the artist in full within 30 days'],
+  ['Agency commission', '20% of artist fee', 'Charged to the booker, itemised on the invoice'],
+  ['Travel', 'At cost, quoted up front', 'Trains, flights, transfers, overnight'],
+  ['Rider / backline', 'At cost, quoted up front', 'Booth gear, monitors, hospitality per the rider'],
+  ['Plan fee', '£0 / £499 / £1,499 per month', 'Only where a monthly plan is in place'],
 ];
 
-const pricingFaqs = [
-  {
-    question: 'Is commission included in the plan price?',
-    answer: `No. Plan prices cover the platform and management. Agency commission is charged separately on creator spend and disclosed per campaign — our standard rate is ${Math.round(
-      commission.agency * 100
-    )}%, negotiable for always-on programmes.`,
-  },
-  {
-    question: 'What counts as creator spend?',
-    answer:
-      'The fees paid to creators for deliverables. Usage rights, paid amplification and event costs are quoted separately and shown on the same invoice.',
-  },
-  {
-    question: 'Is there a minimum campaign budget?',
-    answer: 'No minimum on self-serve. Managed plans are designed for brands spending at least £5,000 a month on creators.',
-  },
-  {
-    question: 'Can we cancel?',
-    answer: 'Yes — monthly plans can be cancelled with 30 days notice. There is no annual lock-in unless you ask for one.',
-  },
-  {
-    question: 'How are invoices paid?',
-    answer: `Invoices are issued with ${commission.paymentTerms}-day terms and can be paid by card or bank transfer. Every invoice shows creator fees and commission as separate lines.`,
-  },
+const included = [
+  'Availability checks against the roster and wider network',
+  'Fee negotiation within the artist floor and ceiling',
+  'Contract drafting and issuance',
+  'Rider and tech spec coordination',
+  'Travel booking and confirmation',
+  'Artist payout processing on 30-day terms',
+  'One consolidated invoice per booking',
+  'Announcement assets and set links',
 ];
 
 export default function PricingPage() {
@@ -61,99 +39,121 @@ export default function PricingPage() {
     <>
       <SiteHeader />
       <main id="main">
-        <section className="border-b border-slate-200 bg-gradient-to-b from-slate-50 to-white">
-          <div className="container-page py-16 text-center lg:py-20">
-            <span className="eyebrow">Pricing</span>
-            <h1 className="h1 mx-auto mt-5 max-w-3xl">Pay for management, not for access</h1>
-            <p className="lead mx-auto mt-5 max-w-2xl">
-              Browsing the roster and sending a brief is free. Creator fees are paid to creators;
-              commission is disclosed. Management is a flat monthly fee.
+        <div className="border-b border-white/15">
+          <div className="gz-container py-5">
+            <BreadcrumbTrail items={[{ name: 'GATEZERO', path: '/' }, { name: 'Rates', path: '/pricing' }]} />
+          </div>
+        </div>
+
+        <section className="border-b border-white/15">
+          <div className="gz-container py-12 lg:py-16">
+            <p className="gz-label-acid">GZ_RATES / NO SURPRISES</p>
+            <h1 className="gz-display mt-5 max-w-3xl text-[clamp(2.5rem,7.5vw,5.5rem)] text-offwhite">
+              THE PRICE
+              <br />
+              IS ON
+              <br />
+              THE <span className="text-acid">WALL.</span>
+            </h1>
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-industrial sm:text-lg">
+              {commission.agency * 100}% commission, charged to the booker. Artists are never charged
+              a listing fee and commission is never taken out of their fee. No minimum spend.
             </p>
           </div>
         </section>
 
-        <section className="section pt-12">
-          <div className="container-page grid gap-6 lg:grid-cols-3">
+        {/* Plans */}
+        <section className="gz-container py-10 lg:py-14">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="gz-label-acid">GZ_PLANS / 03</p>
+              <h2 className="gz-h2 mt-3">Booker plans</h2>
+            </div>
+            <p className="max-w-xs font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em] text-concrete">
+              Monthly plans, cancel with 30 days notice. Booking commission applies on every plan.
+            </p>
+          </div>
+
+          <div className="mt-8 grid gap-px border border-white/15 bg-white/15 lg:grid-cols-3">
             {plans.map((plan) => (
               <div
                 key={plan.slug}
-                className={`flex flex-col rounded-3xl border p-7 ${
-                  plan.highlight
-                    ? 'border-sky-300 bg-sky-50/40 shadow-md ring-1 ring-sky-200'
-                    : 'border-slate-200 bg-white'
-                }`}
+                className={plan.highlight ? 'relative bg-acid p-6 text-void sm:p-7' : 'flex flex-col bg-void p-6 sm:p-7'}
               >
                 <div className="flex items-center justify-between">
-                  <h2 className="font-semibold text-slate-900">{plan.name}</h2>
-                  {plan.highlight && <Badge variant="sky">Most popular</Badge>}
+                  <span className={`font-mono text-[10px] uppercase tracking-[0.18em] ${plan.highlight ? 'text-void/70' : 'text-concrete'}`}>
+                    {plan.code}
+                  </span>
+                  {plan.highlight && (
+                    <span className="border border-void/30 px-2 py-1 font-mono text-[9px] uppercase tracking-[0.16em]">
+                      RECOMMENDED
+                    </span>
+                  )}
                 </div>
-                <p className="mt-4 flex items-baseline gap-1">
-                  <span className="text-4xl font-bold text-slate-900">{plan.priceLabel}</span>
-                  <span className="text-sm text-slate-500">{plan.cadence}</span>
+                <h3 className="mt-5 font-sans text-2xl font-black uppercase tracking-[-0.02em]">{plan.name}</h3>
+                <p className="mt-3 flex items-baseline gap-2">
+                  <span className="font-sans text-5xl font-black leading-none tracking-[-0.04em]">{plan.priceLabel}</span>
+                  <span className={`font-mono text-[10px] uppercase tracking-[0.14em] ${plan.highlight ? 'text-void/70' : 'text-concrete'}`}>
+                    {plan.cadence}
+                  </span>
                 </p>
-                <p className="mt-3 text-sm text-slate-600">{plan.summary}</p>
-                <ul className="mt-6 flex-1 space-y-2.5">
+                <p className={`mt-4 text-sm leading-relaxed ${plan.highlight ? 'text-void/80' : 'text-industrial'}`}>
+                  {plan.summary}
+                </p>
+                <p className={`mt-3 font-mono text-[10px] uppercase tracking-[0.14em] ${plan.highlight ? 'text-void/60' : 'text-concrete'}`}>
+                  {plan.seats} {plan.seats === 1 ? 'USER' : 'USERS'}
+                </p>
+                <ul className="mt-5 flex-1 space-y-2 border-t border-current/15 pt-4">
                   {plan.features.map((f) => (
-                    <li key={f} className="flex items-start gap-2 text-sm text-slate-700">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
-                      {f}
+                    <li key={f} className="flex items-start gap-2 text-[13px] leading-snug">
+                      <span className={plan.highlight ? 'text-void' : 'text-acid'}>▸</span>
+                      <span className={plan.highlight ? 'text-void/90' : 'text-industrial'}>{f}</span>
                     </li>
                   ))}
                 </ul>
                 <Link
                   href={plan.href}
-                  className={`mt-7 inline-flex items-center justify-center rounded-xl px-4 py-3 text-sm font-semibold ${
+                  className={`mt-6 inline-flex h-12 items-center justify-center border font-mono text-[11px] uppercase tracking-[0.16em] transition-colors duration-fast ${
                     plan.highlight
-                      ? 'bg-sky-600 text-white hover:bg-sky-700'
-                      : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                      ? 'border-void bg-void text-acid hover:bg-transparent hover:text-void'
+                      : 'border-white/30 text-offwhite hover:border-acid hover:bg-acid hover:text-void'
                   }`}
                 >
                   {plan.cta}
                 </Link>
-                <p className="mt-3 text-center text-xs text-slate-500">
-                  {plan.seats} {plan.seats === 1 ? 'seat' : 'seats'} included
-                </p>
               </div>
             ))}
           </div>
-          <p className="container-page mt-8 text-center text-sm text-slate-500">
-            Creator fees and {Math.round(commission.agency * 100)}% agency commission are billed
-            separately and itemised on every invoice.
-          </p>
         </section>
 
-        <section className="section border-y border-slate-200 bg-slate-50">
-          <div className="container-page">
-            <h2 className="h2">Compare plans</h2>
-            <div className="mt-8 overflow-x-auto rounded-2xl border border-slate-200 bg-white">
-              <table className="w-full min-w-[640px] text-left text-sm">
-                <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+        {/* Fee breakdown */}
+        <section className="gz-container py-10 lg:py-14">
+          <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+            <div>
+              <p className="gz-label-acid">GZ_BREAKDOWN</p>
+              <h2 className="gz-h2 mt-3">Where the money goes</h2>
+              <p className="mt-4 max-w-sm text-sm leading-relaxed text-industrial">
+                Every quote has five lines. If a quote you receive does not, ask for it in writing
+                before signing anything.
+              </p>
+            </div>
+            <div className="overflow-x-auto border border-white/15">
+              <table className="w-full text-left">
+                <thead className="border-b border-white/15">
                   <tr>
-                    <th className="px-5 py-4 font-medium">Feature</th>
-                    {plans.map((p) => (
-                      <th key={p.slug} className="px-5 py-4 font-medium">
-                        {p.name}
+                    {['LINE', 'RATE', 'NOTES'].map((h) => (
+                      <th key={h} className="px-4 py-3 font-mono text-[9px] font-normal uppercase tracking-[0.16em] text-concrete">
+                        {h}
                       </th>
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
-                  {comparison.map((row) => (
-                    <tr key={row.feature}>
-                      <td className="px-5 py-3.5 font-medium text-slate-900">{row.feature}</td>
-                      {row.values.map((value, i) => (
-                        <td key={i} className="px-5 py-3.5 text-slate-600">
-                          {typeof value === 'boolean' ? (
-                            value ? (
-                              <Check className="h-4 w-4 text-emerald-600" aria-label="Included" />
-                            ) : (
-                              <Minus className="h-4 w-4 text-slate-300" aria-label="Not included" />
-                            )
-                          ) : (
-                            value
-                          )}
-                        </td>
-                      ))}
+                <tbody className="divide-y divide-white/10">
+                  {feeRows.map(([line, rate, notes]) => (
+                    <tr key={line}>
+                      <td className="px-4 py-4 font-sans text-sm font-bold uppercase tracking-[-0.01em] text-offwhite">{line}</td>
+                      <td className="px-4 py-4 font-mono text-xs text-acid">{rate}</td>
+                      <td className="px-4 py-4 text-[13px] leading-relaxed text-industrial">{notes}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -162,72 +162,98 @@ export default function PricingPage() {
           </div>
         </section>
 
-        <section className="section">
-          <div className="container-page grid gap-10 lg:grid-cols-2">
-            <div className="rounded-3xl border border-slate-200 bg-white p-8">
-              <h2 className="h3">For creators: {creatorPlan.name}</h2>
-              <p className="mt-2 text-sm text-slate-600">{creatorPlan.summary}</p>
-              <ul className="mt-5 space-y-2.5">
-                {creatorPlan.points.map((p) => (
-                  <li key={p} className="flex items-start gap-2 text-sm text-slate-700">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
+        {/* Artists */}
+        <section className="gz-container py-10 lg:py-14">
+          <div className="grid gap-px border border-white/15 bg-white/15 lg:grid-cols-2">
+            <div className="bg-void p-6 sm:p-8">
+              <p className="gz-label-acid">GZ_ARTISTS</p>
+              <h2 className="gz-h2 mt-3">{artistPlan.name}</h2>
+              <p className="mt-4 text-sm leading-relaxed text-industrial">{artistPlan.summary}</p>
+              <ul className="mt-5 space-y-2 border-t border-white/15 pt-4">
+                {artistPlan.points.map((p) => (
+                  <li key={p} className="flex items-start gap-2 text-[13px] text-industrial">
+                    <span className="text-acid">▸</span>
                     {p}
                   </li>
                 ))}
               </ul>
+              <p className="mt-5 border-l-2 border-acid pl-3 font-mono text-[10px] uppercase leading-relaxed tracking-[0.12em] text-offwhite">
+                {artistPlan.commissionNote}
+              </p>
               <Link
-                href="/creators/apply"
-                className="mt-6 inline-flex rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white hover:bg-slate-800"
+                href="/artists/apply"
+                className="mt-6 inline-flex h-12 items-center border border-acid bg-acid px-5 font-mono text-[11px] uppercase tracking-[0.16em] text-void transition-colors hover:bg-void hover:text-acid"
               >
-                Apply to the roster
+                Apply to the roster ↗
               </Link>
             </div>
 
-            <div className="rounded-3xl border border-slate-200 bg-slate-50 p-8">
-              <h2 className="h3">How a £10,000 creator budget breaks down</h2>
-              <p className="mt-2 text-sm text-slate-600">
-                Illustrative example showing how fees and commission are itemised.
-              </p>
-              <dl className="mt-5 divide-y divide-slate-200 text-sm">
-                {[
-                  ['Creator fees', '£10,000'],
-                  [`Agency commission (${Math.round(commission.agency * 100)}%)`, '£2,000'],
-                  ['Managed plan', '£499'],
-                  ['Subtotal', '£12,499'],
-                  ['VAT', 'Added where applicable'],
-                ].map(([label, value], i) => (
-                  <div key={label} className="flex justify-between py-2.5">
-                    <dt className={i === 3 ? 'font-semibold text-slate-900' : 'text-slate-600'}>{label}</dt>
-                    <dd className={i === 3 ? 'font-semibold text-slate-900' : 'text-slate-900'}>{value}</dd>
-                  </div>
+            <div className="bg-void p-6 sm:p-8">
+              <p className="gz-label-acid">GZ_ALWAYS_INCLUDED</p>
+              <h2 className="gz-h2 mt-3">In every plan</h2>
+              <ul className="mt-5 grid gap-2">
+                {included.map((item) => (
+                  <li key={item} className="flex items-start gap-2 text-[13px] leading-relaxed text-industrial">
+                    <span className="mt-1.5 h-1 w-1 shrink-0 bg-acid" aria-hidden="true" />
+                    {item}
+                  </li>
                 ))}
-              </dl>
+              </ul>
             </div>
           </div>
         </section>
 
-        <section className="section border-t border-slate-200 bg-slate-50">
-          <div className="container-page grid gap-10 lg:grid-cols-[1fr_1.5fr]">
+        {/* FAQ */}
+        <section className="gz-container py-10 lg:py-14">
+          <div className="grid gap-8 lg:grid-cols-[0.7fr_1.3fr]">
             <div>
-              <h2 className="h2">Pricing questions</h2>
-              <p className="lead mt-3">
-                Anything else?{' '}
-                <a href={`mailto:${site.email}`} className="font-semibold text-sky-700 hover:underline">
+              <p className="gz-label-acid">GZ_FAQ / FEES</p>
+              <h2 className="gz-h2 mt-3">Money questions</h2>
+              <p className="mt-4 text-sm leading-relaxed text-industrial">
+                Anything else, email{' '}
+                <a href={`mailto:${site.email}`} className="gz-link-underline text-offwhite">
                   {site.email}
                 </a>
+                .
               </p>
             </div>
-            <div className="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
-              {pricingFaqs.map((faq) => (
-                <details key={faq.question} className="group px-5 py-4">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-slate-900">
-                    {faq.question}
-                    <span className="text-slate-400 transition group-open:rotate-45">+</span>
+            <div className="border-t border-white/15">
+              {faqs.slice(0, 5).map((f, i) => (
+                <details key={f.question} className="group border-b border-white/15">
+                  <summary className="flex cursor-pointer list-none items-start justify-between gap-4 py-4">
+                    <span className="flex gap-3">
+                      <span className="font-mono text-[10px] leading-5 tracking-[0.14em] text-concrete">
+                        {String(i + 1).padStart(2, '0')}
+                      </span>
+                      <span className="font-sans text-base font-semibold leading-snug text-offwhite group-hover:text-acid">
+                        {f.question}
+                      </span>
+                    </span>
+                    <span className="shrink-0 font-mono text-base leading-5 text-acid transition-transform duration-fast group-open:rotate-45" aria-hidden="true">
+                      +
+                    </span>
                   </summary>
-                  <p className="mt-3 text-sm leading-relaxed text-slate-600">{faq.answer}</p>
+                  <p className="pb-4 pl-9 pr-8 text-sm leading-relaxed text-industrial">{f.answer}</p>
                 </details>
               ))}
             </div>
+          </div>
+        </section>
+
+        <section className="border-t border-white/15 bg-acid text-void">
+          <div className="gz-container flex flex-col items-start justify-between gap-6 py-12 sm:flex-row sm:items-center">
+            <div>
+              <h2 className="gz-display text-[clamp(1.75rem,4.5vw,3.25rem)]">NOT SURE WHICH PLAN?</h2>
+              <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-void/70">
+                START ON OPEN GATE. YOU CAN ALWAYS MOVE UP.
+              </p>
+            </div>
+            <Link
+              href="/book"
+              className="inline-flex h-12 shrink-0 items-center border border-void bg-void px-5 font-mono text-[11px] uppercase tracking-[0.16em] text-acid transition-colors hover:bg-transparent hover:text-void"
+            >
+              Send a date ↗
+            </Link>
           </div>
         </section>
       </main>
@@ -235,11 +261,8 @@ export default function PricingPage() {
       <JsonLd
         data={[
           productSchema(plans.map((p) => ({ name: p.name, summary: p.summary, priceMonthly: p.priceMonthly }))),
-          faqSchema(pricingFaqs),
-          breadcrumbSchema([
-            { name: 'Home', path: '/' },
-            { name: 'Pricing', path: '/pricing' },
-          ]),
+          faqSchema(faqs.slice(0, 5)),
+          breadcrumbSchema([{ name: 'GATEZERO', path: '/' }, { name: 'Rates', path: '/pricing' }]),
         ]}
       />
     </>

@@ -1,8 +1,8 @@
 {
-  "name": "influence-agency",
+  "name": "gatezero",
   "version": "1.0.0",
   "private": true,
-  "description": "Influencer & Social Media Talent Agency Platform",
+  "description": "GATEZERO — artist booking desk and talent agency for underground electronic culture",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

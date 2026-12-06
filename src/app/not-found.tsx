@@ -6,28 +6,36 @@ export default function NotFound() {
   return (
     <>
       <SiteHeader />
-      <main id="main" className="container-page flex min-h-[60vh] flex-col items-center justify-center py-20 text-center">
-        <p className="text-sm font-semibold uppercase tracking-wider text-sky-600">404</p>
-        <h1 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-          That page has moved on
-        </h1>
-        <p className="mt-3 max-w-md text-slate-600">
-          The link may be out of date. Try the roster, the services page, or send us a brief and we
-          will point you in the right direction.
-        </p>
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <Link
-            href="/influencers"
-            className="rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white hover:bg-slate-800"
-          >
-            Browse creators
-          </Link>
-          <Link
-            href="/brief"
-            className="rounded-xl border border-slate-200 px-5 py-3 text-sm font-medium text-slate-700 hover:bg-slate-50"
-          >
-            Send a brief
-          </Link>
+      <main id="main" className="relative overflow-hidden">
+        <div className="pointer-events-none absolute inset-0 gz-grid-lines opacity-30" aria-hidden="true" />
+        <div className="gz-container relative flex min-h-[70vh] flex-col justify-center py-16">
+          <p className="gz-label-acid">GZ_404 / DEAD END</p>
+          <h1 className="gz-display mt-5 text-[clamp(3rem,14vw,10rem)] text-white/15">
+            404
+          </h1>
+          <p className="mt-2 font-sans text-2xl font-black uppercase leading-none tracking-[-0.02em] text-offwhite sm:text-3xl">
+            THAT PAGE HAS
+            <br />
+            MOVED ON<span className="text-acid">.</span>
+          </p>
+          <p className="mt-5 max-w-md text-sm leading-relaxed text-industrial">
+            The link is out of date. The roster, the rates and the booking form are all still where
+            you left them.
+          </p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Link
+              href="/roster"
+              className="inline-flex h-12 items-center justify-center border border-acid bg-acid px-5 font-mono text-[11px] uppercase tracking-[0.16em] text-void transition-colors hover:bg-void hover:text-acid"
+            >
+              Open the roster
+            </Link>
+            <Link
+              href="/book"
+              className="inline-flex h-12 items-center justify-center border border-white/30 px-5 font-mono text-[11px] uppercase tracking-[0.16em] text-offwhite transition-colors hover:border-acid hover:text-acid"
+            >
+              Request a date
+            </Link>
+          </div>
         </div>
       </main>
       <SiteFooter />

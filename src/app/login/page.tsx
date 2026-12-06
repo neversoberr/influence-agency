@@ -32,13 +32,21 @@ function LoginForm() {
   }
 
   return (
-    <main id="main" className="grid min-h-screen lg:grid-cols-2">
-      <div className="flex flex-col justify-center px-6 py-12 sm:px-12 lg:px-20">
-        <div className="mx-auto w-full max-w-sm">
+    <main id="main" className="grid min-h-screen lg:grid-cols-[1fr_1fr]">
+      <div className="flex flex-col justify-between border-b border-white/15 p-6 sm:p-10 lg:border-b-0 lg:border-r">
+        <Link href="/" className="inline-flex">
           <Logo />
-          <h1 className="mt-8 text-2xl font-bold tracking-tight text-slate-900">Sign in</h1>
-          <p className="mt-2 text-sm text-slate-600">
-            Brand accounts open the campaign workspace. Creator accounts show briefs and payouts.
+        </Link>
+        <div className="mx-auto w-full max-w-sm py-12">
+          <p className="gz-label-acid">GZ_ACCESS</p>
+          <h1 className="gz-display mt-4 text-[clamp(2rem,5vw,3rem)] text-offwhite">
+            SIGN
+            <br />
+            IN<span className="text-acid">.</span>
+          </h1>
+          <p className="mt-4 text-sm leading-relaxed text-industrial">
+            Booker accounts open the booking workspace. Artist accounts show dates, deliverables and
+            payouts.
           </p>
 
           <form onSubmit={handleSubmit} className="mt-8 space-y-4">
@@ -51,6 +59,7 @@ function LoginForm() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
+                placeholder="YOU@DOMAIN.CO"
               />
             </div>
             <div>
@@ -62,51 +71,64 @@ function LoginForm() {
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
+                placeholder="••••••••"
               />
             </div>
             {error && (
-              <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
+              <p role="alert" className="border-l-2 border-red-500 pl-3 text-[13px] text-red-400">
                 {error}
               </p>
             )}
-            <Button type="submit" variant="secondary" className="w-full" size="lg" disabled={loading}>
-              {loading ? 'Signing in…' : 'Sign in'}
+            <Button type="submit" variant="acid" size="lg" className="w-full" disabled={loading}>
+              {loading ? 'Signing in…' : 'Sign in ↗'}
             </Button>
           </form>
 
-          <p className="mt-6 text-sm text-slate-600">
+          <p className="mt-6 text-[13px] leading-relaxed text-industrial">
             No account?{' '}
-            <Link href="/register" className="font-semibold text-sky-700 hover:underline">
+            <Link href="/register" className="text-acid underline underline-offset-2">
               Create one
             </Link>{' '}
             or{' '}
-            <Link href="/brief" className="font-semibold text-sky-700 hover:underline">
-              send a brief without an account
+            <Link href="/book" className="text-acid underline underline-offset-2">
+              request a date without an account
             </Link>
             .
           </p>
         </div>
+        <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-concrete">
+          GATEZERO® / BOOKINGS OPEN / EU + UK
+        </p>
       </div>
 
-      <div className="hidden bg-slate-900 p-12 text-white lg:flex lg:flex-col lg:justify-center">
-        <div className="mx-auto max-w-md">
-          <h2 className="text-2xl font-bold">Everything in one workspace</h2>
-          <ul className="mt-6 space-y-3 text-slate-300">
+      <div className="relative hidden overflow-hidden lg:flex lg:flex-col lg:justify-center">
+        <div className="pointer-events-none absolute inset-0 gz-grid-lines opacity-40" aria-hidden="true" />
+        <div className="relative p-12">
+          <p className="gz-label-acid">GZ_WORKSPACE</p>
+          <h2 className="gz-display mt-4 text-[clamp(2rem,4vw,3.25rem)] text-offwhite">
+            EVERYTHING
+            <br />
+            IN ONE
+            <br />
+            <span className="text-acid">PLACE.</span>
+          </h2>
+          <ul className="mt-8 border-t border-white/15">
             {[
-              'Campaigns, deliverables and approvals in one place',
-              'Consolidated invoices with commission itemised',
-              'Creator payouts tracked to completion',
-              'Reports ready for finance the week the campaign closes',
+              'Dates, holds and contracts in one view',
+              'Deliverables and approvals tracked to sign-off',
+              'One consolidated invoice with commission itemised',
+              'Artist payouts tracked to completion',
             ].map((item) => (
-              <li key={item} className="flex gap-2.5">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400" />
+              <li key={item} className="flex items-start gap-2 border-b border-white/15 py-3 text-[13px] text-industrial">
+                <span className="text-acid" aria-hidden="true">▸</span>
                 {item}
               </li>
             ))}
           </ul>
-          <p className="mt-8 rounded-xl bg-slate-800 p-4 text-sm text-slate-300">
-            Demo seed accounts use the password <code className="rounded bg-slate-900 px-1.5 py-0.5">password123</code>{' '}
-            after running <code className="rounded bg-slate-900 px-1.5 py-0.5">npm run db:seed</code>.
+          <p className="mt-8 border border-white/15 bg-white/[0.02] p-4 text-[12px] leading-relaxed text-industrial">
+            Demo accounts use the password{' '}
+            <code className="border border-white/20 px-1 font-mono text-offwhite">password123</code> after running{' '}
+            <code className="border border-white/20 px-1 font-mono text-offwhite">npm run db:seed</code>.
           </p>
         </div>
       </div>
@@ -116,7 +138,13 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={<div className="flex min-h-screen items-center justify-center text-slate-500">Loading…</div>}>
+    <Suspense
+      fallback={
+        <div className="flex min-h-screen items-center justify-center font-mono text-xs uppercase tracking-[0.16em] text-concrete">
+          Loading…
+        </div>
+      }
+    >
       <LoginForm />
     </Suspense>
   );

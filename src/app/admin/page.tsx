@@ -1,19 +1,17 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { prisma, safeQuery } from '@/lib/db';
 import { getSessionUser } from '@/lib/auth';
-import { Badge, statusVariant } from '@/components/ui/badge';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { DashboardShell, DemoBanner, StatCards } from '@/components/dashboard/shell';
-import { demoApplications, demoBriefs, demoCampaigns, demoInvoices } from '@/lib/demo';
+import { DashboardShell, DemoBanner, StatCards, StatusBadge } from '@/components/dashboard/shell';
+import { demoApplications, demoBookings, demoInvoices, demoRequests } from '@/lib/demo';
 import { formatDate, formatMoney } from '@/lib/utils';
+import { commission } from '@/lib/site';
 
 export const dynamic = 'force-dynamic';
-export const metadata: Metadata = { title: 'Agency admin', robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: 'Desk admin', robots: { index: false, follow: false } };
 
 const nav = [
   { href: '/admin', label: 'Overview' },
-  { href: '/admin#briefs', label: 'Briefs' },
+  { href: '/admin#requests', label: 'Requests' },
   { href: '/admin#applications', label: 'Applications' },
   { href: '/admin#finance', label: 'Finance' },
 ];
@@ -44,145 +42,186 @@ export default async function AdminPage() {
     };
   }, null);
 
-  const briefs = await safeQuery(async () => {
+  const requests = await safeQuery(async () => {
     const rows = await prisma.brief.findMany({ orderBy: { createdAt: 'desc' }, take: 10 });
     return rows.map((b) => ({
       id: b.id,
+      code: `GZ_R${b.id.slice(0, 3).toUpperCase()}`,
       name: b.name,
       email: b.email,
       company: b.company ?? '—',
-      budget: b.budgetMin ?? 0,
+      budgetMin: b.budgetMin ?? 0,
+      budgetMax: b.budgetMax ?? 0,
       platforms: b.platforms,
       status: b.status,
       createdAt: b.createdAt.toISOString(),
     }));
   }, null);
 
+  const isDemo = !stats;
+  const requestRows = requests ?? demoRequests.map((r) => ({ ...r, budgetMin: r.budget, budgetMax: 0 }));
+  const invoiceRows = demoInvoices;
+  const bookingRows = demoBookings;
+
   return (
     <DashboardShell
       role="ADMIN"
-      email={user?.email ?? 'admin@influenceagency.com'}
+      email={user?.email ?? 'admin@gatezero.co'}
       nav={nav}
       active="/admin"
-      title="Agency operations"
-      subtitle="Pipeline, roster and finance across every brand and creator."
+      title="Desk operations"
+      subtitle="GZ_ADMIN / PIPELINE, ROSTER AND FINANCE ACROSS EVERY BOOKER AND ARTIST"
     >
-      {!stats && <DemoBanner />}
+      {isDemo && <DemoBanner />}
 
       <StatCards
         stats={
           stats
             ? [
-                { label: 'Open briefs', value: String(stats.openBriefs), hint: `${stats.briefs} total` },
+                { label: 'Open requests', value: String(stats.openBriefs).padStart(2, '0'), hint: `${stats.briefs} total` },
                 { label: 'Revenue invoiced', value: formatMoney(stats.revenue) },
-                { label: 'Creator payouts', value: formatMoney(stats.payouts) },
-                { label: 'Roster', value: String(stats.creators), hint: `${stats.brands} brands` },
+                { label: 'Artist payouts', value: formatMoney(stats.payouts) },
+                { label: 'Roster', value: String(stats.creators).padStart(2, '0'), hint: `${stats.brands} bookers` },
               ]
             : [
-                { label: 'Open briefs', value: '1', hint: '4 total' },
+                { label: 'Open requests', value: '01', hint: '4 total' },
                 { label: 'Revenue invoiced', value: formatMoney(39_196) },
-                { label: 'Creator payouts', value: formatMoney(6_400) },
-                { label: 'Roster', value: '12', hint: '6 brands' },
+                { label: 'Artist payouts', value: formatMoney(6_400) },
+                { label: 'Roster', value: '12', hint: '6 bookers' },
               ]
         }
       />
 
-      <section id="briefs" className="mt-6 rounded-2xl border border-slate-200 bg-white">
-        <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
-          <h2 className="font-semibold text-slate-900">Inbound briefs</h2>
-          <Link href="/brief" className="text-sm font-medium text-sky-700 hover:underline">
-            Open brief form
-          </Link>
+      {/* Requests */}
+      <section id="requests" className="mt-8 scroll-mt-20">
+        <div className="flex items-center justify-between border-b border-white/15 pb-2">
+          <h2 className="font-mono text-[10px] uppercase tracking-[0.18em] text-acid">GZ_REQUESTS</h2>
+          <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-concrete">
+            48H SHORTLIST SLA
+          </span>
         </div>
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Contact</TableHead>
-              <TableHead>Company</TableHead>
-              <TableHead>Budget</TableHead>
-              <TableHead>Platforms</TableHead>
-              <TableHead>Received</TableHead>
-              <TableHead>Status</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {(briefs ?? demoBriefs).map((b) => (
-              <TableRow key={b.id}>
-                <TableCell>
-                  <p className="font-medium text-slate-900">{b.name}</p>
-                  <p className="text-xs text-slate-500">{b.email}</p>
-                </TableCell>
-                <TableCell className="text-slate-700">{b.company}</TableCell>
-                <TableCell>{formatMoney(b.budget)}</TableCell>
-                <TableCell className="text-xs text-slate-600">{b.platforms.join(', ')}</TableCell>
-                <TableCell className="text-sm text-slate-600">{formatDate(b.createdAt)}</TableCell>
-                <TableCell>
-                  <Badge variant={statusVariant(b.status)}>{b.status}</Badge>
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+        <div className="mt-3 overflow-x-auto border border-white/15">
+          <table className="w-full text-left">
+            <thead className="border-b border-white/15">
+              <tr>
+                {['REF', 'CONTACT', 'COMPANY', 'BUDGET', 'RECEIVED', 'STATUS'].map((h) => (
+                  <th key={h} className="px-3 py-3 font-mono text-[9px] font-normal uppercase tracking-[0.16em] text-concrete">
+                    {h}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-white/10">
+              {requestRows.map((r) => (
+                <tr key={r.id} className="transition-colors hover:bg-white/[0.03]">
+                  <td className="whitespace-nowrap px-3 py-3.5 font-mono text-[10px] tracking-[0.1em] text-concrete">
+                    {r.code}
+                  </td>
+                  <td className="px-3 py-3.5">
+                    <p className="font-sans text-[13px] font-semibold text-offwhite">{r.name}</p>
+                    <p className="font-mono text-[9px] text-concrete">{r.email}</p>
+                  </td>
+                  <td className="px-3 py-3.5 font-mono text-[11px] uppercase tracking-[0.08em] text-industrial">
+                    {r.company}
+                  </td>
+                  <td className="whitespace-nowrap px-3 py-3.5 font-mono text-[11px] tabular-nums text-offwhite">
+                    {formatMoney(r.budgetMin)}
+                    {r.budgetMax ? `–${formatMoney(r.budgetMax)}` : ''}
+                  </td>
+                  <td className="whitespace-nowrap px-3 py-3.5 font-mono text-[11px] tabular-nums text-industrial">
+                    {formatDate('createdAt' in r ? r.createdAt : '')}
+                  </td>
+                  <td className="px-3 py-3.5">
+                    <StatusBadge status={r.status} />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </section>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-2">
-        <section id="applications" className="rounded-2xl border border-slate-200 bg-white">
-          <div className="border-b border-slate-100 px-5 py-4">
-            <h2 className="font-semibold text-slate-900">Creator applications</h2>
+      <div className="mt-8 grid gap-6 lg:grid-cols-2">
+        <section id="applications" className="scroll-mt-20">
+          <div className="flex items-center justify-between border-b border-white/15 pb-2">
+            <h2 className="font-mono text-[10px] uppercase tracking-[0.18em] text-acid">GZ_APPLICATIONS</h2>
+            <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-concrete">VETTING QUEUE</span>
           </div>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Creator</TableHead>
-                <TableHead>Niche</TableHead>
-                <TableHead>Audience</TableHead>
-                <TableHead>Status</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {demoApplications.map((a) => (
-                <TableRow key={a.id}>
-                  <TableCell className="font-medium text-slate-900">{a.name}</TableCell>
-                  <TableCell className="text-slate-600">{a.niche}</TableCell>
-                  <TableCell className="text-slate-600">{(a.audience / 1000).toFixed(0)}K · {a.engagement}%</TableCell>
-                  <TableCell>
-                    <Badge variant={statusVariant(a.status)}>{a.status}</Badge>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
+          <div className="mt-3 overflow-x-auto border border-white/15">
+            <table className="w-full text-left">
+              <thead className="border-b border-white/15">
+                <tr>
+                  {['ARTIST', 'GENRE', 'DRAW', 'STATUS'].map((h) => (
+                    <th key={h} className="px-3 py-3 font-mono text-[9px] font-normal uppercase tracking-[0.16em] text-concrete">
+                      {h}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-white/10">
+                {demoApplications.map((a) => (
+                  <tr key={a.id} className="transition-colors hover:bg-white/[0.03]">
+                    <td className="px-3 py-3.5 font-sans text-[13px] font-semibold uppercase text-offwhite">{a.name}</td>
+                    <td className="px-3 py-3.5 font-mono text-[11px] text-industrial">{a.genre}</td>
+                    <td className="whitespace-nowrap px-3 py-3.5 font-mono text-[11px] tabular-nums text-industrial">
+                      {a.draw} · {a.engagement}%
+                    </td>
+                    <td className="px-3 py-3.5">
+                      <StatusBadge status={a.status} />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </section>
 
-        <section id="finance" className="rounded-2xl border border-slate-200 bg-white">
-          <div className="border-b border-slate-100 px-5 py-4">
-            <h2 className="font-semibold text-slate-900">Finance snapshot</h2>
+        <section id="finance" className="scroll-mt-20">
+          <div className="flex items-center justify-between border-b border-white/15 pb-2">
+            <h2 className="font-mono text-[10px] uppercase tracking-[0.18em] text-acid">GZ_FINANCE</h2>
+            <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-concrete">
+              {commission.agency * 100}% COMMISSION
+            </span>
           </div>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Invoice</TableHead>
-                <TableHead>Campaign</TableHead>
-                <TableHead>Total</TableHead>
-                <TableHead>Status</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {demoInvoices.map((i) => (
-                <TableRow key={i.id}>
-                  <TableCell className="font-medium text-slate-900">{i.number}</TableCell>
-                  <TableCell className="max-w-[180px] truncate text-slate-600">{i.campaign}</TableCell>
-                  <TableCell>{formatMoney(i.total)}</TableCell>
-                  <TableCell>
-                    <Badge variant={statusVariant(i.status)}>{i.status}</Badge>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-          <div className="border-t border-slate-100 px-5 py-4 text-sm text-slate-600">
-            {demoCampaigns.filter((c) => c.status === 'ACTIVE').length} active campaigns ·{' '}
-            {demoCampaigns.filter((c) => c.status === 'DRAFT').length} in draft
+          <div className="mt-3 overflow-x-auto border border-white/15">
+            <table className="w-full text-left">
+              <thead className="border-b border-white/15">
+                <tr>
+                  {['INVOICE', 'BOOKING', 'TOTAL', 'STATUS'].map((h) => (
+                    <th key={h} className="px-3 py-3 font-mono text-[9px] font-normal uppercase tracking-[0.16em] text-concrete">
+                      {h}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-white/10">
+                {invoiceRows.map((i) => (
+                  <tr key={i.id} className="transition-colors hover:bg-white/[0.03]">
+                    <td className="whitespace-nowrap px-3 py-3.5 font-mono text-[10px] tracking-[0.08em] text-offwhite">
+                      {i.code}
+                    </td>
+                    <td className="max-w-[160px] truncate px-3 py-3.5 text-[12px] text-industrial">{i.booking}</td>
+                    <td className="whitespace-nowrap px-3 py-3.5 font-mono text-[11px] tabular-nums text-offwhite">
+                      {formatMoney(i.total)}
+                    </td>
+                    <td className="px-3 py-3.5">
+                      <StatusBadge status={i.status} />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 border border-white/15 p-3 font-mono text-[9px] uppercase tracking-[0.12em] text-concrete">
+            <span>
+              <span className="text-acid">{bookingRows.filter((b) => b.status === 'CONFIRMED').length}</span> CONFIRMED
+            </span>
+            <span>
+              <span className="text-amber-300">{bookingRows.filter((b) => b.status === 'HOLD').length}</span> ON HOLD
+            </span>
+            <span>
+              <span className="text-offwhite">{bookingRows.filter((b) => b.status === 'COMPLETED').length}</span> COMPLETED
+            </span>
           </div>
         </section>
       </div>
