@@ -11,7 +11,10 @@
     "db:generate": "prisma generate",
     "db:push": "prisma db push",
     "db:migrate": "prisma migrate dev",
-    "db:seed": "node prisma/seed.js"
+    "db:seed": "node prisma/seed.js",
+    "skills:list": "npx -y skills list",
+    "skills:update": "npx -y skills update -p -y",
+    "skills:restore": "npx -y skills install -p -y"
   },
   "dependencies": {
     "@prisma/client": "^5.7.0",
