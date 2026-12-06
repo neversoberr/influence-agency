@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="GATEZERO">
+  <rect width="64" height="64" fill="#0B0F00"/>
+  <rect x="6" y="6" width="52" height="52" fill="none" stroke="#C8FF00" stroke-width="1.5"/>
+  <text x="32" y="41" font-family="ui-monospace, monospace" font-size="22" font-weight="700" fill="#C8FF00" text-anchor="middle" letter-spacing="-1">GZ</text>
+  <rect x="6" y="49" width="12" height="3" fill="#C8FF00"/>
+</svg>

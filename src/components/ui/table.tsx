@@ -1,66 +1,34 @@
 import * as React from 'react';
+import { cn } from '@/lib/utils';
 
-export interface TableProps extends React.HTMLAttributes<HTMLTableElement> {}
+export const Table = ({ className, ...props }: React.HTMLAttributes<HTMLTableElement>) => (
+  <div className="w-full overflow-x-auto">
+    <table className={cn('w-full border-collapse text-left text-sm', className)} {...props} />
+  </div>
+);
 
-const Table = React.forwardRef<HTMLTableElement, TableProps>(({ className, ...props }, ref) => {
-  return (
-    <table ref={ref} className={['w-full text-left border-collapse', className].join(' ')} {...props} />
-  );
-});
-Table.displayName = 'Table';
+export const TableHeader = ({ className, ...props }: React.HTMLAttributes<HTMLTableSectionElement>) => (
+  <thead className={cn('border-b border-white/15', className)} {...props} />
+);
 
-export interface TableHeaderProps extends React.HTMLAttributes<HTMLTableSectionElement> {}
+export const TableBody = ({ className, ...props }: React.HTMLAttributes<HTMLTableSectionElement>) => (
+  <tbody className={cn('divide-y divide-white/10', className)} {...props} />
+);
 
-const TableHeader = React.forwardRef<HTMLTableSectionElement, TableHeaderProps>(({ className, ...props }, ref) => {
-  return (
-    <thead ref={ref} className={['', className].join(' ')} {...props} />
-  );
-});
-TableHeader.displayName = 'TableHeader';
+export const TableRow = ({ className, ...props }: React.HTMLAttributes<HTMLTableRowElement>) => (
+  <tr className={cn('transition-colors duration-fast hover:bg-white/[0.03]', className)} {...props} />
+);
 
-export interface TableBodyProps extends React.HTMLAttributes<HTMLTableSectionElement> {}
+export const TableHead = ({ className, ...props }: React.ThHTMLAttributes<HTMLTableCellElement>) => (
+  <th
+    className={cn(
+      'whitespace-nowrap px-4 py-3 font-mono text-[10px] font-normal uppercase tracking-[0.16em] text-concrete',
+      className
+    )}
+    {...props}
+  />
+);
 
-const TableBody = React.forwardRef<HTMLTableSectionElement, TableBodyProps>(({ className, ...props }, ref) => {
-  return (
-    <tbody ref={ref} className={['', className].join(' ')} {...props} />
-  );
-});
-TableBody.displayName = 'TableBody';
-
-export interface TableFooterProps extends React.HTMLAttributes<HTMLTableSectionElement> {}
-
-const TableFooter = React.forwardRef<HTMLTableSectionElement, TableFooterProps>(({ className, ...props }, ref) => {
-  return (
-    <tfoot ref={ref} className={['', className].join(' ')} {...props} />
-  );
-});
-TableFooter.displayName = 'TableFooter';
-
-export interface TableRowProps extends React.HTMLAttributes<HTMLTableRowElement> {}
-
-const TableRow = React.forwardRef<HTMLTableRowElement, TableRowProps>(({ className, ...props }, ref) => {
-  return (
-    <tr ref={ref} className={['', className].join(' ')} {...props} />
-  );
-});
-TableRow.displayName = 'TableRow';
-
-export interface TableHeadProps extends React.HTMLAttributes<HTMLTableCellElement> {}
-
-const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(({ className, ...props }, ref) => {
-  return (
-    <th ref={ref} className={['', className].join(' ')} {...props} />
-  );
-});
-TableHead.displayName = 'TableHead';
-
-export interface TableCellProps extends React.HTMLAttributes<HTMLTableCellElement> {}
-
-const TableCell = React.forwardRef<HTMLTableCellElement, TableCellProps>(({ className, ...props }, ref) => {
-  return (
-    <td ref={ref} className={['', className].join(' ')} {...props} />
-  );
-});
-TableCell.displayName = 'TableCell';
-
-export { Table, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell };
+export const TableCell = ({ className, ...props }: React.TdHTMLAttributes<HTMLTableCellElement>) => (
+  <td className={cn('px-4 py-4 align-middle text-industrial', className)} {...props} />
+);

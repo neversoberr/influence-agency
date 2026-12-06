@@ -1,87 +1,49 @@
 import * as React from 'react';
+import { cn } from '@/lib/utils';
 
-export interface FormProps extends React.FormHTMLAttributes<HTMLFormElement> {}
-
-const Form = React.forwardRef<HTMLFormElement, FormProps>(({ className, ...props }, ref) => {
-  return (
-    <form ref={ref} className={['', className].join(' ')} {...props} />
-  );
-});
+/** Minimal industrial form primitives. */
+export const Form = React.forwardRef<HTMLFormElement, React.FormHTMLAttributes<HTMLFormElement>>(
+  ({ className, ...props }, ref) => <form ref={ref} className={cn('space-y-6', className)} {...props} />
+);
 Form.displayName = 'Form';
 
-export interface FormFieldProps extends React.HTMLAttributes<HTMLDivElement> {}
+export const FormField = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
+  <div className={cn('space-y-2', className)} {...props} />
+);
 
-const FormField = React.forwardRef<HTMLDivElement, FormFieldProps>(({ className, ...props }, ref) => {
-  return (
-    <div ref={ref} className={['mb-6', className].join(' ')} {...props} />
-  );
-});
-FormField.displayName = 'FormField';
+export const FormLabel = ({ className, ...props }: React.LabelHTMLAttributes<HTMLLabelElement>) => (
+  <label
+    className={cn('block font-mono text-[11px] uppercase tracking-[0.18em] text-concrete', className)}
+    {...props}
+  />
+);
 
-export interface FormLabelProps extends React.LabelHTMLAttributes<HTMLLabelElement> {}
+const field =
+  'w-full border border-white/25 bg-transparent px-3 py-2.5 font-mono text-sm text-offwhite placeholder:text-concrete/70 focus-visible:border-acid focus-visible:outline-none';
 
-const FormLabel = React.forwardRef<HTMLLabelElement, FormLabelProps>(({ className, ...props }, ref) => {
-  return (
-    <label ref={ref} className={['block text-sm font-medium text-slate-700 mb-1', className].join(' ')} {...props} />
-  );
-});
-FormLabel.displayName = 'FormLabel';
-
-export interface FormInputProps extends React.InputHTMLAttributes<HTMLInputElement> {}
-
-const FormInput = React.forwardRef<HTMLInputElement, FormInputProps>(({ className, ...props }, ref) => {
-  return (
-    <input
-      ref={ref}
-      className={[
-        'flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
-        className,
-      ].join(' ')}
-      {...props}
-    />
-  );
-});
+export const FormInput = React.forwardRef<HTMLInputElement, React.InputHTMLAttributes<HTMLInputElement>>(
+  ({ className, ...props }, ref) => <input ref={ref} className={cn(field, 'h-12', className)} {...props} />
+);
 FormInput.displayName = 'FormInput';
 
-export interface FormTextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {}
-
-const FormTextarea = React.forwardRef<HTMLTextAreaElement, FormTextareaProps>(({ className, ...props }, ref) => {
-  return (
-    <textarea
-      ref={ref}
-      className={[
-        'flex h-[100px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
-        className,
-      ].join(' ')}
-      {...props}
-    />
-  );
-});
+export const FormTextarea = React.forwardRef<
+  HTMLTextAreaElement,
+  React.TextareaHTMLAttributes<HTMLTextAreaElement>
+>(({ className, ...props }, ref) => (
+  <textarea ref={ref} className={cn(field, 'min-h-[120px]', className)} {...props} />
+));
 FormTextarea.displayName = 'FormTextarea';
 
-export interface FormSelectProps extends React.SelectHTMLAttributes<HTMLSelectElement> {}
-
-const FormSelect = React.forwardRef<HTMLSelectElement, FormSelectProps>(({ className, ...props }, ref) => {
-  return (
-    <select
-      ref={ref}
-      className={[
-        'flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
-        className,
-      ].join(' ')}
-      {...props}
-    />
-  );
-});
+export const FormSelect = React.forwardRef<
+  HTMLSelectElement,
+  React.SelectHTMLAttributes<HTMLSelectElement>
+>(({ className, children, ...props }, ref) => (
+  <select ref={ref} className={cn(field, 'h-12 appearance-none [&>option]:bg-void', className)} {...props}>
+    {children}
+  </select>
+));
 FormSelect.displayName = 'FormSelect';
 
-export interface FormMessageProps extends React.HTMLAttributes<HTMLSpanElement> {}
-
-const FormMessage = React.forwardRef<HTMLSpanElement, FormMessageProps>(({ className, ...props }, ref) => {
-  return (
-    <span ref={ref} className={['text-sm text-destructive', className].join(' ')} {...props} />
-  );
-});
-FormMessage.displayName = 'FormMessage';
-
-export { Form, FormField, FormLabel, FormInput, FormTextarea, FormSelect, FormMessage };
+export const FormMessage = ({ className, ...props }: React.HTMLAttributes<HTMLParagraphElement>) => (
+  <p className={cn('font-mono text-[11px] uppercase tracking-[0.14em] text-red-400', className)} {...props} />
+);

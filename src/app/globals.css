@@ -4,47 +4,160 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-    --primary: 221.2 83.2% 53.3%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-    --destructive: 0 84.2% 60.2%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 221.2 83.2% 53.3%;
-    --radius: 0.5rem;
+    color-scheme: dark;
   }
 
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --primary: 217.2 91.2% 59.8%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 224.3 76.3% 48%;
+  * {
+    @apply border-white/15;
+    border-radius: 0 !important;
+  }
+
+  html {
+    @apply bg-void;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-void font-sans text-offwhite;
+  }
+
+  ::selection {
+    @apply bg-acid text-void;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-void;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-white/20;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-acid;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-acid ring-offset-2 ring-offset-void;
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    font: inherit;
+  }
+
+  details summary::-webkit-details-marker {
+    display: none;
   }
 }
 
-@layer base {
-  * {
-    @apply border-border;
+@layer components {
+  .gz-container {
+    @apply mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10;
   }
-  body {
-    @apply bg-background text-foreground;
-    font-feature-settings: "rlig" 1, "calt" 1;
+
+  .gz-section {
+    @apply border-t border-white/15 py-14 sm:py-20 lg:py-24;
+  }
+
+  /* Technical metadata label — monospace, uppercase, tracked out. */
+  .gz-label {
+    @apply font-mono text-[11px] uppercase leading-none tracking-[0.18em] text-concrete;
+  }
+
+  .gz-label-acid {
+    @apply font-mono text-[11px] uppercase leading-none tracking-[0.18em] text-acid;
+  }
+
+  .gz-display {
+    @apply font-sans font-black uppercase leading-[0.88] tracking-[-0.04em];
+  }
+
+  .gz-h2 {
+    @apply font-sans text-section font-bold uppercase leading-none tracking-[-0.02em];
+  }
+
+  .gz-h3 {
+    @apply font-sans text-xl font-bold uppercase leading-tight tracking-[-0.01em];
+  }
+
+  .gz-lead {
+    @apply text-base leading-relaxed text-industrial sm:text-lg;
+  }
+
+  .gz-body {
+    @apply text-[15px] leading-relaxed text-industrial;
+  }
+
+  /* Brutalist surface: square, hairline border, no shadow by default. */
+  .gz-block {
+    @apply border border-white/15 bg-void;
+  }
+
+  .gz-block-hover {
+    @apply border border-white/15 bg-void transition-colors duration-fast hover:border-acid/60 hover:bg-white/[0.03];
+  }
+
+  .gz-acid-block {
+    @apply border border-acid bg-acid text-void;
+  }
+
+  .gz-rule {
+    @apply h-px w-full bg-white/15;
+  }
+
+  /* Grain overlay, applied to immersive sections only. */
+  .gz-grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: inherit;
+    background-size: 160px 160px;
+    opacity: 0.06;
+    mix-blend-mode: screen;
+  }
+
+  .gz-grid-lines {
+    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .gz-marquee {
+    display: flex;
+    width: max-content;
+    animation: marquee 28s linear infinite;
+  }
+
+  .gz-marquee-reverse {
+    display: flex;
+    width: max-content;
+    animation: marquee 28s linear infinite reverse;
+  }
+
+  .gz-marquee:hover,
+  .gz-marquee-reverse:hover {
+    animation-play-state: paused;
+  }
+
+  .gz-link-underline {
+    @apply border-b border-acid/40 pb-0.5 transition-colors duration-fast hover:border-acid hover:text-acid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gz-marquee,
+  .gz-marquee-reverse,
+  .animate-blink {
+    animation: none !important;
+  }
+  * {
+    transition-duration: 0.01ms !important;
   }
 }

@@ -1,183 +1,200 @@
-import { prisma } from '@/lib/db';
-import { getServerSession } from 'next-auth';
-import { authOptions } from '@/lib/auth';
-import { redirect } from 'next/navigation';
-import { formatCurrency } from '@/lib/validations';
-import { Button } from '@/components/ui/button';
-import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from '@/components/ui/table';
-import { Badge } from '@/components/ui/badge';
+import Link from 'next/link';
+import { DashboardShell, DemoBanner, StatCards, StatusBadge } from '@/components/dashboard/shell';
+import { getSessionUser } from '@/lib/auth';
+import { prisma, safeQuery, hasDatabase } from '@/lib/db';
+import { demoCampaigns, demoDeliverables, demoInvoices } from '@/lib/demo';
+import { formatDate, formatMoney } from '@/lib/utils';
+import { commission } from '@/lib/site';
 
 export const dynamic = 'force-dynamic';
+export const metadata = { title: 'Brand workspace', robots: { index: false, follow: false } };
 
-async function getBrandData(userId: string) {
-  const brand = await prisma.brand.findUnique({
-    where: { userId },
-    include: {
-      campaigns: { orderBy: { createdAt: 'desc' } },
-      invoices: { orderBy: { createdAt: 'desc' }, take: 5 },
-      _count: { select: { campaigns: true, invoices: true } },
-    },
-  });
-
-  if (!brand) redirect('/brands');
-
-  const totalSpend = brand.invoices.reduce((sum, inv) => sum + Number(inv.total), 0);
-  const activeCampaigns = brand.campaigns.filter((c) => c.status === 'ACTIVE').length;
-
-  return { brand, totalSpend, activeCampaigns };
-}
+const nav = [
+  { href: '/brands/dashboard', label: 'Overview' },
+  { href: '/brands/dashboard/campaigns', label: 'Campaigns' },
+  { href: '/brands/dashboard/deliverables', label: 'Deliverables' },
+  { href: '/brands/dashboard/invoices', label: 'Invoices' },
+];
 
 export default async function BrandDashboardPage() {
-  const session = await getServerSession(authOptions);
-  if (!session || (session.user as any).role !== 'BRAND') {
-    redirect('/login');
-  }
+  const user = await getSessionUser();
 
-  const { brand, totalSpend, activeCampaigns } = await getBrandData((session.user as any).id);
+  const campaigns = await safeQuery(
+    async () => {
+      const brand = await prisma.brand.findUnique({ where: { userId: user?.id ?? '' } });
+      if (!brand) return null;
+      return prisma.campaign.findMany({
+        where: { brandId: brand.id },
+        orderBy: { startDate: 'desc' },
+        take: 5,
+      });
+    },
+    null
+  );
 
-  const recentCampaigns = brand.campaigns.slice(0, 5);
-  const recentInvoices = brand.invoices;
+  const isDemo = !hasDatabase || !campaigns;
+  const rows = isDemo
+    ? demoCampaigns.map((c) => ({
+        id: c.id,
+        code: c.code,
+        title: c.title,
+        channel: c.channel,
+        status: c.status,
+        budget: c.budget,
+        date: c.date,
+        creators: c.creators,
+      }))
+    : campaigns!.map((c) => ({
+        id: c.id,
+        code: c.id.slice(0, 8).toUpperCase(),
+        title: c.title,
+        channel: c.description ?? '—',
+        status: c.status,
+        budget: Number(c.budget ?? 0),
+        date: c.startDate ? c.startDate.toISOString() : '',
+        creators: [] as string[],
+      }));
 
-  const statusBadge = (status: string) => {
-    const variants: Record<string, string> = {
-      DRAFT: 'bg-slate-100 text-slate-600',
-      ACTIVE: 'bg-green-100 text-green-700',
-      COMPLETED: 'bg-blue-100 text-blue-700',
-      CANCELLED: 'bg-red-100 text-red-700',
-    };
-    return <Badge variant={variants[status] ? 'outline' : 'default' as any} className={variants[status]}>
-      {status}
-    </Badge>;
-  };
+  const active = rows.filter((r) => r.status === 'ACTIVE' || r.status === 'CONFIRMED').length;
+  const totalBudget = rows.reduce((s, r) => s + r.budget, 0);
+  const openDeliverables = (isDemo ? demoDeliverables : []).filter(
+    (d) => d.status !== 'APPROVED' && d.status !== 'REJECTED'
+  ).length;
+  const outstanding = (isDemo ? demoInvoices : []).filter((i) => i.status === 'SENT' || i.status === 'DRAFT');
 
   return (
-    <div className="min-h-screen bg-slate-50">
-      <nav className="border-b border-slate-200 bg-white sticky top-0 z-40">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-sky-500 rounded-lg flex items-center justify-center text-white font-bold">
-                IA
-              </div>
-              <span className="font-bold text-xl tracking-tight">Influence<span className="text-sky-500">Agency</span></span>
-            </div>
-            <div className="hidden md:flex items-center gap-6">
-              <a href="/brands/dashboard" className="text-sm font-medium text-sky-600">Dashboard</a>
-              <a href="/influencers" className="text-sm font-medium text-slate-600 hover:text-sky-600 transition">Browse Talent</a>
-              <a href="/campaigns" className="text-sm font-medium text-slate-600 hover:text-sky-600 transition">Campaigns</a>
-            </div>
-            <div className="flex items-center gap-3">
-              <span className="text-sm text-slate-600">{brand.companyName}</span>
-              <button className="bg-sky-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-sky-700 transition">
-                Post Campaign
-              </button>
-            </div>
+    <DashboardShell
+      role="BRAND"
+      email={user?.email ?? 'brand@nocturne.example'}
+      nav={nav}
+      active="/brands/dashboard"
+      title="Brand overview"
+      subtitle="GZ_BRAND / CAMPAIGNS, DELIVERABLES, ONE INVOICE"
+    >
+      {isDemo && <DemoBanner />}
+
+      <StatCards
+        stats={[
+          { label: 'Active campaigns', value: String(active).padStart(2, '0'), hint: 'this quarter' },
+          { label: 'Committed budget', value: formatMoney(totalBudget), hint: 'creator fees' },
+          { label: 'Open deliverables', value: String(openDeliverables).padStart(2, '0'), hint: 'awaiting approval' },
+          {
+            label: 'Commission rate',
+            value: `${commission.agency * 100}%`,
+            hint: 'charged to brand',
+          },
+        ]}
+      />
+
+      <div className="mt-8 grid gap-6 lg:grid-cols-[1.5fr_1fr]">
+        <section>
+          <div className="flex items-center justify-between border-b border-white/15 pb-2">
+            <h2 className="font-mono text-[10px] uppercase tracking-[0.18em] text-acid">GZ_CAMPAIGNS</h2>
+            <Link href="/brands/dashboard/campaigns" className="font-mono text-[10px] uppercase tracking-[0.14em] text-industrial hover:text-acid">
+              All campaigns →
+            </Link>
           </div>
-        </div>
-      </nav>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="mb-8">
-          <h1 className="text-2xl font-bold text-slate-900">Brand Dashboard</h1>
-          <p className="text-slate-600 mt-1">Manage your influencer campaigns and brand partnerships</p>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-          <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-            <div className="text-slate-500 text-sm font-medium mb-1">Total Campaigns</div>
-            <div className="text-2xl font-bold text-slate-900">{brand._count.campaigns}</div>
-          </div>
-          <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-            <div className="text-slate-500 text-sm font-medium mb-1">Active Campaigns</div>
-            <div className="text-2xl font-bold text-slate-900">{activeCampaigns}</div>
-          </div>
-          <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-            <div className="text-slate-500 text-sm font-medium mb-1">Total Spend</div>
-            <div className="text-2xl font-bold text-slate-900">{formatCurrency(totalSpend)}</div>
-          </div>
-          <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-            <div className="text-slate-500 text-sm font-medium mb-1">Pending Invoices</div>
-            <div className="text-2xl font-bold text-slate-900">{recentInvoices.filter((i) => i.status === 'SENT' || i.status === 'OVERDUE').length}</div>
-          </div>
-        </div>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-            <h2 className="text-lg font-bold text-slate-900 mb-6">Recent Campaigns</h2>
-            <div className="overflow-hidden">
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead className="px-4 py-3 text-sm font-semibold text-slate-600">Campaign</TableHead>
-                    <TableHead className="px-4 py-3 text-sm font-semibold text-slate-600">Status</TableHead>
-                    <TableHead className="px-4 py-3 text-sm font-semibold text-slate-600 text-right">Budget</TableHead>
-                    <TableHead className="px-4 py-3 text-sm font-semibold text-slate-600 text-right">Influencers</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {recentCampaigns.map((campaign) => (
-                    <TableRow key={campaign.id} className="border-b border-slate-50 hover:bg-slate-50 transition">
-                      <TableCell className="px-4 py-4">
-                        <div className="font-medium text-slate-900">{campaign.title}</div>
-                        <div className="text-sm text-slate-500">{campaign.status}</div>
-                      </TableCell>
-                      <TableCell className="px-4 py-4">{statusBadge(campaign.status)}</TableCell>
-                      <TableCell className="px-4 py-4 text-right font-medium text-slate-900">
-                        {formatCurrency(Number(campaign.budget))}
-                      </TableCell>
-                      <TableCell className="px-4 py-4 text-right text-sm text-slate-600">
-                        {campaign.deliverables.length} deliverables
-                      </TableCell>
-                    </TableRow>
+          <div className="mt-3 overflow-x-auto border border-white/15">
+            <table className="w-full text-left">
+              <thead className="border-b border-white/15">
+                <tr>
+                  {['REF', 'CAMPAIGN', 'START', 'STATUS', 'BUDGET'].map((h) => (
+                    <th key={h} className="px-3 py-2.5 font-mono text-[9px] font-normal uppercase tracking-[0.16em] text-concrete">
+                      {h}
+                    </th>
                   ))}
-                  {recentCampaigns.length === 0 && (
-                    <TableRow>
-                      <TableCell colSpan={4} className="px-4 py-8 text-center text-slate-500">
-                        No campaigns yet. <a href="#" className="text-sky-600 hover:text-sky-500 font-medium">Create your first campaign</a>.
-                      </TableCell>
-                    </TableRow>
-                  )}
-                </TableBody>
-              </Table>
-            </div>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-white/10">
+                {rows.map((row) => (
+                  <tr key={row.id} className="transition-colors hover:bg-white/[0.03]">
+                    <td className="px-3 py-3 font-mono text-[10px] tracking-[0.1em] text-concrete">{row.code}</td>
+                    <td className="px-3 py-3">
+                      <p className="font-sans text-[13px] font-semibold leading-snug text-offwhite">{row.title}</p>
+                      <p className="font-mono text-[9px] uppercase tracking-[0.1em] text-concrete">{row.channel}</p>
+                    </td>
+                    <td className="whitespace-nowrap px-3 py-3 font-mono text-[11px] tabular-nums text-industrial">
+                      {formatDate(row.date)}
+                    </td>
+                    <td className="px-3 py-3">
+                      <StatusBadge status={row.status} />
+                    </td>
+                    <td className="whitespace-nowrap px-3 py-3 font-mono text-[11px] tabular-nums text-offwhite">
+                      {formatMoney(row.budget)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
-          <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-            <h2 className="text-lg font-bold text-slate-900 mb-6">Recent Invoices</h2>
-            <div className="overflow-hidden">
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead className="px-4 py-3 text-sm font-semibold text-slate-600">Invoice #</TableHead>
-                    <TableHead className="px-4 py-3 text-sm font-semibold text-slate-600">Status</TableHead>
-                    <TableHead className="px-4 py-3 text-sm font-semibold text-slate-600 text-right">Total</TableHead>
-                    <TableHead className="px-4 py-3 text-sm font-semibold text-slate-600 text-right">Due</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {recentInvoices.map((invoice) => (
-                    <TableRow key={invoice.id} className="border-b border-slate-50 hover:bg-slate-50 transition">
-                      <TableCell className="px-4 py-4 font-medium text-slate-900">
-                        {invoice.invoiceNumber}
-                      </TableCell>
-                      <TableCell className="px-4 py-4">{statusBadge(invoice.status)}</TableCell>
-                      <TableCell className="px-4 py-4 text-right font-medium text-slate-900">
-                        {formatCurrency(Number(invoice.total))}
-                      </TableCell>
-                      <TableCell className="px-4 py-4 text-right text-sm text-slate-600">
-                        {invoice.dueDate ? new Date(invoice.dueDate).toLocaleDateString() : '—'}
-                      </TableCell>
-                    </TableRow>
-                  ))}
-                  {recentInvoices.length === 0 && (
-                    <TableRow>
-                      <TableCell colSpan={4} className="px-4 py-8 text-center text-slate-500">
-                        No invoices yet.
-                      </TableCell>
-                    </TableRow>
-                  )}
-                </TableBody>
-              </Table>
-            </div>
+        </section>
+
+        <aside className="space-y-3">
+          <div className="border border-white/15 p-5">
+            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-acid">GZ_NEXT</p>
+            <p className="mt-3 font-sans text-lg font-black uppercase leading-none tracking-[-0.02em] text-offwhite">
+              Summer SPF launch
+            </p>
+            <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.12em] text-concrete">
+              14.03.26 · BEAUTY · IG + TIKTOK
+            </p>
+            <ul className="mt-4 space-y-1.5 border-t border-white/15 pt-3">
+              <li className="flex justify-between font-mono text-[10px] uppercase tracking-[0.1em] text-industrial">
+                <span>CREATORS</span>
+                <span className="text-offwhite">03</span>
+              </li>
+              <li className="flex justify-between font-mono text-[10px] uppercase tracking-[0.1em] text-industrial">
+                <span>CONTRACTS</span>
+                <span className="text-acid">SIGNED</span>
+              </li>
+              <li className="flex justify-between font-mono text-[10px] uppercase tracking-[0.1em] text-industrial">
+                <span>DELIVERABLES</span>
+                <span className="text-amber-300">02 OPEN</span>
+              </li>
+            </ul>
           </div>
-        </div>
+
+          <div className="border border-white/15 p-5">
+            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-acid">GZ_INVOICES</p>
+            {outstanding.length > 0 ? (
+              <ul className="mt-3 divide-y divide-white/10">
+                {outstanding.map((inv) => (
+                  <li key={inv.id} className="flex items-center justify-between gap-2 py-2">
+                    <span className="font-mono text-[10px] tracking-[0.1em] text-industrial">{inv.code}</span>
+                    <span className="flex items-center gap-2">
+                      <span className="font-mono text-[11px] tabular-nums text-offwhite">{formatMoney(inv.total)}</span>
+                      <StatusBadge status={inv.status} />
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-3 text-[13px] text-industrial">Nothing outstanding.</p>
+            )}
+            <Link
+              href="/brands/dashboard/invoices"
+              className="mt-3 inline-block font-mono text-[10px] uppercase tracking-[0.14em] text-acid hover:text-offwhite"
+            >
+              Open invoices →
+            </Link>
+          </div>
+
+          <div className="border border-acid bg-acid p-5 text-void">
+            <p className="font-sans text-base font-black uppercase leading-tight tracking-[-0.01em]">
+              Need another campaign?
+            </p>
+            <p className="mt-1.5 text-[13px] leading-relaxed text-void/80">
+              Send it through the desk and we shortlist in 48 hours.
+            </p>
+            <Link
+              href="/brief"
+              className="mt-3 inline-flex h-10 items-center border border-void bg-void px-3 font-mono text-[10px] uppercase tracking-[0.14em] text-acid hover:bg-transparent hover:text-void"
+            >
+              Send a brief ↗
+            </Link>
+          </div>
+        </aside>
       </div>
-    </div>
+    </DashboardShell>
   );
 }

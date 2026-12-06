@@ -1,22 +1,59 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
 import './globals.css';
-
-const inter = Inter({ subsets: ['latin'] });
+import { site } from '@/lib/site';
+import { organizationSchema, websiteSchema } from '@/lib/seo';
+import { JsonLd } from '@/components/seo/json-ld';
 
 export const metadata: Metadata = {
-  title: 'Influence Agency | Influencer & Social Media Talent Management',
-  description: 'Connecting brands with top social media influencers. Talent management, campaign booking, and brand partnerships.',
+  metadataBase: new URL(site.url),
+  title: {
+    default: `${site.name} — Influencer marketing agency & campaign platform`,
+    template: `%s | ${site.name}`,
+  },
+  description: site.description,
+  applicationName: site.name,
+  authors: [{ name: site.legalName }],
+  creator: site.legalName,
+  publisher: site.legalName,
+  keywords: [
+    'influencer marketing agency',
+    'creator campaign management',
+    'influencer platform UK',
+    'UGC agency',
+    'creator marketing agency',
+    'influencer shortlist',
+  ],
+  alternates: { canonical: site.url },
+  robots: { index: true, follow: true },
+  openGraph: {
+    type: 'website',
+    siteName: site.name,
+    locale: 'en_GB',
+    url: site.url,
+    title: `${site.name} — Influencer marketing agency & campaign platform`,
+    description: site.description,
+  },
+  twitter: { card: 'summary_large_image', creator: '@gatezero' },
+  icons: {
+    icon: '/icon.svg',
+    apple: '/icon.svg',
+  },
+  category: 'Music',
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className={inter.className}>{children}</body>
+    <html lang="en-GB">
+      <body>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:bg-acid focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:uppercase focus:tracking-[0.16em] focus:text-void"
+        >
+          Skip to content
+        </a>
+        {children}
+        <JsonLd data={[organizationSchema(), websiteSchema()]} />
+      </body>
     </html>
   );
 }

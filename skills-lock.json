@@ -1,0 +1,1381 @@
+{
+  "skills": {
+    "404-page-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "967766d8874613470aa215b3ebd326a957a623a86ece4e68adca348d33c4a9f1",
+      "installMode": "copy",
+      "skillPath": "skills/pages/utility/404/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "about-page-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "97a75489c98a46a58a0551b8421f381f94b3dbebc9ccfe0524aac9d8048ab146",
+      "installMode": "copy",
+      "skillPath": "skills/pages/brand/about/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "affiliate-marketing": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "f6bd03e5369f5975d0aab428529fe0be3f6fea757811a395e69f93ab30c2485b",
+      "installMode": "copy",
+      "skillPath": "skills/channels/partnerships/affiliate-marketing/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "affiliate-page-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "b06eef81ce6267942fbfeb68a731420efe96fa8673c49e2204459103159f298b",
+      "installMode": "copy",
+      "skillPath": "skills/pages/marketing/affiliate-program/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "ai-traffic-tracking": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "ecae5e46f02869ce7fdce39c026cc10577069a98cb3561580a4243a50305b612",
+      "installMode": "copy",
+      "skillPath": "skills/analytics/sources/ai-traffic/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "alternatives-page-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "93293fcb947e3a48181d8226d080ddf8d418464c75c4e3d7654b0f7b0cda9ed4",
+      "installMode": "copy",
+      "skillPath": "skills/pages/marketing/alternatives/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "analytics-tracking": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "9ef39a0cad431dd9b403a0eb8dda03166d6894dafe3caae2be1592ff6e0feb6a",
+      "installMode": "copy",
+      "skillPath": "skills/analytics/tracking/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "api-page-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "74dc2d4cc25d6161556cab9166d7a5ff97a77a3dcebed7f46b33b1c92415d61f",
+      "installMode": "copy",
+      "skillPath": "skills/pages/content/api/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "app-ads": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "58e9653695ced7866bc727ee4eaf554308a0dacbd8dfe21c057093deedfa2cfb",
+      "installMode": "copy",
+      "skillPath": "skills/paid-ads/formats/app-ads/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "article-content": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "7ad85aac97a12372f1f1481c7d0a99dad2c3a3e40a655ad45e3a7d60e9982bc3",
+      "installMode": "copy",
+      "skillPath": "skills/content/article/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "article-page-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "df47aedd9deb7b1120776acafaf5b7512659c8681cb02c167c019d8587da0f36",
+      "installMode": "copy",
+      "skillPath": "skills/pages/content/article/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "backlink-analysis": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "8fe739a1117ac8c037397bf285d9944bc1e77707291288cb3b7846ced01c8034",
+      "installMode": "copy",
+      "skillPath": "skills/seo/off-page/backlink-analysis/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "blog-page-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "3097d6290fcfed1a4429871102bc2b3d98935e81e0b1fd607e8e69e14547d967",
+      "installMode": "copy",
+      "skillPath": "skills/pages/content/blog/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "brand-monitoring": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "1567f9d61b58cc056195b28525b38359e1252ce4f2ab7bd8f0d9d268dc33d6b4",
+      "installMode": "copy",
+      "skillPath": "skills/strategies/brand/brand-monitoring/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "brand-protection": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "8e69eb6aa94482d178c85ee7b1f980e5976a86645dcf214d74280df2c925ff6a",
+      "installMode": "copy",
+      "skillPath": "skills/strategies/brand/brand-protection/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "brand-visual-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "7910c58925f0de5960f0f060a59152fbb18cfd4aed1445eeedb8d4739ac1e273",
+      "installMode": "copy",
+      "skillPath": "skills/components/branding/brand-visual/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "branding": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "1526be5a9fc8f70cfe0c8c7a7ad5596133098094353ef027f607d9f4e4b6a3c7",
+      "installMode": "copy",
+      "skillPath": "skills/strategies/brand/branding/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "breadcrumb-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "29c2a2aae2f1100e4f6fa866ab08e0eb36ef2b394112b379508027fa4effd432",
+      "installMode": "copy",
+      "skillPath": "skills/components/navigation/breadcrumb/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "canonical-tag": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "dd99e0d49d60259f7bf5fc82c8fad0671020664d7111936f6e377eb933095b11",
+      "installMode": "copy",
+      "skillPath": "skills/seo/technical/canonical/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "card": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "aaf6c8b824c387856051981c24c0e1e16e15d3ab13de7ebb542d232d06f3fb4d",
+      "installMode": "copy",
+      "skillPath": "skills/components/layout/card/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "careers-page-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "2538dad3a76ec9244fb87121fa2d7109a9db8edd8f45baf6eff3676670c62214",
+      "installMode": "copy",
+      "skillPath": "skills/pages/utility/careers/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "carousel": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "ac7db267cb60e01fb6ba0508eb915aad61d8202406b3f1d702c74c17481161d4",
+      "installMode": "copy",
+      "skillPath": "skills/components/layout/carousel/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "category-page-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "35b38aa802e9ef19e4780cf8080e9f175f9177365c944b38bf66343febe3dd22",
+      "installMode": "copy",
+      "skillPath": "skills/pages/marketing/category-pages/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "changelog-page-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "faec8fe01d27f43a9da1e61d4e8a9470d1cda6fe213128624a2e66a95378df29",
+      "installMode": "copy",
+      "skillPath": "skills/pages/utility/changelog/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "cold-start-strategy": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "3c8abac29349914d80cfef04462a591e762c337916e97eb7c1d464b02337cac1",
+      "installMode": "copy",
+      "skillPath": "skills/strategies/launch/cold-start/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "community-forum": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "85f84fab2e36aeccd331f92b2039538caa73f2f99a0721b2fc7dabbd17a15564",
+      "installMode": "copy",
+      "skillPath": "skills/channels/community/community-forum/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "comparison-table-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "23f88136b8f6cc4b2e3aae610c7cbf5f25b15de3eb1819f7a20d0d8239c5ae4f",
+      "installMode": "copy",
+      "skillPath": "skills/components/content/comparison-table/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "competitor-research": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "ba47508c807d9ee421bf2304f17e8396f598cec2ef04651ddd6d0875193d0367",
+      "installMode": "copy",
+      "skillPath": "skills/competitor-research/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "contact-page-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "ab7f1ea203161aae55fc8e9a3040ef34de7e7ee5bdf0cf58e1941033e5d02810",
+      "installMode": "copy",
+      "skillPath": "skills/pages/brand/contact/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "content-marketing": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "b83227ec2854350a140d50ccec70f7bc1ca4ff3389ea629083d79438f60124ea",
+      "installMode": "copy",
+      "skillPath": "skills/strategies/brand/content-marketing/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "content-optimization": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "f50b0faaedce5fe746e2f2e73992113be5481b7bb9d04caa2dfd6085ba83573c",
+      "installMode": "copy",
+      "skillPath": "skills/seo/content/content-optimization/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "content-strategy": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "45d6d3f09be233946d862b0db0a4fbaade07e5988a6525b48564f92e1320524d",
+      "installMode": "copy",
+      "skillPath": "skills/seo/content/content-strategy/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "contest-page-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "f3d63da710704b658680ac43031be9e97b940b5b8d301562d9965445bcd27b15",
+      "installMode": "copy",
+      "skillPath": "skills/pages/marketing/contest/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "conversion-optimization": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "a3c33e3f5c0e1245ed71fe36403e083d7d9fb752b21a6757b85c7b1d33017c23",
+      "installMode": "copy",
+      "skillPath": "skills/strategies/launch/conversion/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "cookie-policy-page-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "d1acfdefd9b97294e986db387f460aa27cfe4f36af8f4275040e794410677f8e",
+      "installMode": "copy",
+      "skillPath": "skills/pages/legal/cookie-policy/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "copywriting": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "9693e1253733a75995a37bc2a22b7b4985cf2aae004c0128d127864728a12aca",
+      "installMode": "copy",
+      "skillPath": "skills/content/copywriting/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "core-web-vitals": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "0b6f104ee85548d8dd7c576fcc6f31838c661242ef8ffc6aff1cb8a221a3e014",
+      "installMode": "copy",
+      "skillPath": "skills/seo/technical/core-web-vitals/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "creator-program": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "42c1da9bfb2f9d522930db083ca4489d9d166b8aa261874a53a19e6f0ee6d99a",
+      "installMode": "copy",
+      "skillPath": "skills/channels/partnerships/creator-program/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "cta-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "f6183cc3efe83ce12e1befd703ef7fb666281127aedaf00a6f7b5674b077d2c8",
+      "installMode": "copy",
+      "skillPath": "skills/components/conversion/cta/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "ctv-ads": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "e367b9c97867013149af1d8357ae94dc89a720b7c1c30528c164bb2d83111cdf",
+      "installMode": "copy",
+      "skillPath": "skills/paid-ads/formats/ctv-ads/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "customer-stories-page-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "f93be29012abe87902abfcbb467fbe24be1c3a8d8730807c7b0915d65f27af89",
+      "installMode": "copy",
+      "skillPath": "skills/pages/marketing/customer-stories/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "directory-listing-ads": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "a9f42d108a3ff0d3968f4225c0035f499758bf0fd8f637fe0c299904323170ad",
+      "installMode": "copy",
+      "skillPath": "skills/paid-ads/formats/directory-listing-ads/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "directory-submission": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "1eb95970d9ee75126d819586c3e5a82a12e7b2ba32feeee429a8f0b6a4650b8e",
+      "installMode": "copy",
+      "skillPath": "skills/channels/community/directory-submission/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "disclosure-page-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "a610e887de1b2566f46c0484dc76236efe4cc778aa2fba34337a977fa2d4d434",
+      "installMode": "copy",
+      "skillPath": "skills/pages/utility/disclosure/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "display-ads": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "21b345bf59033a4dd2afcac76e025c14e2334796eb46ee6a13334e82d1a7199f",
+      "installMode": "copy",
+      "skillPath": "skills/paid-ads/formats/display-ads/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "distribution-channels": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "0f13ab68a713174568586daf9e4b53ac7f5441c8c839579aeea60b83537fab85",
+      "installMode": "copy",
+      "skillPath": "skills/channels/distribution/distribution-channels/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "docs-page-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "13dc0073d8de9708f1b44a2f1b220cd5d2a51d50160ad960a04bedc9a8825539",
+      "installMode": "copy",
+      "skillPath": "skills/pages/content/docs/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "download-page-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "60a45d0e7424844c9e8546d8461c66d33bb7fc186eeaf854f17eab7ab9dd5b35",
+      "installMode": "copy",
+      "skillPath": "skills/pages/marketing/download/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "education-program": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "718a1d5d4b9022b4a2faf6921a6c3b5a92200669e2c3bb5113cdb668b784ec5f",
+      "installMode": "copy",
+      "skillPath": "skills/channels/partnerships/education-program/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "eeat-signals": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "ac573faf5aee005a5ef5a2d4c79588dfad3ddb8468edb6d5dc3cd3d09d25d866",
+      "installMode": "copy",
+      "skillPath": "skills/seo/content/eeat-signals/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "email-marketing": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "4a56acf84d5335653b14677565e6ecc4a3b49e2607a8b94f8fc09d76515db3cc",
+      "installMode": "copy",
+      "skillPath": "skills/channels/owned/email-marketing/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "employee-generated-content": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "2455f045e0fc110e0ccb92e72bc8e2cb42a395a891f43e30a683c269674bf57a",
+      "installMode": "copy",
+      "skillPath": "skills/channels/owned/employee-generated-content/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "entity-seo": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "6959369a7a110f5e0b5b2d2a0be8d47541799b42f3866bfeacac082a360107bb",
+      "installMode": "copy",
+      "skillPath": "skills/seo/entity-seo/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "faq-page-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "72c69b35399b266e3a978480c72f58a396209e60c960bf1c4f62f66b6ee9ba3f",
+      "installMode": "copy",
+      "skillPath": "skills/pages/content/faq/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "favicon-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "fb32c0c777d07267463ae07eca10fdfe8c24e97ea9c5887a322dd6bcc5b5fd4d",
+      "installMode": "copy",
+      "skillPath": "skills/components/branding/favicon/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "featured-snippet": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "116d4e0879636a0a62c0c1acd34ba2ee311447efed36c52f3f6bb2ca15f3276e",
+      "installMode": "copy",
+      "skillPath": "skills/seo/on-page/featured-snippet/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "features-page-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "dd88c0b54c9490f197a39febef464d34bffa99e3812b24948d263f0f5526756a",
+      "installMode": "copy",
+      "skillPath": "skills/pages/content/features/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "feedback-page-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "624701560f5f44c279ad441308e02dcfaef0c1be527e48feef8bda0a97adc015",
+      "installMode": "copy",
+      "skillPath": "skills/pages/utility/feedback/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "footer-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "d2fcec6721c13dc1ebe55a871b42bcb084d0dbe469faddecfbd0a6c5b7ac9e63",
+      "installMode": "copy",
+      "skillPath": "skills/components/navigation/footer/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "generative-engine-optimization": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "23c7682c9ed780fe5b1d76827a5f3b5c1a7b6f327330e292ae8a426028ac49d9",
+      "installMode": "copy",
+      "skillPath": "skills/strategies/commercial/geo/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "github": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "6815a235037830fab38e9e98eee6c243035c6e7bfcd0f01cc2d99e0547e4221b",
+      "installMode": "copy",
+      "skillPath": "skills/platforms/github/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "glossary-page-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "31016d7e5a60f37a78f45146b4f0572f168d20a0246a3020f3e5058ada9d2dcc",
+      "installMode": "copy",
+      "skillPath": "skills/pages/content/glossary/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "google-ads": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "193d7ab57a8179fec6234d77b4b21377362ab048f9353a8e773964337384038b",
+      "installMode": "copy",
+      "skillPath": "skills/paid-ads/platforms/google-ads/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "google-search-console": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "5cc50cbe170829840e0f91611d36040af66c3026ee237fd4367f441457215f7e",
+      "installMode": "copy",
+      "skillPath": "skills/analytics/seo/google-search-console/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "grid": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "2f0fcd8f7c3c3842accd2ab5fdf882bab8ffbf04e7ccc433fe82061dc950b01b",
+      "installMode": "copy",
+      "skillPath": "skills/components/layout/grid/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "grokipedia-recommendations": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "baadc39e957255588bb2d3d63bc815f278f39e6410cce1a2f7b3b6db35f304d8",
+      "installMode": "copy",
+      "skillPath": "skills/platforms/grokipedia/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "growth-funnel": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "cd9acedd1d2f7739154163688736db25476db8eaf3584145aecc116cbd10f7e2",
+      "installMode": "copy",
+      "skillPath": "skills/strategies/launch/growth-funnel/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "gtm-strategy": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "fb5ed59868213e10698b0724f0cf40709ec615658c8a6e0d9b115ad0dbce63ce",
+      "installMode": "copy",
+      "skillPath": "skills/strategies/launch/gtm/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "heading-structure": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "f4d8bc2705b3643fc9681b7054740b11d1ee45d2535c4428933eeffbea3365a2",
+      "installMode": "copy",
+      "skillPath": "skills/seo/on-page/heading/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "hero-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "2977db42416a3b39ccc2888237482149a0d3c05a82afada008eacb7663e57e2c",
+      "installMode": "copy",
+      "skillPath": "skills/components/branding/hero/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "homepage-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "7caf08bf23176f0bd455cd0b28f95b92ad2b40492d206bdea0da9cc62dc8ee03",
+      "installMode": "copy",
+      "skillPath": "skills/pages/brand/home/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "howto-section-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "45fa8469b608396d52d13932ffd94013be205a7dc5f81bcab06c23c707262dc2",
+      "installMode": "copy",
+      "skillPath": "skills/components/content/howto-section/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "image-optimization": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "54ded83c4e30739dff79e1ebd3ae7577dba1f523afda3b7d71bc9c59b39e131a",
+      "installMode": "copy",
+      "skillPath": "skills/seo/on-page/image-optimization/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "indexing": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "e0b6d1e5aee510e8b8180b56e5b6fcf4fff39bd46f845251a6eae608f36e96d9",
+      "installMode": "copy",
+      "skillPath": "skills/seo/technical/indexing/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "indexnow": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "f21cf35a02824b67ce3088f70732ea6556e2c3421985dc3e40e95531e6e8808b",
+      "installMode": "copy",
+      "skillPath": "skills/seo/technical/indexnow/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "indie-hacker-strategy": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "8b7a847f00e46341c3863f97855f0e812ede0fa1589fd10febf22b04013a0b55",
+      "installMode": "copy",
+      "skillPath": "skills/strategies/launch/indie-hacker/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "influencer-marketing": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "551cb0f445eeb6ceb40bd1d52b2ac2c3a4f2981d74d5e1bff7886a443a42a08a",
+      "installMode": "copy",
+      "skillPath": "skills/channels/partnerships/influencer-marketing/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "integrated-marketing": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "905e9ab63394fe710dd25b20926017301be07ea54f975ea2510e45f4f2e131e8",
+      "installMode": "copy",
+      "skillPath": "skills/strategies/brand/integrated-marketing/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "integrations-page-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "b3f0b4cc991eaeb23a3c6c6cc3323fc9acfc7784657aaecacf781398cee4a1a0",
+      "installMode": "copy",
+      "skillPath": "skills/pages/marketing/integrations/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "internal-links": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "158cbccf60d6b807a03dcfdd5cf8e1e12d5659f69059d6cf9523f619ad45f5ad",
+      "installMode": "copy",
+      "skillPath": "skills/seo/on-page/internal-links/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "keyword-clustering": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "5d973717b22a1c192932e2ca7de053b811073cfde67850c6c7e846f625bf2a72",
+      "installMode": "copy",
+      "skillPath": "skills/keyword-clustering/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "keyword-discovery": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "d2e0e1655c2e01ee85057a754fbd1de5061ac78928833146256dcd99b29b6ce3",
+      "installMode": "copy",
+      "skillPath": "skills/keyword-discovery/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "keyword-mapping": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "0559b81faca80e1fda3756e88db977d5bb98e13ff3bec23821d96966f8941d40",
+      "installMode": "copy",
+      "skillPath": "skills/keyword-mapping/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "keyword-opportunity": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "6e8fe6a26a986a38d78b115ce24835f0fad9183c3b39ae9c7af222847320496c",
+      "installMode": "copy",
+      "skillPath": "skills/keyword-opportunity/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "keyword-research": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "d3e67da66f217d8de416f31020af87203b4c6a0982f4d544a6e9750a82ba3db0",
+      "installMode": "copy",
+      "skillPath": "skills/keyword-research/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "landing-page-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "7af160dfe6e9b5e7310cf09153b82cb00bea2768ce78d03ff102880933a7d887",
+      "installMode": "copy",
+      "skillPath": "skills/pages/marketing/landing-page/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "legal-page-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "c7b78664578a3bb501d786939708a3923bdd649bf059c308e1e516a096e5c737",
+      "installMode": "copy",
+      "skillPath": "skills/pages/legal/legal/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "link-building": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "6600a848102aa2febdaff44014655374e3e13c26e96b0f0156f8f3535c19adb0",
+      "installMode": "copy",
+      "skillPath": "skills/seo/off-page/link-building/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "linkedin-ads": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "10519b7d0dabb4bc5cbf8d595b88cb3a66468f889da796c88724078b7bc49ff5",
+      "installMode": "copy",
+      "skillPath": "skills/paid-ads/platforms/linkedin-ads/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "linkedin-posts": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "e529457109e0295ab625ae2ce2fd8353319373bc75efcc1ca80d5f1129851f48",
+      "installMode": "copy",
+      "skillPath": "skills/platforms/linkedin/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "list": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "3cf32f926155353684216ac57af32d7f6c890a83d09738a4d2b787671265ac4b",
+      "installMode": "copy",
+      "skillPath": "skills/components/layout/list/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "local-seo": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "d72773fe29102a7870813b169e29d176cb59ec3c384dabd1a2b80e0b9d5e3bf2",
+      "installMode": "copy",
+      "skillPath": "skills/seo/local/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "localization-strategy": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "b673779f349522806816cf59ae1befddd300e6fb49c3746af89a1489db54e6a9",
+      "installMode": "copy",
+      "skillPath": "skills/strategies/commercial/localization/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "logo-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "a9d9f3eb761688163352a0dbc1acae749f684728989f114e6ffe9fbab878272f",
+      "installMode": "copy",
+      "skillPath": "skills/components/branding/logo/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "masonry": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "051be4301435861d8c474ccf10d7ceb3a78f2a62d0ad8841c26f361bfe6a0af0",
+      "installMode": "copy",
+      "skillPath": "skills/components/layout/masonry/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "media-kit-page-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "47ca8fdaa6cb242f0b7db4aeab7d5f75dd9a886bb8c7f68abf1f12528a2e5297",
+      "installMode": "copy",
+      "skillPath": "skills/pages/marketing/media-kit/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "medium-posts": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "b6791a89f2e29858a9c0cbff0a75bd29480d6b92215fe18c76205962c5075955",
+      "installMode": "copy",
+      "skillPath": "skills/platforms/medium/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "meta-ads": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "aa8e19591bed7ca82e42182410ac3d4f4d45ad63bbec5eabb27b8380b7e62f24",
+      "installMode": "copy",
+      "skillPath": "skills/paid-ads/platforms/meta-ads/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "meta-description": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "89745d26e41fe9ef7722e5cef27f1ef17bcdca9b0f21a4a8d4959a1e8b00c73c",
+      "installMode": "copy",
+      "skillPath": "skills/seo/on-page/description/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "migration-page-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "253b4d6eee4ec1b7db68b70942c570a48d26c8bf3586da9f5d0145a0f1a2a225",
+      "installMode": "copy",
+      "skillPath": "skills/pages/marketing/migration/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "mobile-friendly": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "9368dd4b7ac32b533c5269a3e6622c8a91098f4e1be594351e6440ec5f5faaa1",
+      "installMode": "copy",
+      "skillPath": "skills/seo/technical/mobile-friendly/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "native-ads": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "5a3258d790cc5adffb6808611d962a8f93c62547b93f3fe377dae6e8e80b9715",
+      "installMode": "copy",
+      "skillPath": "skills/paid-ads/formats/native-ads/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "navigation-menu-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "8ae9bc89cc64bfa8a0f2f5aec04a30fc744e9c261df04eaf1598cce433c75bea",
+      "installMode": "copy",
+      "skillPath": "skills/components/navigation/navigation-menu/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "newsletter-signup-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "145ed7adee9b09391953da4020f9883427fe87fc4790127e4b8b37ff10c68163",
+      "installMode": "copy",
+      "skillPath": "skills/components/conversion/newsletter-signup/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "open-graph": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "df60bbc0dd6d682227c2481a8c6dc4458f53ab9b94371c9153cfd4f94216f668",
+      "installMode": "copy",
+      "skillPath": "skills/seo/on-page/open-graph/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "open-source-strategy": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "815988dd9cc8d5b95f0d61f2c910f307139449fa56e0aeb653f323fa15d3eda8",
+      "installMode": "copy",
+      "skillPath": "skills/strategies/commercial/open-source/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "outbound-links": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "0d4dd773cd9d49b7db43dffe6773cb0d946495941e144560cd0d3bfc01663977",
+      "installMode": "copy",
+      "skillPath": "skills/seo/on-page/outbound-links/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "page-metadata": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "cc9b540048116eac904440aa37b86d63d192c702b000f52e85c1fc1cb8b49bfd",
+      "installMode": "copy",
+      "skillPath": "skills/seo/on-page/metadata/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "paid-ads-strategy": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "490e4fe3818e5699fcd99b67e1dfca46030d9cb1605b1805252a118cd6f81cbe",
+      "installMode": "copy",
+      "skillPath": "skills/strategies/commercial/paid-ads/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "parasite-seo": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "9a7cfbf0fa1bb03b09a459b33d35cc7d8664cc98233b5ff4ca2150b9bba58ec5",
+      "installMode": "copy",
+      "skillPath": "skills/seo/parasite-seo/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "pinterest-posts": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "2d4435bb730b38c8ed318ca9ec9f76c59dec40c01f730d3d8262abef57cc0c6d",
+      "installMode": "copy",
+      "skillPath": "skills/platforms/pinterest/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "pmf-strategy": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "bf85972f5c74a3c8e82ef219329078739b677a288fbbc336d0b2b899b34b90bf",
+      "installMode": "copy",
+      "skillPath": "skills/strategies/launch/pmf/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "podcast-marketing": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "43c2b5a9f31a1a781dc491ec5a67274a857df8226afd159c3cfb6774ab23b0f2",
+      "installMode": "copy",
+      "skillPath": "skills/content/podcast/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "popup-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "5581fdd04f296d146b70d3ce35b0fbc210015562ccf5aca9e84f20d19abfd8d2",
+      "installMode": "copy",
+      "skillPath": "skills/components/conversion/popup/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "press-coverage-page-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "4f329bac848ea06f5c0c740c243a47c592d00adf1ce52fb1afdc193cec5b3294",
+      "installMode": "copy",
+      "skillPath": "skills/pages/marketing/press-coverage/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "pricing-page-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "20c8596412bb0c6b5710f3d80f072f65730c044c4d9535b97b919513b113518d",
+      "installMode": "copy",
+      "skillPath": "skills/pages/marketing/pricing/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "privacy-page-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "2c86ba8ac91c191ea42389ff839a5c93662f662f45dc1396657950504931244b",
+      "installMode": "copy",
+      "skillPath": "skills/pages/legal/privacy/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "product-hunt-launch": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "e6a1821be3af1952381be3d8a9c23197969d2a7466d833da6c6da60737f18ff3",
+      "installMode": "copy",
+      "skillPath": "skills/channels/community/product-hunt-launch/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "product-launch": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "75dae0a93aa9f78f9823116c039f4bc870ddf2108f2c401dd81efbc8aaf8c4f8",
+      "installMode": "copy",
+      "skillPath": "skills/strategies/launch/product-launch/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "products-page-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "8c338a94f5d35bd46d4f2b7aa12f78c393dea82dfc08604cf5b2ab7679d4b8ec",
+      "installMode": "copy",
+      "skillPath": "skills/pages/marketing/products/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "programmatic-seo": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "aa88acb0172a3894b59232a36c40d70774f0c38bbf0f5a38cb6d9e752c5515d3",
+      "installMode": "copy",
+      "skillPath": "skills/seo/programmatic-seo/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "public-relations": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "5ef589be547d599a414f29b776150e8c04dab12efe813a65d917cf8b7df356e4",
+      "installMode": "copy",
+      "skillPath": "skills/channels/partnerships/public-relations/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "rebranding-strategy": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "57a963c57e067a9fb6d5a9e88e60cd1f7c6c6e3ff25eed2d12d9df82d553bc54",
+      "installMode": "copy",
+      "skillPath": "skills/strategies/brand/rebranding/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "reddit-ads": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "0848cb344995e9dd78b84f55af92afe96979fccd0cfea61b8d3bf61059da111f",
+      "installMode": "copy",
+      "skillPath": "skills/paid-ads/platforms/reddit-ads/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "reddit-posts": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "5535d19f5156cb50e018e973a43e9bd7ac0f80765d38518b026d05b6192b98f8",
+      "installMode": "copy",
+      "skillPath": "skills/platforms/reddit/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "referral-program": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "641d04b82ad48add329aa700409428b86631d4ed181ec4be09b161bd7296d1a5",
+      "installMode": "copy",
+      "skillPath": "skills/channels/partnerships/referral-program/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "refund-page-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "ced6164cf3a6627cf10847af30b4ab436838160f90895b3d3ad16edd6c01f6d6",
+      "installMode": "copy",
+      "skillPath": "skills/pages/legal/refund/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "rendering-strategies": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "958cf52dd56189177a2d22706c4df394ab991909a08003f9d72a8bd4ac26cdc5",
+      "installMode": "copy",
+      "skillPath": "skills/seo/technical/rendering-strategies/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "research-sources": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "1247e4e6c35f18a29fb7ef5158735a5dcffa2ac35e007424809be8b39f5efc08",
+      "installMode": "copy",
+      "skillPath": "skills/strategies/launch/research-sources/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "resources-page-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "fcfa2769e60643fb1cbaf223bfd1b9bfe2c84ef7d5e647965b942c5ddff26abd",
+      "installMode": "copy",
+      "skillPath": "skills/pages/content/resources/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "retention-strategy": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "812e018f77c900d10ed03d9ff726a9ba09e9adf6d2918f3b3ed91993d5d83530",
+      "installMode": "copy",
+      "skillPath": "skills/strategies/launch/retention/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "robots-txt": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "56ef41b856d5e56c24c850e59b27899825b7fe62f2cefb7d03a53b0f2090b225",
+      "installMode": "copy",
+      "skillPath": "skills/seo/technical/robots/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "schema-markup": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "ee09d68a99933bfa90318cb69909be3bb576bbb634ab373ae0c53c1f6bfe5c85",
+      "installMode": "copy",
+      "skillPath": "skills/seo/on-page/schema/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "seo-audit": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "1ae0d3a9e46fe0ddf429bc6e73b53fa977b5e6acec510914e67e3f27233566b1",
+      "installMode": "copy",
+      "skillPath": "skills/strategies/structure/seo-audit/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "seo-monitoring": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "4761121713ada77ef63eed97602631f0238fa9d8ca5d9523c697ad32203e047a",
+      "installMode": "copy",
+      "skillPath": "skills/analytics/seo/seo-monitoring/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "seo-strategy": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "7b75d0d8a57ad3c0630498a13bd5fe16dc34cf06ea0298311a628555ced0798e",
+      "installMode": "copy",
+      "skillPath": "skills/strategies/structure/seo/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "serp-features": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "56a9c3f57eeec4c23bcbf5bc9869e79543a372e1324fa38204383196b934cc33",
+      "installMode": "copy",
+      "skillPath": "skills/seo/on-page/serp-features/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "services-page-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "2968dd505c6b11ce2e76e9b55e43d9825412ec4c63aa96dbb6bf694d6b5a0e58",
+      "installMode": "copy",
+      "skillPath": "skills/pages/marketing/services/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "shipping-page-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "353111711005e2c1dd5e0e75ea4d09d8483c3b3dd3b694a795f7551313fd09d4",
+      "installMode": "copy",
+      "skillPath": "skills/pages/legal/shipping/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "showcase-page-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "7c3886132f7a47073dddbd0c9b4b10583b048406b44924bc3e6495cecefeb31c",
+      "installMode": "copy",
+      "skillPath": "skills/pages/marketing/showcase/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "sidebar-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "d2d0f099ece2418b8f3037ccb5f25427725c1931fda713ae8b378cdf9cd343ed",
+      "installMode": "copy",
+      "skillPath": "skills/components/navigation/sidebar/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "signup-login-page-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "6c855c5648da1a4d22534059339d7122bebf4b9c6d9dec8286cbd599d8c3dd33",
+      "installMode": "copy",
+      "skillPath": "skills/pages/utility/signup-login/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "site-crawlability": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "b0418d4609f12b34c0494919dd63d35fecb987cb6ef80150ccff142153c178b1",
+      "installMode": "copy",
+      "skillPath": "skills/seo/technical/crawlability/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "social-share-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "81636a1c685582f3098a02411000376e523ec9412fd85d406dec2ab2286f6121",
+      "installMode": "copy",
+      "skillPath": "skills/components/utility/social-share/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "solutions-page-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "000ee2582a7e7bbf67d38eecaeb480bb34cb7a76faa4f6233a899ef73dc7d15b",
+      "installMode": "copy",
+      "skillPath": "skills/pages/marketing/solutions/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "startups-page-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "1c9b37e58b009e50267c7b83b61a072d22a725c08a4ed577ebb6286416b657a5",
+      "installMode": "copy",
+      "skillPath": "skills/pages/marketing/startups/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "status-page-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "ac1423f05edd880c8504c8f3ea23a764f8f7209ac9d29225f95d31a77546e229",
+      "installMode": "copy",
+      "skillPath": "skills/pages/utility/status/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "tab-accordion": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "59edbc49547be6c5eee8cbf0c4cb390d3956bd38faa896fb7567288cb6f3a948",
+      "installMode": "copy",
+      "skillPath": "skills/components/content/tab-accordion/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "template-page-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "6d21a940abdf344f7df3b7f6d4abf1f1fd4606ad186827b03bca8bf21f3d0d86",
+      "installMode": "copy",
+      "skillPath": "skills/pages/content/template-page/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "terms-page-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "26051679b8313395e79d718136175e0d310f37cca179f61020bea55d00a7cbc1",
+      "installMode": "copy",
+      "skillPath": "skills/pages/legal/terms/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "testimonials-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "ad44cd505e8a79b9e3a5ec36d8e5b9d5a1e0655993f003afe92a660b21a3585f",
+      "installMode": "copy",
+      "skillPath": "skills/components/conversion/testimonials/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "tiktok-ads": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "2f7bdfcf926cd2965279dea88019c948fd2d0de90ade0932fdcd69a1252c25f1",
+      "installMode": "copy",
+      "skillPath": "skills/paid-ads/platforms/tiktok-ads/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "tiktok-captions": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "52309b7003ba8687990c4f3574e2c317e24d397787a3d7f2756fe76749ebfd5a",
+      "installMode": "copy",
+      "skillPath": "skills/platforms/tiktok/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "title-tag": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "53b19437e20239afffd86611b65876b2517f4bccb97c4dc06e02ec7e1f7b207e",
+      "installMode": "copy",
+      "skillPath": "skills/seo/on-page/title/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "toc-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "767f5371bbc45dec9e581e1d0535f347037ef290dd0b8d80d674c08387d208aa",
+      "installMode": "copy",
+      "skillPath": "skills/components/navigation/toc/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "tools-page-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "e2e1b49e364e896f6a97297f8d8c222bc439e83174705dbfa389e026d6050d5d",
+      "installMode": "copy",
+      "skillPath": "skills/pages/content/tools/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "top-banner-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "1a28f4968e2df2ca03c7620761ee4d87637bb75701d337a445a97c58f0b75e3a",
+      "installMode": "copy",
+      "skillPath": "skills/components/utility/top-banner/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "traffic-analysis": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "13b85b6e8b1a3584943c3d43c88698aff28cecc65042f98465d238c93fde0569",
+      "installMode": "copy",
+      "skillPath": "skills/analytics/sources/traffic/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "translation": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "2b506cf21fa542bda4ab0fd851adcae2949cc6a24e77f6b85784565af299e9c7",
+      "installMode": "copy",
+      "skillPath": "skills/content/translation/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "trust-badges-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "f8548707c59aba07661f4ae9fcd9e2703bfd6ab9b0ecfe588be9969d503c5559",
+      "installMode": "copy",
+      "skillPath": "skills/components/conversion/trust-badges/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "twitter-cards": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "e0d7e2555b87aca23d37639c39f7bd241b8bf82b8527eb76daaaa9e7cc404144",
+      "installMode": "copy",
+      "skillPath": "skills/seo/on-page/twitter-cards/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "twitter-x-posts": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "7cd4c2227c51cb7685b285f112e9676d6596203516c1e989d2d0246bcbfd8a5c",
+      "installMode": "copy",
+      "skillPath": "skills/platforms/x/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "url-slug-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "563732501d3a6fac4b7ce7a3a3758c86012f4c3831a66a65a1e67e044605a726",
+      "installMode": "copy",
+      "skillPath": "skills/components/utility/url-slug/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "url-structure": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "49a6aec99d9e9d0b0a10bd3b72228834b38344f5d534597808db760039fbb119",
+      "installMode": "copy",
+      "skillPath": "skills/seo/on-page/url-structure/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "use-cases-page-generator": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "4288244851cd6b4251940b37384c816d71442a5e50f7fd0e97886a781692224b",
+      "installMode": "copy",
+      "skillPath": "skills/pages/marketing/use-cases/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "video-marketing": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "6b7bbff8089ea32e8284e0915133c303ab80cbdf38844e0ba818c9aac1ce53d9",
+      "installMode": "copy",
+      "skillPath": "skills/content/video/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "video-optimization": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "4deddabf99cda1a081f5de7ce451c9423e8dc640c3dfa85f364ededdbdc5f29a",
+      "installMode": "copy",
+      "skillPath": "skills/seo/on-page/video-optimization/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "visual-content": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "185761015292ec8b87b55b7c61e102db0afb9938296dc7babcf80125ebff28cb",
+      "installMode": "copy",
+      "skillPath": "skills/content/visual-content/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "website-structure": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "f6909ddbb869c4e9a1164c090817648dc9bc5f8b8af99566d93d4961fe284d2e",
+      "installMode": "copy",
+      "skillPath": "skills/strategies/structure/website-structure/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "xml-sitemap": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "56a9ecf8b42371dc5deda3075f7ed0e3567224eb1ff5ea8f595333cd4283ea03",
+      "installMode": "copy",
+      "skillPath": "skills/seo/technical/sitemap/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "youtube-ads": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "42f1d6eae4a59b3c008d7fdd5192ee52f80293be23fc00c4c6194caf35d64f34",
+      "installMode": "copy",
+      "skillPath": "skills/paid-ads/platforms/youtube-ads/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    },
+    "youtube-seo": {
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84",
+      "computedHash": "b08c0f7b689ddf0a7ac350952a54e01e2392dbd2ec96fc09df7a7e7d0999c127",
+      "installMode": "copy",
+      "skillPath": "skills/platforms/youtube/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
