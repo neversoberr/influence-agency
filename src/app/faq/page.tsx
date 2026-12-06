@@ -8,26 +8,26 @@ import { breadcrumbSchema, faqSchema, pageMetadata } from '@/lib/seo';
 import { JsonLd } from '@/components/seo/json-ld';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'FAQ — booking, fees, contracts, vetting and rights',
+  title: 'FAQ — briefs, fees, contracts, vetting and rights',
   description:
-    'Answers on commission, shortlist turnaround, minimum spend, contracts, vetting, exclusivity, usage rights and artist payouts.',
+    'Answers on commission, shortlist turnaround, minimum spend, contracts, vetting, exclusivity, usage rights and creator payouts.',
   path: '/faq',
 });
 
 const groups = [
   {
     code: 'GZ_FAQ_01',
-    title: 'Booking & fees',
+    title: 'Briefs & fees',
     indexes: [0, 1, 2, 3],
   },
   {
     code: 'GZ_FAQ_02',
-    title: 'Artists & vetting',
+    title: 'Creators & vetting',
     indexes: [4, 7, 8],
   },
   {
     code: 'GZ_FAQ_03',
-    title: 'Rights, usage & campaigns',
+    title: 'Rights, usage & compliance',
     indexes: [5, 6, 9],
   },
 ];
@@ -47,9 +47,9 @@ export default function FaqPage() {
           <div className="gz-container py-12 lg:py-16">
             <p className="gz-label-acid">GZ_FAQ / 10 ENTRIES</p>
             <h1 className="gz-display mt-5 text-[clamp(2.5rem,7.5vw,5.5rem)] text-offwhite">
-              ASKED AT
+              ASKED BEFORE
               <br />
-              THE DOOR<span className="text-acid">.</span>
+              THE KICKOFF<span className="text-acid">.</span>
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-industrial">
               If the answer is not here, email{' '}
@@ -122,16 +122,16 @@ export default function FaqPage() {
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <Link
-                    href="/book"
+                    href="/brief"
                     className="inline-flex h-11 items-center border border-acid bg-acid px-4 font-mono text-[10px] uppercase tracking-[0.16em] text-void transition-colors hover:bg-void hover:text-acid"
                   >
-                    Request a date
+                    Send a brief
                   </Link>
                   <Link
-                    href="/for-artists#faq"
+                    href="/for-creators#faq"
                     className="inline-flex h-11 items-center border border-white/25 px-4 font-mono text-[10px] uppercase tracking-[0.16em] text-industrial transition-colors hover:border-acid hover:text-acid"
                   >
-                    Artist questions
+                    Creator questions
                   </Link>
                 </div>
               </div>

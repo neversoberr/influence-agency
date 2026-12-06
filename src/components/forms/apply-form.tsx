@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Input, Select, Textarea, Label } from '@/components/ui/input';
 
-export function ApplyForm({ genres, platforms }: { genres: string[]; platforms: string[] }) {
+export function ApplyForm({ niches, platforms }: { niches: string[]; platforms: string[] }) {
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [error, setError] = useState<string | null>(null);
 
@@ -24,12 +24,12 @@ export function ApplyForm({ genres, platforms }: { genres: string[]; platforms: 
     const payload = {
       name: String(fd.get('name') ?? ''),
       email: String(fd.get('email') ?? ''),
-      genre: String(fd.get('genre') ?? ''),
+      niche: String(fd.get('niche') ?? ''),
       city: String(fd.get('city') ?? ''),
-      draw: String(fd.get('draw') ?? ''),
+      audience: String(fd.get('audience') ?? ''),
       link: String(fd.get('link') ?? ''),
       bio: String(fd.get('bio') ?? ''),
-      feeMin: String(fd.get('feeMin') ?? ''),
+      rateMin: String(fd.get('rateMin') ?? ''),
       platforms: selectedPlatforms,
       consent: true,
     };
@@ -38,7 +38,7 @@ export function ApplyForm({ genres, platforms }: { genres: string[]; platforms: 
     setError(null);
 
     try {
-      const res = await fetch('/api/artists/apply', {
+      const res = await fetch('/api/creators/apply', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
@@ -61,12 +61,12 @@ export function ApplyForm({ genres, platforms }: { genres: string[]; platforms: 
         </div>
         <h2 className="gz-h2 mt-5 text-3xl">Application received</h2>
         <p className="mt-2 text-sm leading-relaxed text-industrial">
-          Applications are reviewed weekly. If the roster has room for your sound, the desk replies
+          Applications are reviewed weekly. If the roster has room in your niche, the desk replies
           with next steps. If not, you will still get a reply — a real one.
         </p>
         <div className="mt-6 flex flex-wrap gap-2">
           <Button variant="acid" asChild>
-            <Link href="/for-artists">How representation works</Link>
+            <Link href="/for-creators">How representation works</Link>
           </Button>
           <Button variant="outline" onClick={() => setStatus('idle')}>
             Submit another
@@ -80,8 +80,8 @@ export function ApplyForm({ genres, platforms }: { genres: string[]; platforms: 
     <form onSubmit={onSubmit} className="space-y-4" noValidate>
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <Label htmlFor="name">Artist name *</Label>
-          <Input id="name" name="name" required placeholder="VANTA" />
+          <Label htmlFor="name">Your name *</Label>
+          <Input id="name" name="name" required placeholder="MARA OKAFOR" />
         </div>
         <div>
           <Label htmlFor="email">Email *</Label>
@@ -91,32 +91,32 @@ export function ApplyForm({ genres, platforms }: { genres: string[]; platforms: 
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <Label htmlFor="genre">Primary genre *</Label>
-          <Select id="genre" name="genre" required defaultValue="">
+          <Label htmlFor="niche">Primary niche *</Label>
+          <Select id="niche" name="niche" required defaultValue="">
             <option value="" disabled>
-              SELECT A GENRE
+              SELECT A NICHE
             </option>
-            {genres.map((g) => (
-              <option key={g} value={g}>
-                {g.toUpperCase()}
+            {niches.map((n) => (
+              <option key={n} value={n}>
+                {n.toUpperCase()}
               </option>
             ))}
           </Select>
         </div>
         <div>
           <Label htmlFor="city">Based in *</Label>
-          <Input id="city" name="city" required placeholder="BERLIN, DE" />
+          <Input id="city" name="city" required placeholder="LONDON, UK" />
         </div>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <Label htmlFor="draw">Typical draw</Label>
-          <Input id="draw" name="draw" type="number" min={0} placeholder="400" />
+          <Label htmlFor="audience">Total audience</Label>
+          <Input id="audience" name="audience" type="number" min={0} placeholder="96000" />
         </div>
         <div>
-          <Label htmlFor="feeMin">Fee floor (GBP)</Label>
-          <Input id="feeMin" name="feeMin" type="number" min={0} placeholder="1200" />
+          <Label htmlFor="rateMin">Rate floor (GBP)</Label>
+          <Input id="rateMin" name="rateMin" type="number" min={0} placeholder="900" />
         </div>
       </div>
 
@@ -142,10 +142,10 @@ export function ApplyForm({ genres, platforms }: { genres: string[]; platforms: 
       </fieldset>
 
       <div>
-        <Label htmlFor="link">Best set or profile link *</Label>
-        <Input id="link" name="link" type="url" required placeholder="HTTPS://SOUNDCLOUD.COM/..." />
+        <Label htmlFor="link">Best profile or portfolio link *</Label>
+        <Input id="link" name="link" type="url" required placeholder="HTTPS://INSTAGRAM.COM/..." />
         <p className="mt-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-concrete">
-          A recorded set tells us more than any bio. Link the one you would want booked.
+          Link the platform where your best-performing work lives.
         </p>
       </div>
 
@@ -157,7 +157,7 @@ export function ApplyForm({ genres, platforms }: { genres: string[]; platforms: 
           required
           rows={4}
           minLength={40}
-          placeholder="WHAT YOU PLAY, WHERE YOU HAVE PLAYED, WHAT MAKES A ROOM WORK FOR YOU…"
+          placeholder="WHAT YOU MAKE, WHO WATCHES IT, WHAT BRANDS HAVE WORKED FOR YOU…"
         />
       </div>
 
@@ -171,8 +171,8 @@ export function ApplyForm({ genres, platforms }: { genres: string[]; platforms: 
         />
         <label htmlFor="consent" className="text-[12px] leading-relaxed text-industrial">
           I agree to GATEZERO reviewing this application under the{' '}
-          <Link href="/legal/artist-terms" className="text-acid underline underline-offset-2">
-            artist terms
+          <Link href="/legal/creator-terms" className="text-acid underline underline-offset-2">
+            creator terms
           </Link>{' '}
           and{' '}
           <Link href="/legal/privacy" className="text-acid underline underline-offset-2">

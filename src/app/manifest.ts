@@ -3,7 +3,7 @@ import { site } from '@/lib/site';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${site.name} — underground artist booking`,
+    name: `${site.name} — influencer marketing agency`,
     short_name: 'GATEZERO',
     description: site.description,
     start_url: '/',

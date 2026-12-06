@@ -45,7 +45,7 @@ function LoginForm() {
             IN<span className="text-acid">.</span>
           </h1>
           <p className="mt-4 text-sm leading-relaxed text-industrial">
-            Booker accounts open the booking workspace. Artist accounts show dates, deliverables and
+            Brand accounts open the campaign workspace. Creator accounts show briefs, deliverables and
             payouts.
           </p>
 
@@ -90,8 +90,8 @@ function LoginForm() {
               Create one
             </Link>{' '}
             or{' '}
-            <Link href="/book" className="text-acid underline underline-offset-2">
-              request a date without an account
+            <Link href="/brief" className="text-acid underline underline-offset-2">
+              send a brief without an account
             </Link>
             .
           </p>
@@ -114,10 +114,10 @@ function LoginForm() {
           </h2>
           <ul className="mt-8 border-t border-white/15">
             {[
-              'Dates, holds and contracts in one view',
+              'Campaigns, holds and contracts in one view',
               'Deliverables and approvals tracked to sign-off',
               'One consolidated invoice with commission itemised',
-              'Artist payouts tracked to completion',
+              'Creator payouts tracked to completion',
             ].map((item) => (
               <li key={item} className="flex items-start gap-2 border-b border-white/15 py-3 text-[13px] text-industrial">
                 <span className="text-acid" aria-hidden="true">▸</span>

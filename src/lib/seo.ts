@@ -71,8 +71,8 @@ export function serviceSchema(services: { name: string; description: string; slu
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
-    name: 'Artist booking and management',
-    serviceType: 'Music talent agency',
+    name: 'Influencer marketing and creator campaigns',
+    serviceType: 'Influencer marketing agency',
     provider: { '@id': orgId },
     areaServed: ['GB', 'EU'],
     hasOfferCatalog: {
@@ -134,24 +134,24 @@ export function productSchema(plans: { name: string; summary: string; priceMonth
   };
 }
 
-export function profileSchema(artist: {
+export function profileSchema(creator: {
   name: string;
   headline?: string | null;
   bio?: string | null;
   url: string;
-  genre?: string | null;
+  niche?: string | null;
   platforms?: { platform: string; handle: string; url?: string | null }[];
 }) {
   return {
     '@context': 'https://schema.org',
     '@type': 'ProfilePage',
     mainEntity: {
-      '@type': 'MusicGroup',
-      name: artist.name,
-      description: artist.headline ?? artist.bio ?? undefined,
-      genre: artist.genre ?? undefined,
-      url: artist.url,
-      sameAs: artist.platforms?.map((p) => p.url).filter(Boolean) as string[] | undefined,
+      '@type': 'Person',
+      name: creator.name,
+      description: creator.headline ?? creator.bio ?? undefined,
+      knowsAbout: creator.niche ?? undefined,
+      url: creator.url,
+      sameAs: creator.platforms?.map((p) => p.url).filter(Boolean) as string[] | undefined,
     },
   };
 }

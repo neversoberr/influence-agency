@@ -6,7 +6,7 @@ import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
   title: 'Create an account',
-  description: 'Create a GATEZERO booker or artist account to manage dates, invoices and payouts.',
+  description: 'Create a GATEZERO brand or creator account to manage campaigns, invoices and payouts.',
   path: '/register',
 });
 
@@ -27,7 +27,7 @@ export default function RegisterPage() {
             ACCOUNT<span className="text-acid">.</span>
           </h1>
           <div className="mt-8">
-            <RegisterForm defaultRole="BRAND" roleLabel="Booker or artist" />
+            <RegisterForm defaultRole="BRAND" roleLabel="Brand or creator" />
           </div>
         </div>
         <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-concrete">
@@ -46,21 +46,21 @@ export default function RegisterPage() {
           </h2>
           <div className="mt-8 grid gap-px border border-white/15 bg-white/15">
             <div className="bg-void p-5">
-              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-acid">BOOKERS</p>
+              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-acid">BRANDS</p>
               <p className="mt-2 text-[13px] leading-relaxed text-industrial">
-                Shortlists, holds, contracts and one consolidated invoice per night.
+                Briefs, shortlists, contracts and one consolidated invoice per campaign.
               </p>
             </div>
             <div className="bg-void p-5">
-              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-acid">ARTISTS</p>
+              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-acid">CREATORS</p>
               <p className="mt-2 text-[13px] leading-relaxed text-industrial">
-                Dates that fit your sound, contracts you approve, fees paid in thirty days.
+                Briefs that fit your audience, contracts you approve, fees paid in thirty days.
               </p>
             </div>
           </div>
           <p className="mt-6 text-[12px] leading-relaxed text-industrial">
             Applying to the roster is a separate step —{' '}
-            <Link href="/artists/apply" className="text-acid underline underline-offset-2">
+            <Link href="/creators/apply" className="text-acid underline underline-offset-2">
               apply here
             </Link>
             .

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { prisma, safeQuery } from '@/lib/db';
 import { getSessionUser } from '@/lib/auth';
 import { DashboardShell, DemoBanner, StatCards, StatusBadge } from '@/components/dashboard/shell';
-import { demoApplications, demoBookings, demoInvoices, demoRequests } from '@/lib/demo';
+import { demoApplications, demoCampaigns, demoInvoices, demoBriefs } from '@/lib/demo';
 import { formatDate, formatMoney } from '@/lib/utils';
 import { commission } from '@/lib/site';
 
@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: 'Desk admin', robots: { index: false,
 
 const nav = [
   { href: '/admin', label: 'Overview' },
-  { href: '/admin#requests', label: 'Requests' },
+  { href: '/admin#briefs', label: 'Briefs' },
   { href: '/admin#applications', label: 'Applications' },
   { href: '/admin#finance', label: 'Finance' },
 ];
@@ -59,9 +59,9 @@ export default async function AdminPage() {
   }, null);
 
   const isDemo = !stats;
-  const requestRows = requests ?? demoRequests.map((r) => ({ ...r, budgetMin: r.budget, budgetMax: 0 }));
+  const requestRows = requests ?? demoBriefs.map((r) => ({ ...r, budgetMin: r.budget, budgetMax: 0 }));
   const invoiceRows = demoInvoices;
-  const bookingRows = demoBookings;
+  const bookingRows = demoCampaigns;
 
   return (
     <DashboardShell
@@ -70,7 +70,7 @@ export default async function AdminPage() {
       nav={nav}
       active="/admin"
       title="Desk operations"
-      subtitle="GZ_ADMIN / PIPELINE, ROSTER AND FINANCE ACROSS EVERY BOOKER AND ARTIST"
+      subtitle="GZ_ADMIN / PIPELINE, ROSTER AND FINANCE ACROSS EVERY BRAND AND CREATOR"
     >
       {isDemo && <DemoBanner />}
 
@@ -78,24 +78,24 @@ export default async function AdminPage() {
         stats={
           stats
             ? [
-                { label: 'Open requests', value: String(stats.openBriefs).padStart(2, '0'), hint: `${stats.briefs} total` },
+                { label: 'Open briefs', value: String(stats.openBriefs).padStart(2, '0'), hint: `${stats.briefs} total` },
                 { label: 'Revenue invoiced', value: formatMoney(stats.revenue) },
-                { label: 'Artist payouts', value: formatMoney(stats.payouts) },
-                { label: 'Roster', value: String(stats.creators).padStart(2, '0'), hint: `${stats.brands} bookers` },
+                { label: 'Creator payouts', value: formatMoney(stats.payouts) },
+                { label: 'Roster', value: String(stats.creators).padStart(2, '0'), hint: `${stats.brands} brands` },
               ]
             : [
-                { label: 'Open requests', value: '01', hint: '4 total' },
+                { label: 'Open briefs', value: '01', hint: '4 total' },
                 { label: 'Revenue invoiced', value: formatMoney(39_196) },
-                { label: 'Artist payouts', value: formatMoney(6_400) },
-                { label: 'Roster', value: '12', hint: '6 bookers' },
+                { label: 'Creator payouts', value: formatMoney(6_400) },
+                { label: 'Roster', value: '12', hint: '6 brands' },
               ]
         }
       />
 
       {/* Requests */}
-      <section id="requests" className="mt-8 scroll-mt-20">
+      <section id="briefs" className="mt-8 scroll-mt-20">
         <div className="flex items-center justify-between border-b border-white/15 pb-2">
-          <h2 className="font-mono text-[10px] uppercase tracking-[0.18em] text-acid">GZ_REQUESTS</h2>
+          <h2 className="font-mono text-[10px] uppercase tracking-[0.18em] text-acid">GZ_BRIEFS</h2>
           <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-concrete">
             48H SHORTLIST SLA
           </span>
@@ -151,7 +151,7 @@ export default async function AdminPage() {
             <table className="w-full text-left">
               <thead className="border-b border-white/15">
                 <tr>
-                  {['ARTIST', 'GENRE', 'DRAW', 'STATUS'].map((h) => (
+                  {['CREATOR', 'NICHE', 'AUDIENCE', 'STATUS'].map((h) => (
                     <th key={h} className="px-3 py-3 font-mono text-[9px] font-normal uppercase tracking-[0.16em] text-concrete">
                       {h}
                     </th>
@@ -162,9 +162,9 @@ export default async function AdminPage() {
                 {demoApplications.map((a) => (
                   <tr key={a.id} className="transition-colors hover:bg-white/[0.03]">
                     <td className="px-3 py-3.5 font-sans text-[13px] font-semibold uppercase text-offwhite">{a.name}</td>
-                    <td className="px-3 py-3.5 font-mono text-[11px] text-industrial">{a.genre}</td>
+                    <td className="px-3 py-3.5 font-mono text-[11px] text-industrial">{a.niche}</td>
                     <td className="whitespace-nowrap px-3 py-3.5 font-mono text-[11px] tabular-nums text-industrial">
-                      {a.draw} · {a.engagement}%
+                      {a.audience} · {a.engagement}%
                     </td>
                     <td className="px-3 py-3.5">
                       <StatusBadge status={a.status} />
@@ -187,7 +187,7 @@ export default async function AdminPage() {
             <table className="w-full text-left">
               <thead className="border-b border-white/15">
                 <tr>
-                  {['INVOICE', 'BOOKING', 'TOTAL', 'STATUS'].map((h) => (
+                  {['INVOICE', 'CAMPAIGN', 'TOTAL', 'STATUS'].map((h) => (
                     <th key={h} className="px-3 py-3 font-mono text-[9px] font-normal uppercase tracking-[0.16em] text-concrete">
                       {h}
                     </th>
@@ -200,7 +200,7 @@ export default async function AdminPage() {
                     <td className="whitespace-nowrap px-3 py-3.5 font-mono text-[10px] tracking-[0.08em] text-offwhite">
                       {i.code}
                     </td>
-                    <td className="max-w-[160px] truncate px-3 py-3.5 text-[12px] text-industrial">{i.booking}</td>
+                    <td className="max-w-[160px] truncate px-3 py-3.5 text-[12px] text-industrial">{i.campaign}</td>
                     <td className="whitespace-nowrap px-3 py-3.5 font-mono text-[11px] tabular-nums text-offwhite">
                       {formatMoney(i.total)}
                     </td>
@@ -214,10 +214,10 @@ export default async function AdminPage() {
           </div>
           <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 border border-white/15 p-3 font-mono text-[9px] uppercase tracking-[0.12em] text-concrete">
             <span>
-              <span className="text-acid">{bookingRows.filter((b) => b.status === 'CONFIRMED').length}</span> CONFIRMED
+              <span className="text-acid">{bookingRows.filter((b) => b.status === 'ACTIVE').length}</span> ACTIVE
             </span>
             <span>
-              <span className="text-amber-300">{bookingRows.filter((b) => b.status === 'HOLD').length}</span> ON HOLD
+              <span className="text-amber-300">{bookingRows.filter((b) => b.status === 'DRAFT').length}</span> DRAFT
             </span>
             <span>
               <span className="text-offwhite">{bookingRows.filter((b) => b.status === 'COMPLETED').length}</span> COMPLETED

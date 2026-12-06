@@ -61,10 +61,10 @@ export function SiteHeader() {
               Log in
             </Link>
             <Link
-              href="/book"
+              href="/brief"
               className="group inline-flex h-10 items-center gap-2 border border-acid bg-acid px-4 font-mono text-[11px] uppercase tracking-[0.16em] text-void transition-colors duration-fast hover:bg-void hover:text-acid"
             >
-              Request a date
+              Send a brief
               <span aria-hidden="true" className="transition-transform duration-fast group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                 ↗
               </span>
@@ -106,10 +106,10 @@ export function SiteHeader() {
                 Log in
               </Link>
               <Link
-                href="/book"
+                href="/brief"
                 className="flex-1 bg-acid py-3 text-center font-mono text-[11px] uppercase tracking-[0.16em] text-void"
               >
-                Request a date
+                Send a brief
               </Link>
             </div>
           </nav>

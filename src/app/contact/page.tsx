@@ -10,13 +10,13 @@ import { JsonLd } from '@/components/seo/json-ld';
 export const metadata: Metadata = pageMetadata({
   title: 'Contact the desk',
   description:
-    'Email, call or send a date. GATEZERO replies to booking enquiries within two working days and artist applications within a week.',
+    'Email, call or send a brief. GATEZERO replies to campaign briefs within two working days and creator applications within a week.',
   path: '/contact',
 });
 
 const channels = [
-  { code: 'GZ_C1', label: 'Bookings', detail: site.email, href: `mailto:${site.email}`, note: 'Promoters, venues, brands' },
-  { code: 'GZ_C2', label: 'Artists', detail: site.creatorEmail, href: `mailto:${site.creatorEmail}`, note: 'Roster, payouts, contracts' },
+  { code: 'GZ_C1', label: 'Campaigns', detail: site.email, href: `mailto:${site.email}`, note: 'Brands, agencies, in-house teams' },
+  { code: 'GZ_C2', label: 'Creators', detail: site.creatorEmail, href: `mailto:${site.creatorEmail}`, note: 'Roster, payouts, contracts' },
   { code: 'GZ_C3', label: 'Phone', detail: site.phone, href: `tel:${site.phone.replace(/\s/g, '')}`, note: 'Mon–Fri, 10:00–18:00 UK' },
   { code: 'GZ_C4', label: 'Post', detail: site.address, href: null, note: 'By appointment' },
 ];
@@ -80,10 +80,10 @@ export default function ContactPage() {
               <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-acid">GZ_RESPONSE_TIMES</p>
               <ul className="mt-3 space-y-2">
                 {[
-                  ['Booking enquiry', '2 working days'],
-                  ['Artist application', '7 days'],
+                  ['Campaign brief', '2 working days'],
+                  ['Creator application', '7 days'],
                   ['Invoice query', '1 working day'],
-                  ['Urgent date within 72h', 'Same day — call'],
+                  ['Urgent launch within 72h', 'Same day — call'],
                 ].map(([k, v]) => (
                   <li key={k} className="flex items-baseline justify-between gap-3 border-b border-white/10 pb-2 last:border-0 last:pb-0">
                     <span className="text-[13px] text-industrial">{k}</span>
@@ -98,30 +98,30 @@ export default function ContactPage() {
             <div className="border border-acid bg-acid p-6 text-void">
               <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-void/70">FASTEST ROUTE</p>
               <h2 className="mt-3 font-sans text-2xl font-black uppercase leading-none tracking-[-0.02em]">
-                Send the date
+                Send the brief
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-void/80">
-                Five fields: venue, date, capacity, budget, sound. That is enough for us to check
-                availability and quote.
+                Six fields: objective, audience, platforms, deliverables, budget, timing. That is enough
+                for us to shortlist and quote.
               </p>
               <Link
-                href="/book"
+                href="/brief"
                 className="mt-5 inline-flex h-12 items-center border border-void bg-void px-5 font-mono text-[11px] uppercase tracking-[0.16em] text-acid transition-colors hover:bg-transparent hover:text-void"
               >
-                Booking form ↗
+                Brief form ↗
               </Link>
             </div>
 
             <div className="border border-white/15 p-6">
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-acid">ARTISTS</p>
+              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-acid">CREATORS</p>
               <h2 className="mt-3 font-sans text-xl font-bold uppercase leading-tight tracking-[-0.01em] text-offwhite">
                 Join the roster
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-industrial">
-                Applications are reviewed weekly. Link the set you would want booked.
+                Applications are reviewed weekly. Link the work you would want briefed.
               </p>
               <Link
-                href="/artists/apply"
+                href="/creators/apply"
                 className="mt-4 inline-flex h-11 items-center border border-white/30 px-4 font-mono text-[10px] uppercase tracking-[0.16em] text-offwhite transition-colors hover:border-acid hover:text-acid"
               >
                 Apply ↗
@@ -131,7 +131,7 @@ export default function ContactPage() {
             <div className="border border-white/15 p-6">
               <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-acid">PRESS & PARTNERSHIPS</p>
               <p className="mt-3 text-sm leading-relaxed text-industrial">
-                For interviews, brand partnerships or campaigns, email the desk with &quot;partnership&quot;
+                For partnerships, retained programmes or press, email the desk with &quot;partnership&quot;
                 in the subject and it routes to the right person.
               </p>
               <a href={`mailto:${site.email}?subject=Partnership`} className="mt-4 inline-flex h-11 items-center border border-white/30 px-4 font-mono text-[10px] uppercase tracking-[0.16em] text-offwhite transition-colors hover:border-acid hover:text-acid">

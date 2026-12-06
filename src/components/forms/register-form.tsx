@@ -8,7 +8,7 @@ import { Input, Label } from '@/components/ui/input';
 
 export function RegisterForm({
   defaultRole = 'BRAND',
-  roleLabel = 'Booker',
+  roleLabel = 'Brand',
 }: {
   defaultRole?: 'BRAND' | 'CREATOR';
   roleLabel?: string;
@@ -37,7 +37,7 @@ export function RegisterForm({
       });
       const json = await res.json().catch(() => ({}));
       if (!res.ok || json.ok !== true) throw new Error(json.error ?? 'Could not create the account.');
-      router.push(role === 'CREATOR' ? '/artists/dashboard' : '/clients/dashboard');
+      router.push(role === 'CREATOR' ? '/influencer/dashboard' : '/brands/dashboard');
       router.refresh();
     } catch (err) {
       setStatus('error');
@@ -54,7 +54,7 @@ export function RegisterForm({
 
       <div>
         <Label htmlFor="reg-name">Name *</Label>
-        <Input id="reg-name" name="name" required autoComplete="name" placeholder="FULL NAME OR ARTIST NAME" />
+        <Input id="reg-name" name="name" required autoComplete="name" placeholder="FULL NAME OR CREATOR HANDLE" />
       </div>
 
       <div>
@@ -82,8 +82,8 @@ export function RegisterForm({
         <div className="grid grid-cols-2 gap-px border border-white/15 bg-white/15">
           {(
             [
-              { value: 'BRAND', label: 'Booker', hint: 'Promoter / venue / brand' },
-              { value: 'CREATOR', label: 'Artist', hint: 'DJ / producer / live act' },
+              { value: 'BRAND', label: 'Brand', hint: 'Brand / agency / in-house team' },
+              { value: 'CREATOR', label: 'Creator', hint: 'Creator / influencer / publisher' },
             ] as const
           ).map((option) => (
             <button

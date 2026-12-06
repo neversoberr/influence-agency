@@ -11,35 +11,34 @@ export const site = {
   mark: 'GZ',
   registered: 'GATEZERO®',
   legalName: 'GATEZERO Ltd',
-  tagline: 'Booking, management and campaigns for underground artists.',
+  tagline: 'Influencer marketing, run properly.',
   description:
-    'GATEZERO is a talent agency and campaign platform for underground electronic culture: vetted DJs, producers and live acts, managed bookings, contracted campaigns and one consolidated invoice.',
+    'GATEZERO is an influencer marketing agency and campaign platform. Vetted creators, managed campaigns, approved content and one consolidated invoice — with creator payouts in 30 days.',
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://gatezero.co',
-  email: 'bookings@gatezero.co',
-  creatorEmail: 'artists@gatezero.co',
+  email: 'campaigns@gatezero.co',
+  creatorEmail: 'creators@gatezero.co',
   phone: '+44 20 7946 0000',
   address: 'Unit 04, Tunnels Arch, London, United Kingdom',
   social: {
     instagram: 'https://www.instagram.com/gatezero',
     tiktok: 'https://www.tiktok.com/@gatezero',
     youtube: 'https://www.youtube.com/@gatezero',
-    soundcloud: 'https://soundcloud.com/gatezero',
-    bandcamp: 'https://gatezero.bandcamp.com',
+    linkedin: 'https://www.linkedin.com/company/gatezero',
   },
-  platforms: ['Instagram', 'TikTok', 'SoundCloud', 'YouTube', 'Bandcamp', 'Twitch', 'Resident Advisor'],
-  genres: [
-    'Hard Techno',
-    'Acid',
-    'Electro',
-    'Breakbeat',
-    'Jungle',
-    'Dub Techno',
-    'Industrial',
-    'Ambient',
-    'Hyperpop',
-    'Bass',
-    'Trance',
-    'Experimental',
+  platforms: ['Instagram', 'TikTok', 'YouTube', 'Twitch', 'Pinterest', 'LinkedIn', 'X'],
+  niches: [
+    'Beauty',
+    'Fashion',
+    'Fitness',
+    'Food & Drink',
+    'Gaming',
+    'Tech',
+    'Travel',
+    'Home & Interiors',
+    'Parenting',
+    'Finance',
+    'Music',
+    'Sustainability',
   ],
 } as const;
 
@@ -50,11 +49,11 @@ export const commission = {
 };
 
 export const nav = [
-  { href: '/roster', label: 'Roster' },
+  { href: '/creators', label: 'Creators' },
   { href: '/services', label: 'Services' },
   { href: '/pricing', label: 'Rates' },
-  { href: '/for-artists', label: 'For artists' },
-  { href: '/resources', label: 'Field notes' },
+  { href: '/for-brands', label: 'For brands' },
+  { href: '/resources', label: 'Playbook' },
 ] as const;
 
 export type Service = {
@@ -69,94 +68,94 @@ export type Service = {
 
 export const services: Service[] = [
   {
-    slug: 'booking',
+    slug: 'sourcing',
     code: 'GZ_SRV_01',
-    title: 'Booking',
+    title: 'Creator sourcing',
     summary:
-      'Clubs, festivals, warehouses and brands book directly from a vetted roster. We handle the rider, the fee and the paperwork.',
-    icon: 'calendar',
+      'A vetted shortlist of creators who actually match the audience you are buying, with rates and audience data attached.',
+    icon: 'search',
     includes: [
-      'Direct booking desk across EU and UK',
-      'Rider, tech spec and travel handled',
-      'Contract issued before announcement',
-      'Deposit and balance chased for you',
+      'Shortlist within 48 hours of the brief',
+      'Audience authenticity checked, not assumed',
+      'Rate cards and usage rights confirmed up front',
+      'Two like-for-like alternatives per creator',
     ],
-    outcome: 'A confirmed date and a signed contract, not a maybe.',
-  },
-  {
-    slug: 'management',
-    code: 'GZ_SRV_02',
-    title: 'Management',
-    summary:
-      'Career direction for artists who need someone answering emails at 2am. Release strategy, brand deals and rate setting.',
-    icon: 'compass',
-    includes: [
-      'Release calendar and label liaison',
-      'Fee and rate-card setting',
-      'Brand partnership negotiation',
-      'Monthly career review',
-    ],
-    outcome: 'You play. We run the business.',
+    outcome: 'A shortlist you can defend in a planning meeting.',
   },
   {
     slug: 'campaigns',
-    code: 'GZ_SRV_03',
-    title: 'Campaigns',
+    code: 'GZ_SRV_02',
+    title: 'Campaign management',
     summary:
-      'Brand and label campaigns run through underground artists: content, live integration and paid amplification.',
+      'Briefing, contracting, content review, scheduling and sign-off — run by people who chase the deliverables so you do not.',
     icon: 'target',
     includes: [
-      'Brief to shortlist in 48 hours',
-      'Artist-picked, not label-forced',
-      'Content review before anything drops',
-      'Tracking links and post-campaign report',
+      'Contracts issued before any content is made',
+      'Structured content review with revision rounds',
+      'Publishing schedule and deadline tracking',
+      'Creator comms handled end to end',
     ],
-    outcome: 'Underground reach with a report your brand team can defend.',
+    outcome: 'Campaigns that land on time, in the agreed format.',
   },
   {
-    slug: 'production',
-    code: 'GZ_SRV_04',
-    title: 'Production',
+    slug: 'ugc',
+    code: 'GZ_SRV_03',
+    title: 'UGC studio',
     summary:
-      'Full-width visual assets for the roster: studio sessions, live capture, artist portraits and release artwork direction.',
+      'Creator-made assets you own outright and can run as paid media, licensed for a stated period and territory.',
     icon: 'camera',
     includes: [
-      'Live set and studio capture',
-      'Artist portraits on hard flash',
-      'Release artwork direction',
-      'Asset licensing agreed up front',
+      'Creator-led video and stills for paid social',
+      'Full usage rights, agreed in writing',
+      'Multiple hooks and variants per concept',
+      'Raw files delivered, not just final cuts',
     ],
-    outcome: 'Assets that look like the night felt.',
+    outcome: 'Ad creative that looks native and performs like it.',
   },
   {
-    slug: 'ticketing',
+    slug: 'amplification',
+    code: 'GZ_SRV_04',
+    title: 'Paid amplification',
+    summary:
+      'Whitelisting and Spark Ads run from the creator handle, with the media buying handled and reported by us.',
+    icon: 'chart',
+    includes: [
+      'Creator authorisation and whitelisting set up',
+      'Meta, TikTok and YouTube media buying',
+      'Creative testing across hooks and audiences',
+      'Spend, CPM and CPA reported per asset',
+    ],
+    outcome: 'Organic content with paid distribution behind it.',
+  },
+  {
+    slug: 'measurement',
     code: 'GZ_SRV_05',
-    title: 'Ticketing & events',
+    title: 'Measurement',
     summary:
-      'We build and promote the night: line-up, ticketing, promoter partnerships and door data.',
-    icon: 'ticket',
+      'Tracking links, promo codes and post-purchase data, reported in a format your finance team will accept.',
+    icon: 'activity',
     includes: [
-      'Line-up curation from the roster',
-      'Ticket tiers and sales reporting',
-      'Promoter and venue liaison',
-      'Post-event audience data',
+      'Unique tracking per creator and channel',
+      'Promo code redemption reporting',
+      'Incrementality where it can be measured honestly',
+      'Post-campaign report within 5 working days',
     ],
-    outcome: 'A room that fills, with data on who came.',
+    outcome: 'Numbers that survive a finance review.',
   },
   {
-    slug: 'clearance',
+    slug: 'compliance',
     code: 'GZ_SRV_06',
-    title: 'Clearance & rights',
+    title: 'Compliance',
     summary:
-      'Usage, sync, exclusivity and territory rights agreed in writing — so a good record never becomes a legal problem.',
-    icon: 'lock',
+      'Disclosure, claims and usage rights checked before publication — not after a regulator or a platform flags it.',
+    icon: 'shield',
     includes: [
-      'Usage and sync licensing',
-      'Territory and exclusivity windows',
-      'Sample and remix clearance liaison',
-      'Contracts reviewed before signing',
+      'Ad disclosure checked at content review',
+      'Claim substantiation with the brand',
+      'Usage and exclusivity windows in writing',
+      'ASA and platform policy guidance',
     ],
-    outcome: 'Rights that hold up when someone asks.',
+    outcome: 'Content that can go out without a legal call.',
   },
 ];
 
@@ -184,51 +183,51 @@ export const plans: Plan[] = [
     priceMonthly: 0,
     priceLabel: '£0',
     cadence: 'no monthly fee',
-    summary: 'Browse the roster, request a date or send a campaign brief. You pay only for the artists you book.',
+    summary: 'Browse creators, send a brief and run a single campaign. You pay commission on what you book.',
     seats: 1,
     features: [
-      'Full roster access',
-      '2 booking requests per month',
-      'Standard contract templates',
-      'Consolidated invoice per booking',
+      'Full creator roster access',
+      '2 briefs per month',
+      'Standard campaign contracts',
+      'Consolidated invoice per campaign',
       'Email support in 2 working days',
     ],
-    cta: 'Request a date',
-    href: '/book',
+    cta: 'Send a brief',
+    href: '/brief',
   },
   {
-    slug: 'night-shift',
+    slug: 'always-on',
     code: 'GZ_PLAN_01',
-    name: 'Night shift',
+    name: 'Always on',
     priceMonthly: 499,
     priceLabel: '£499',
     cadence: 'per month',
-    summary: 'A named booking manager runs sourcing, contracts, content review and reporting end to end.',
+    summary: 'A named campaign manager runs sourcing, contracting, content review and reporting end to end.',
     seats: 3,
     features: [
       'Everything in Open gate',
-      'Unlimited booking requests',
-      'Dedicated booking manager',
-      'Content review and revision handling',
+      'Unlimited briefs and revisions',
+      'Dedicated campaign manager',
+      'Content review with revision handling',
       'Consolidated monthly invoicing',
-      'Campaign report within 5 days',
-      'Priority artist holds',
+      'Report within 5 working days',
+      'Priority creator holds',
     ],
     cta: 'Book a walkthrough',
-    href: '/contact?plan=night-shift',
+    href: '/contact?plan=always-on',
     highlight: true,
   },
   {
-    slug: 'residency',
+    slug: 'programme',
     code: 'GZ_PLAN_02',
-    name: 'Residency',
+    name: 'Programme',
     priceMonthly: 1499,
     priceLabel: '£1,499',
     cadence: 'per month',
-    summary: 'For promoters, labels and brands running always-on artist programmes across markets.',
+    summary: 'For brands and agencies running always-on creator programmes across multiple markets.',
     seats: 10,
     features: [
-      'Everything in Night shift',
+      'Everything in Always on',
       'Multi-brand workspaces',
       'API and CSV exports',
       'Quarterly strategy reviews',
@@ -237,117 +236,117 @@ export const plans: Plan[] = [
       'SLA-backed response times',
     ],
     cta: 'Talk to the desk',
-    href: '/contact?plan=residency',
+    href: '/contact?plan=programme',
   },
 ];
 
-export const artistPlan = {
-  name: 'Free for artists',
+export const creatorPlan = {
+  name: 'Free for creators',
   summary:
-    'Get listed, get booked, get paid. We take commission from the booker — never from your fee.',
+    'Get listed, get briefed, get paid. Commission is charged to the brand — never taken out of your fee.',
   points: [
-    'Free profile, rate card and press kit',
-    'Booking requests matched to your sound',
-    'Contracts reviewed before you sign',
-    'Fee paid within 30 days of the date',
+    'Free profile, rate card and media kit',
+    'Briefs matched to your audience, not your follower count',
+    'Contracts reviewed before you accept',
+    'Fee paid within 30 days of content approval',
     'No sign-up, listing or exclusivity fee',
   ],
-  commissionNote: 'Commission is charged to the booker. Your quoted fee is what you are paid.',
+  commissionNote: 'Commission is charged to the brand. Your quoted rate is what you are paid.',
 };
 
 export type Step = { code: string; title: string; body: string };
 
-export const bookerSteps: Step[] = [
+export const brandSteps: Step[] = [
   {
     code: 'GZ_01',
-    title: 'Send the date',
-    body: 'Venue, date, budget, capacity and the sound you want. Five minutes, no discovery call required.',
+    title: 'Send the brief',
+    body: 'Objective, audience, platforms, deliverables, budget and success metric. Ten minutes, no discovery call.',
   },
   {
     code: 'GZ_02',
     title: 'Shortlist in 48h',
-    body: 'Available artists with fees, riders, recent sets and like-for-like alternatives.',
+    body: 'Matched creators with audience data, rates, recent work and like-for-like alternatives.',
   },
   {
     code: 'GZ_03',
-    title: 'Contract & hold',
-    body: 'We issue the contract, confirm tech spec and travel, and hold the date properly.',
+    title: 'Contract & book',
+    body: 'We contract each creator and hold their dates. Usage rights agreed before anything is made.',
   },
   {
     code: 'GZ_04',
-    title: 'Assets & promotion',
-    body: 'Announcement assets, artist handles and set links delivered ready to post.',
+    title: 'Review & publish',
+    body: 'Content reviewed for claims, disclosure and brand fit. Revision rounds included.',
   },
   {
     code: 'GZ_05',
     title: 'One invoice, one report',
-    body: 'A single consolidated invoice after the date, with reach and campaign data where relevant.',
+    body: 'A single consolidated invoice after approval, with reach, engagement and tracked conversions.',
   },
 ];
 
-export const artistSteps: Step[] = [
+export const creatorSteps: Step[] = [
   {
     code: 'GZ_01',
     title: 'Apply in 5 minutes',
-    body: 'Genre, platforms, audience and your fee range. We review applications every week.',
+    body: 'Niche, platforms, audience and your rate range. We review applications weekly.',
   },
   {
     code: 'GZ_02',
-    title: 'Get matched to dates',
-    body: 'Only requests that fit your sound, travel range and fee — no spray-and-pray outreach.',
+    title: 'Get matched to briefs',
+    body: 'Only briefs that fit your audience and your rate — no spray-and-pray outreach.',
   },
   {
     code: 'GZ_03',
     title: 'Approve the deal',
-    body: 'You see the fee, set length, rider and usage rights before anything is signed.',
+    body: 'You see the fee, deliverables, usage rights and exclusivity before anything is signed.',
   },
   {
     code: 'GZ_04',
-    title: 'Play the date',
-    body: 'Tech spec confirmed, travel handled, contract in your inbox before you leave.',
+    title: 'Deliver the content',
+    body: 'Draft, review, publish. Revisions are agreed in the contract, not argued in the DMs.',
   },
   {
     code: 'GZ_05',
     title: 'Get paid in 30 days',
-    body: 'Fee paid within 30 days of the date. Every booking shows payout status.',
+    body: 'Fee paid within 30 days of approval. Every campaign shows payout status.',
   },
 ];
 
 export const differentiators = [
   {
     code: 'GZ_001',
-    title: 'Agency, not a directory',
-    body: 'Artists are vetted — sound, draw, professionalism and audience — before they appear on the roster.',
+    title: 'An agency, not a directory',
+    body: 'Creators are vetted on audience authenticity, content quality and reliability before they appear on the roster.',
     icon: 'shield',
   },
   {
     code: 'GZ_002',
-    title: 'One invoice, many artists',
-    body: 'We contract every artist, so promoters get a single consolidated invoice instead of nine.',
+    title: 'One invoice, many creators',
+    body: 'We contract every creator, so brands get a single consolidated invoice instead of forty.',
     icon: 'receipt',
   },
   {
     code: 'GZ_003',
-    title: 'Artists keep their fee',
-    body: 'Commission is charged to the booker. It is never deducted from the artist fee.',
+    title: 'Creators keep their fee',
+    body: 'Commission is charged to the brand. It is never deducted from the creator fee.',
     icon: 'wallet',
   },
   {
     code: 'GZ_004',
     title: 'Paid within 30 days',
-    body: 'Artist fees are paid on 30-day terms. Late payment is how you lose the good ones.',
+    body: 'Creator fees are paid on 30-day terms from approval. Late payment is how you lose the good ones.',
     icon: 'clock',
   },
   {
     code: 'GZ_005',
     title: 'Hard data, no vibes',
-    body: 'Draw, reach, ticket sales and campaign performance reported per booking, not per anecdote.',
+    body: 'Reach, engagement, tracked conversions and cost per acquisition reported per creator, not per anecdote.',
     icon: 'chart',
   },
   {
     code: 'GZ_006',
     title: 'Rights in writing',
-    body: 'Usage, sync, exclusivity and territory agreed in the contract — before the announcement.',
+    body: 'Usage, whitelisting, exclusivity and territory agreed in the contract — before the content is made.',
     icon: 'lock',
   },
 ];
@@ -356,54 +355,54 @@ export type Faq = { question: string; answer: string };
 
 export const faqs: Faq[] = [
   {
-    question: 'How do booking fees work?',
+    question: 'How does commission work?',
     answer:
-      'The artist fee is agreed with the artist, and booking commission is charged to the booker on top and itemised on the invoice. Artists are never charged a listing fee and commission is never deducted from their fee.',
+      'Creator fees are agreed per campaign, and 20% agency commission is charged to the brand on top, itemised on the invoice. Creators are never charged a listing fee and commission is never deducted from their fee.',
   },
   {
-    question: 'How fast can a date be confirmed?',
+    question: 'How fast can we get a shortlist?',
     answer:
-      'Most bookers receive an availability shortlist within two working days. A typical date is confirmed 7–14 days after the request, depending on contract and rider turnaround.',
+      'Briefs received before 4pm on a working day get a shortlist within 48 hours. Typical campaigns go live 10–14 days after brief, depending on content review and creator availability.',
   },
   {
     question: 'Is there a minimum spend?',
     answer:
-      'No minimum on Open gate — you can book one artist for one night. Night shift and Residency are built for promoters and brands running regular programming.',
+      'No minimum on Open gate — you can run a single campaign with one creator. Always on and Programme are built for brands running regular campaigns.',
   },
   {
-    question: 'Who contracts the artists?',
+    question: 'Who contracts the creators?',
     answer:
-      'We do. You sign one master agreement with GATEZERO, and we contract each artist individually. That gives you one consolidated invoice and means we handle rider negotiation, travel and payouts.',
+      'We do. You sign one master agreement with GATEZERO, and we contract each creator individually. That gives you one consolidated invoice and means we handle briefs, negotiations, chasers and payouts.',
   },
   {
-    question: 'Can we book artists we already know?',
+    question: 'Can we work with creators we already know?',
     answer:
-      'Yes. Nominate them in the request; we will vet, contract and manage them under the same terms, alongside the roster.',
+      'Yes. Nominate them in the brief and we will vet, contract and manage them under the same terms, alongside the roster.',
   },
   {
-    question: 'What genres and platforms?',
+    question: 'Which platforms and niches?',
     answer:
-      'Hard techno, acid, electro, breakbeat, jungle, dub techno, industrial, ambient, hyperpop, bass, trance and experimental. Promotion runs across Instagram, TikTok, SoundCloud, YouTube, Bandcamp, Twitch and Resident Advisor.',
+      'Instagram, TikTok, YouTube, Twitch, Pinterest, LinkedIn and X, across beauty, fashion, fitness, food and drink, gaming, tech, travel, home, parenting, finance, music and sustainability.',
   },
   {
-    question: 'Do you run brand campaigns too?',
+    question: 'Do you produce UGC as well as campaigns?',
     answer:
-      'Yes. Campaigns route through the same roster: artist-picked content, live integration and paid amplification, with tracking and a post-campaign report within five working days.',
+      'Yes. The UGC studio produces creator-made assets for paid social, with full usage rights agreed in writing and raw files delivered, not just final cuts.',
   },
   {
-    question: 'How are artists vetted?',
+    question: 'How are creators vetted?',
     answer:
-      'We review recorded sets, draw and ticket history, professionalism, audience authenticity and past behaviour before listing an artist. Inflated numbers are the most common reason an application is declined.',
+      'We review content quality, audience authenticity, engagement patterns, past campaign reliability and brand safety before listing a creator. Inflated metrics are the most common reason an application is declined.',
+  },
+  {
+    question: 'How is performance measured?',
+    answer:
+      'Tracking links and promo codes are issued per creator and per channel. We report reach, engagement, clicks, conversions, cost per acquisition and redemption, plus incrementality where it can be measured honestly.',
   },
   {
     question: 'Is there lock-in?',
     answer:
-      'Open gate has no commitment. Night shift and Residency are monthly and can be cancelled with 30 days notice.',
-  },
-  {
-    question: 'Do you handle usage and sync rights?',
-    answer:
-      'Yes. Usage, sync, exclusivity and territory windows are agreed in writing per artist before announcement, with the licence period and territories stated in the contract.',
+      'Open gate has no commitment. Always on and Programme are monthly and can be cancelled with 30 days notice.',
   },
 ];
 
@@ -414,100 +413,95 @@ export const faqs: Faq[] = [
 export const testimonials = [
   {
     quote:
-      'We stopped running line-ups out of a group chat. One request, a shortlist in two days, one invoice after the night.',
-    name: 'Promoter',
-    role: 'Warehouse series, London',
-    company: 'Sample promoter',
+      'We stopped running campaigns out of six spreadsheets. One brief, a shortlist in two days, one invoice at the end.',
+    name: 'Brand lead',
+    role: 'DTC skincare, London',
+    company: 'Sample brand',
   },
   {
     quote:
-      'The contract and rider were sorted before we announced. Nothing landed on us at soundcheck.',
-    name: 'Venue booker',
-    role: '400-cap room, Berlin',
-    company: 'Sample venue',
+      'The content came back approved, labelled and on time. Nothing landed on us the day before launch.',
+    name: 'Social manager',
+    role: 'Sports nutrition, Manchester',
+    company: 'Sample brand',
   },
   {
     quote:
-      'As an artist I finally know what I am being paid and when. The dates match my sound and the fee is the fee.',
-    name: 'Producer / DJ',
-    role: 'Hard techno, 42K monthly listeners',
-    company: 'Roster artist',
+      'As a creator I finally know what I am being paid and when. The briefs match my audience and the rate is the rate.',
+    name: 'Creator',
+    role: 'Beauty, 84K followers',
+    company: 'Roster creator',
   },
 ];
 
 /** Placeholder proof points — replace with verified figures before launch. */
 export const proofPoints = [
   { code: 'GZ_A', value: '48H', label: 'Shortlist turnaround' },
-  { code: 'GZ_B', value: '07', label: 'Promotion platforms' },
-  { code: 'GZ_C', value: '30D', label: 'Artist payout terms' },
-  { code: 'GZ_D', value: '01', label: 'Invoice per booking' },
+  { code: 'GZ_B', value: '07', label: 'Platforms covered' },
+  { code: 'GZ_C', value: '30D', label: 'Creator payout terms' },
+  { code: 'GZ_D', value: '01', label: 'Invoice per campaign' },
 ];
 
-export const trustLogos = ['TUNNELS', 'BAHN', 'FREQ', 'SECTION 8', 'NOCTURNE', 'GRID'];
+export const trustLogos = ['NOCTURNE', 'FIELDWORK', 'ARCA', 'STUDIO 8', 'PLAIN', 'KESTREL'];
 
 export const resources = [
   {
-    slug: 'booking-brief-template',
-    title: 'The one-page booking request',
+    slug: 'campaign-brief-template',
+    title: 'The one-page campaign brief',
     description:
-      'The exact fields we require before sending availability: date, capacity, budget, sound, set length and curfew.',
+      'The exact fields we need before a shortlist: objective, audience, platforms, deliverables, budget and success metric.',
     category: 'Template',
     readTime: '6 min',
   },
   {
-    slug: 'artist-fee-cards',
-    title: 'Artist fee cards, explained',
+    slug: 'creator-rate-cards',
+    title: 'Creator rate cards, explained',
     description:
-      'What a set is worth per tier, how travel and rider change the fee, and how to spot an inflated quote.',
-    category: 'Fees',
+      'What a deliverable is worth per tier, how usage and exclusivity change the number, and how to spot an inflated quote.',
+    category: 'Rates',
     readTime: '8 min',
   },
   {
-    slug: 'fake-draw-checklist',
-    title: 'The fake draw checklist',
+    slug: 'fake-audience-checklist',
+    title: 'The fake audience checklist',
     description:
-      'Nine signals we check before listing an artist — from ticket history to playlist placement.',
+      'Nine signals we check before listing a creator — from growth patterns to comment quality.',
     category: 'Vetting',
     readTime: '5 min',
   },
   {
-    slug: 'measuring-underground-campaigns',
-    title: 'Measuring underground campaigns',
+    slug: 'measuring-creator-roi',
+    title: 'Measuring creator ROI',
     description:
-      'Ticket links, CPM, redemption and incrementality: reporting that survives a brand finance review.',
+      'Tracking links, promo codes, CPM, CPA and incrementality: reporting that survives a finance review.',
     category: 'Measurement',
     readTime: '9 min',
   },
   {
-    slug: 'rights-and-disclosure-uk',
-    title: 'Rights and disclosure in practice',
+    slug: 'disclosure-in-practice',
+    title: 'Disclosure in practice',
     description:
-      'Usage windows, exclusivity, sync and paid-partnership disclosure — the rules we contract for.',
-    category: 'Rights',
+      'Usage windows, whitelisting, exclusivity and paid-partnership disclosure — the rules we contract for.',
+    category: 'Compliance',
     readTime: '7 min',
   },
   {
-    slug: 'always-on-artist-programme',
-    title: 'Building an always-on artist programme',
-    description: 'How to move from one-off nights to a repeatable roster, cadence and budget model.',
+    slug: 'always-on-creator-programme',
+    title: 'Building an always-on creator programme',
+    description: 'How to move from one-off campaigns to a repeatable roster, cadence and budget model.',
     category: 'Strategy',
     readTime: '10 min',
   },
 ];
 
-export const manifesto = [
-  'NO RULES.',
-  'NO LIMITS.',
-  'AN UNDERGROUND MOVEMENT.',
-];
+export const manifesto = ['NO GUESSWORK.', 'NO WASTED SPEND.', 'CREATOR-LED, ALWAYS.'];
 
 export const marqueeWords = [
   'GATEZERO',
-  'BOOKINGS OPEN',
-  'HARD TECHNO',
-  'ACID',
-  'NO RULES',
-  'UNDERGROUND',
-  'ARTISTS FIRST',
+  'BRIEFS OPEN',
+  'CREATOR-LED',
+  'NO GUESSWORK',
+  'PERFORMANCE',
+  'AUDIENCE FIRST',
   '30-DAY PAYOUTS',
 ];

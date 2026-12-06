@@ -1,367 +1,347 @@
 /**
- * Demo roster for GATEZERO. All artists are fictional; names, draw figures and
- * fees are illustrative records for demonstration, not real people or claims.
+ * Demo creator roster for GATEZERO. All creators are fictional; names, audiences
+ * and rates are illustrative records for demonstration, not real people or claims.
  */
-export type DemoArtist = {
+export type DemoCreator = {
   id: string;
   name: string;
   headline: string;
   bio: string;
-  genre: string;
+  niche: string;
   city: string;
   platforms: { platform: string; handle: string; followers: number; engagement: number }[];
   followers: number;
   engagement: number;
-  feeMin: number;
-  feeMax: number;
-  draw: number;
+  rateMin: number;
+  rateMax: number;
   availability: boolean;
   highlights: string[];
   code: string;
 };
 
-const raw: Omit<DemoArtist, 'followers' | 'engagement' | 'code'>[] = [
+const raw: Omit<DemoCreator, 'followers' | 'engagement' | 'code'>[] = [
   {
-    id: 'vanta',
-    name: 'VANTA',
-    headline: 'Hard techno with a broken kick and no patience',
-    bio: 'VANTA plays 150bpm and does not apologise for it. Resident at a rotating warehouse series, with a recorded set archive that promoters actually check before booking.',
-    genre: 'Hard Techno',
-    city: 'Berlin, DE',
-    platforms: [
-      { platform: 'SoundCloud', handle: '@vanta', followers: 84000, engagement: 4.4 },
-      { platform: 'Instagram', handle: '@vanta', followers: 41000, engagement: 3.8 },
-      { platform: 'Resident Advisor', handle: '/vanta', followers: 12000, engagement: 2.1 },
-    ],
-    feeMin: 1800,
-    feeMax: 4200,
-    draw: 600,
-    availability: true,
-    highlights: ['Peak-time 3h sets', 'Live hardware', 'Warehouse / industrial rooms'],
-  },
-  {
-    id: 'sable-hex',
-    name: 'SABLE HEX',
-    headline: 'Acid, electro and a box of broken machines',
-    bio: 'SABLE HEX builds sets from hardware only — 303s, a battered drum machine and a refusal to press play. Excellent for rooms that want tension rather than a drop every four bars.',
-    genre: 'Acid',
-    city: 'Manchester, UK',
-    platforms: [
-      { platform: 'SoundCloud', handle: '@sablehex', followers: 52000, engagement: 5.2 },
-      { platform: 'Bandcamp', handle: '/sablehex', followers: 18000, engagement: 3.1 },
-      { platform: 'Instagram', handle: '@sablehex', followers: 27000, engagement: 4.1 },
-    ],
-    feeMin: 1400,
-    feeMax: 3400,
-    draw: 420,
-    availability: true,
-    highlights: ['All-hardware live', 'Acid / electro hybrid', 'Support-to-headline range'],
-  },
-  {
-    id: 'nullfield',
-    name: 'NULLFIELD',
-    headline: 'Dub techno for the last hour of the night',
-    bio: 'NULLFIELD closes rooms. Long, patient sets that hold a floor at 5am without a single obvious moment. Draws a loyal crowd that stays to the end.',
-    genre: 'Dub Techno',
-    city: 'Amsterdam, NL',
-    platforms: [
-      { platform: 'SoundCloud', handle: '@nullfield', followers: 63000, engagement: 3.9 },
-      { platform: 'YouTube', handle: '@nullfield', followers: 22000, engagement: 2.8 },
-    ],
-    feeMin: 1200,
-    feeMax: 3000,
-    draw: 340,
-    availability: false,
-    highlights: ['Closing sets', 'All-night-long capable', 'Ambient openers'],
-  },
-  {
-    id: 'krv',
-    name: 'KRV',
-    headline: 'Jungle, breakbeat and 200mph edits',
-    bio: 'KRV plays fast and edits faster. Recent set recordings pull six-figure plays and the crowd is young, loud and buys tickets early.',
-    genre: 'Jungle',
-    city: 'Bristol, UK',
-    platforms: [
-      { platform: 'SoundCloud', handle: '@krv', followers: 118000, engagement: 6.2 },
-      { platform: 'TikTok', handle: '@krv', followers: 96000, engagement: 7.4 },
-      { platform: 'Instagram', handle: '@krv', followers: 54000, engagement: 4.6 },
-    ],
-    feeMin: 2200,
-    feeMax: 5200,
-    draw: 900,
-    availability: true,
-    highlights: ['Jungle / breakbeat', 'High-tempo edits', 'Festival main stage'],
-  },
-  {
-    id: 'iris-vale',
-    name: 'IRIS VALE',
-    headline: 'Industrial, EBM and a room full of smoke',
-    bio: 'IRIS VALE brings a live vocal element to a hard, industrial set. Works as a headline or as the strange middle slot that nobody forgets.',
-    genre: 'Industrial',
-    city: 'Paris, FR',
-    platforms: [
-      { platform: 'Instagram', handle: '@irisvale', followers: 48000, engagement: 5.1 },
-      { platform: 'Bandcamp', handle: '/irisvale', followers: 26000, engagement: 3.6 },
-      { platform: 'YouTube', handle: '@irisvale', followers: 19000, engagement: 2.9 },
-    ],
-    feeMin: 1600,
-    feeMax: 4000,
-    draw: 380,
-    availability: true,
-    highlights: ['Live vocals', 'Industrial / EBM', 'Visual rig included'],
-  },
-  {
-    id: 'sub-rosa',
-    name: 'SUB ROSA',
-    headline: 'Ambient and drone for openings and galleries',
-    bio: 'SUB ROSA plays the first two hours: ambient, drone and field recordings, with an install-friendly setup for galleries and brand spaces.',
-    genre: 'Ambient',
-    city: 'Copenhagen, DK',
-    platforms: [
-      { platform: 'Bandcamp', handle: '/subrosa', followers: 31000, engagement: 4.2 },
-      { platform: 'SoundCloud', handle: '@subrosa', followers: 44000, engagement: 3.4 },
-    ],
-    feeMin: 800,
-    feeMax: 2200,
-    draw: 180,
-    availability: true,
-    highlights: ['Openers', 'Gallery installs', 'All-ages friendly'],
-  },
-  {
-    id: 'hexline',
-    name: 'HEXLINE',
-    headline: 'Trance-revival, euphoric and completely unashamed',
-    bio: 'HEXLINE plays the kind of trance that makes people put their arms in the air and forget they were being cool about it. Strong on youth audiences.',
-    genre: 'Trance',
-    city: 'Glasgow, UK',
-    platforms: [
-      { platform: 'TikTok', handle: '@hexline', followers: 142000, engagement: 8.1 },
-      { platform: 'Instagram', handle: '@hexline', followers: 61000, engagement: 4.9 },
-      { platform: 'SoundCloud', handle: '@hexline', followers: 38000, engagement: 3.7 },
-    ],
-    feeMin: 2000,
-    feeMax: 4800,
-    draw: 750,
-    availability: true,
-    highlights: ['Trance revival', 'Euphoric peak-time', 'Strong short-form reach'],
-  },
-  {
-    id: 'mono-shift',
-    name: 'MONO SHIFT',
-    headline: 'Bass, dub and sub-heavy pressure',
-    bio: 'MONO SHIFT is a sound-system act: their rider includes a specific sub requirement and they will walk a room to check it. Worth it when the rig is right.',
-    genre: 'Bass',
-    city: 'Lisbon, PT',
-    platforms: [
-      { platform: 'SoundCloud', handle: '@monoshift', followers: 57000, engagement: 4.7 },
-      { platform: 'YouTube', handle: '@monoshift', followers: 24000, engagement: 3.2 },
-    ],
-    feeMin: 1300,
-    feeMax: 3200,
-    draw: 400,
-    availability: true,
-    highlights: ['Sound-system sets', 'Dub / bass', 'B2B capable'],
-  },
-  {
-    id: 'zero-day',
-    name: 'ZERO DAY',
-    headline: 'Experimental, hyperpop and difficult to describe',
-    bio: 'ZERO DAY makes sets that promoters either love or decline. When it lands, the room talks about it for a year. Brand-adjacent work available.',
-    genre: 'Experimental',
+    id: 'mara-okafor',
+    name: 'MARA OKAFOR',
+    headline: 'Skin science without the snake oil',
+    bio: 'Mara breaks down ingredient lists for an audience that actually buys. High save rate, low churn, and a comment section full of people asking which product to start with.',
+    niche: 'Beauty',
     city: 'London, UK',
     platforms: [
-      { platform: 'TikTok', handle: '@zeroday', followers: 88000, engagement: 6.6 },
-      { platform: 'Instagram', handle: '@zeroday', followers: 33000, engagement: 4.3 },
-      { platform: 'Bandcamp', handle: '/zeroday', followers: 21000, engagement: 3.0 },
+      { platform: 'Instagram', handle: '@maraokafor', followers: 96000, engagement: 4.8 },
+      { platform: 'TikTok', handle: '@maraokafor', followers: 142000, engagement: 6.1 },
     ],
-    feeMin: 1100,
-    feeMax: 2800,
-    draw: 260,
+    rateMin: 1400,
+    rateMax: 3200,
     availability: true,
-    highlights: ['Hyperpop / experimental', 'Brand collaborations', 'Live AV'],
+    highlights: ['Ingredient explainers', 'Before/after series', 'Strong save rate'],
   },
   {
-    id: 'arc-light',
-    name: 'ARC LIGHT',
-    headline: 'Electro with a pop instinct',
-    bio: 'ARC LIGHT sits between electro and pop production, which makes them the easiest artist on the roster to build a brand campaign around.',
-    genre: 'Electro',
+    id: 'theo-vance',
+    name: 'THEO VANCE',
+    headline: 'Menswear that survives a real week',
+    bio: 'Theo styles outfits from high-street pieces and tells you what actually lasted. Audience skews 24–34, mostly male, mostly buying.',
+    niche: 'Fashion',
+    city: 'Manchester, UK',
+    platforms: [
+      { platform: 'Instagram', handle: '@theovance', followers: 74000, engagement: 3.9 },
+      { platform: 'TikTok', handle: '@theovance', followers: 118000, engagement: 5.4 },
+    ],
+    rateMin: 1200,
+    rateMax: 2800,
+    availability: true,
+    highlights: ['Outfit breakdowns', 'High-street haul', 'Strong male 24–34'],
+  },
+  {
+    id: 'priya-raman',
+    name: 'PRIYA RAMAN',
+    headline: 'Strength training for people who hate gyms',
+    bio: 'Priya coaches beginners through their first six months of lifting. Audience is 70% female, 25–40, and converts on anything with a beginner-friendly claim.',
+    niche: 'Fitness',
+    city: 'Birmingham, UK',
+    platforms: [
+      { platform: 'Instagram', handle: '@priyaraman', followers: 88000, engagement: 5.2 },
+      { platform: 'YouTube', handle: '@priyaraman', followers: 64000, engagement: 3.6 },
+    ],
+    rateMin: 1500,
+    rateMax: 3400,
+    availability: true,
+    highlights: ['Beginner programmes', 'Long-form tutorials', 'Strong female 25–40'],
+  },
+  {
+    id: 'kofi-mensah',
+    name: 'KOFI MENSAH',
+    headline: 'Cooking one good thing, properly',
+    bio: 'Kofi makes weeknight food look achievable. Recipe-led content with a high completion rate, which is why food brands keep coming back.',
+    niche: 'Food & Drink',
+    city: 'Bristol, UK',
+    platforms: [
+      { platform: 'TikTok', handle: '@kofimensah', followers: 210000, engagement: 7.2 },
+      { platform: 'Instagram', handle: '@kofimensah', followers: 61000, engagement: 4.1 },
+    ],
+    rateMin: 1100,
+    rateMax: 2600,
+    availability: true,
+    highlights: ['Recipe reels', 'High completion rate', 'Broad household audience'],
+  },
+  {
+    id: 'lena-voss',
+    name: 'LENA VOSS',
+    headline: 'Games criticism that respects your time',
+    bio: 'Lena reviews indie titles for an audience that buys on release day. Technical setup content performs particularly well for hardware brands.',
+    niche: 'Gaming',
+    city: 'Berlin, DE',
+    platforms: [
+      { platform: 'YouTube', handle: '@lenavoss', followers: 128000, engagement: 4.4 },
+      { platform: 'Twitch', handle: '@lenavoss', followers: 42000, engagement: 6.8 },
+    ],
+    rateMin: 1600,
+    rateMax: 3800,
+    availability: false,
+    highlights: ['Indie reviews', 'Hardware teardowns', 'Live integration'],
+  },
+  {
+    id: 'sam-hollis',
+    name: 'SAM HOLLIS',
+    headline: 'Explaining the tech you already own',
+    bio: 'Sam makes practical tech content for non-specialists. Best conversion on setups, accessories and anything under £150.',
+    niche: 'Tech',
     city: 'Dublin, IE',
     platforms: [
-      { platform: 'Instagram', handle: '@arclight', followers: 79000, engagement: 5.4 },
-      { platform: 'TikTok', handle: '@arclight', followers: 121000, engagement: 6.9 },
-      { platform: 'YouTube', handle: '@arclight', followers: 34000, engagement: 3.3 },
+      { platform: 'YouTube', handle: '@samhollis', followers: 154000, engagement: 3.8 },
+      { platform: 'Instagram', handle: '@samhollis', followers: 47000, engagement: 3.2 },
     ],
-    feeMin: 1700,
-    feeMax: 4100,
-    draw: 520,
+    rateMin: 1800,
+    rateMax: 4200,
     availability: true,
-    highlights: ['Electro / pop crossover', 'Brand campaigns', 'Vocal features'],
+    highlights: ['Setup builds', 'Comparison videos', 'Sub-£150 products'],
   },
   {
-    id: 'fault-line',
-    name: 'FAULT LINE',
-    headline: 'Peak-time hard groove, no warm-up required',
-    bio: 'FAULT LINE is a reliable closer for 800-cap rooms: hard groove, tight mixing, no surprises. The kind of artist a promoter books twice.',
-    genre: 'Hard Techno',
-    city: 'Rotterdam, NL',
+    id: 'noor-haddad',
+    name: 'NOOR HADDAD',
+    headline: 'Cheap flights, honest hotels',
+    bio: 'Noor travels on a budget and says when a hotel is not worth it. High trust, which makes her the wrong choice for a weak product.',
+    niche: 'Travel',
+    city: 'Lisbon, PT',
     platforms: [
-      { platform: 'SoundCloud', handle: '@faultline', followers: 71000, engagement: 4.5 },
-      { platform: 'Resident Advisor', handle: '/faultline', followers: 15000, engagement: 2.4 },
+      { platform: 'Instagram', handle: '@noorhaddad', followers: 103000, engagement: 4.6 },
+      { platform: 'TikTok', handle: '@noorhaddad', followers: 87000, engagement: 5.9 },
     ],
-    feeMin: 1900,
-    feeMax: 4500,
-    draw: 650,
+    rateMin: 1300,
+    rateMax: 3000,
     availability: true,
-    highlights: ['Hard groove', 'Closing sets', 'Festival ready'],
+    highlights: ['Destination guides', 'Hotel reviews', 'High bookmark rate'],
   },
   {
-    id: 'echo-cell',
-    name: 'ECHO CELL',
-    headline: 'Dub, ambient and late-night radio energy',
-    bio: 'ECHO CELL runs a radio show that does the marketing for them. Deep, dubby, patient sets that suit listening rooms and brand spaces.',
-    genre: 'Dub Techno',
-    city: 'Barcelona, ES',
+    id: 'bea-lindqvist',
+    name: 'BEA LINDQVIST',
+    headline: 'Small spaces, properly designed',
+    bio: 'Bea renovates flats under 60m². Audience is renovating right now, which means they are buying furniture this month.',
+    niche: 'Home & Interiors',
+    city: 'Copenhagen, DK',
     platforms: [
-      { platform: 'SoundCloud', handle: '@echocell', followers: 39000, engagement: 4.0 },
-      { platform: 'Twitch', handle: '@echocell', followers: 12000, engagement: 5.8 },
+      { platform: 'Instagram', handle: '@bealindqvist', followers: 79000, engagement: 4.3 },
+      { platform: 'Pinterest', handle: '@bealindqvist', followers: 112000, engagement: 2.8 },
     ],
-    feeMin: 900,
-    feeMax: 2400,
-    draw: 200,
+    rateMin: 1200,
+    rateMax: 2900,
+    availability: true,
+    highlights: ['Small-space renov', 'Pinterest reach', 'In-market audience'],
+  },
+  {
+    id: 'jules-tam',
+    name: 'JULES TAM',
+    headline: 'Parenting without the perfection theatre',
+    bio: 'Jules writes about the unglamorous parts of raising two kids. Parents trust the recommendations because nothing is over-promised.',
+    niche: 'Parenting',
+    city: 'Glasgow, UK',
+    platforms: [
+      { platform: 'Instagram', handle: '@julestam', followers: 67000, engagement: 5.6 },
+      { platform: 'TikTok', handle: '@julestam', followers: 94000, engagement: 6.3 },
+    ],
+    rateMin: 900,
+    rateMax: 2200,
+    availability: true,
+    highlights: ['Honest reviews', 'Parent 28–40', 'High comment depth'],
+  },
+  {
+    id: 'ines-costa',
+    name: 'INES COSTA',
+    headline: 'Money for people who were never taught it',
+    bio: 'Ines explains pensions, ISAs and budgeting in plain language. Finance brands get unusually high click-through.',
+    niche: 'Finance',
+    city: 'Madrid, ES',
+    platforms: [
+      { platform: 'YouTube', handle: '@inescosta', followers: 73000, engagement: 4.9 },
+      { platform: 'LinkedIn', handle: 'inescosta', followers: 38000, engagement: 3.1 },
+    ],
+    rateMin: 1500,
+    rateMax: 3600,
     availability: false,
-    highlights: ['Radio show', 'Listening rooms', 'Dub / ambient'],
+    highlights: ['Explainers', 'High CTR', 'Regulated-claim aware'],
+  },
+  {
+    id: 'dee-adeyemi',
+    name: 'DEE ADEYEMI',
+    headline: 'New music, played properly',
+    bio: 'Dee runs a weekly new-music show. Audio-first content that works for headphones, speakers and streaming brands.',
+    niche: 'Music',
+    city: 'Lagos, NG',
+    platforms: [
+      { platform: 'YouTube', handle: '@deeadeyemi', followers: 88000, engagement: 5.1 },
+      { platform: 'TikTok', handle: '@deeadeyemi', followers: 121000, engagement: 6.6 },
+    ],
+    rateMin: 1000,
+    rateMax: 2400,
+    availability: true,
+    highlights: ['Audio-first', 'Weekly format', 'Music discovery audience'],
+  },
+  {
+    id: 'rosa-berg',
+    name: 'ROSA BERG',
+    headline: 'Secondhand first, always',
+    bio: 'Rosa covers repair, resale and buying less. Audience is genuinely invested in sustainability, so greenwashing gets called out in the comments.',
+    niche: 'Sustainability',
+    city: 'Amsterdam, NL',
+    platforms: [
+      { platform: 'Instagram', handle: '@rosaberg', followers: 58000, engagement: 4.7 },
+      { platform: 'Pinterest', handle: '@rosaberg', followers: 84000, engagement: 3.0 },
+    ],
+    rateMin: 850,
+    rateMax: 2100,
+    availability: true,
+    highlights: ['Repair guides', 'Resale content', 'Low-tolerance for greenwash'],
   },
 ];
 
-export const demoRoster: DemoArtist[] = raw.map((artist, index) => {
-  const followers = artist.platforms.reduce((sum, p) => sum + p.followers, 0);
+export const demoCreators: DemoCreator[] = raw.map((creator, index) => {
+  const followers = creator.platforms.reduce((sum, p) => sum + p.followers, 0);
   const engagement =
-    artist.platforms.reduce((sum, p) => sum + p.engagement * p.followers, 0) / Math.max(followers, 1);
+    creator.platforms.reduce((sum, p) => sum + p.engagement * p.followers, 0) / Math.max(followers, 1);
   return {
-    ...artist,
+    ...creator,
     followers,
     engagement: Math.round(engagement * 10) / 10,
     code: `GZ_${String(index + 1).padStart(3, '0')}`,
   };
 });
 
-export const rosterGenres = Array.from(new Set(demoRoster.map((a) => a.genre))).sort();
+export const rosterNiches = Array.from(new Set(demoCreators.map((c) => c.niche))).sort();
 export const rosterPlatforms = Array.from(
-  new Set(demoRoster.flatMap((a) => a.platforms.map((p) => p.platform)))
+  new Set(demoCreators.flatMap((c) => c.platforms.map((p) => p.platform)))
 ).sort();
 
-export function getDemoArtist(id: string) {
-  return demoRoster.find((a) => a.id === id);
+export function getDemoCreator(id: string) {
+  return demoCreators.find((c) => c.id === id);
 }
 
-export const genreContent: Record<string, { intro: string; why: string[] }> = {
-  'Hard Techno': {
+export const nicheContent: Record<string, { intro: string; why: string[] }> = {
+  Beauty: {
     intro:
-      'Hard techno is a physical booking. The crowd is not there for a playlist — they are there for a specific weight of kick and a set that commits.',
+      'Beauty is the most saturated niche on the roster and the one where audience trust does the selling. Ingredient literacy and honest before/after content outperform polished campaign posts.',
     why: [
-      'Peak-time sets that hold an 800-cap room at 150bpm',
-      'Artists with real draw history, not just stream counts',
-      'Rooms that want tension, not a drop every four bars',
+      'Creators who explain ingredients rather than repeating the press release',
+      'Audiences that save and shop from the same post',
+      'Repeat purchase potential, not one-off novelty',
     ],
   },
-  Acid: {
+  Fashion: {
     intro:
-      'Acid rewards hardware and nerve. The best acid sets are live, imperfect and impossible to fake from a laptop.',
+      'Fashion converts on fit and styling, not on the label. Creators who show the same piece worn three ways outperform campaign-first content.',
     why: [
-      'All-hardware live sets with genuine modulation',
-      'Tension-building over four hours rather than singles',
-      'Artists comfortable as support or headliner',
+      'Outfit-led formats with high save rates',
+      'Clear audience demographics you can plan around',
+      'Seasonal hooks that align with retail calendars',
     ],
   },
-  Electro: {
+  Fitness: {
     intro:
-      'Electro is the crossover genre: credible enough for the underground, melodic enough to build a campaign around.',
+      'Fitness creators sell programmes and equipment, and their audience expects proof. Beginner-friendly content converts best because it meets people where they are.',
     why: [
-      'Brand-safe without being background music',
-      'Vocal features and remix rights available',
-      'Strong short-form content performance',
+      'Programme-led content with measurable trial',
+      'High trust on equipment and supplement claims',
+      'Audiences that buy on a predictable cycle',
     ],
   },
-  Breakbeat: {
+  'Food & Drink': {
     intro:
-      'Breakbeat is built for movement and edits. Sets move fast and the crowd expects to hear something they cannot Shazam.',
+      'Food content is judged on whether it looks achievable. Recipe formats with high completion rates drive stronger recall than static product shots.',
     why: [
-      'High-tempo edits and unreleased bootlegs',
-      'Younger audiences that buy early',
-      'Good fit for all-night programming',
+      'Step-by-step formats that hold attention',
+      'Broad household audience reach',
+      'Strong performance for repeat-purchase products',
     ],
   },
-  Jungle: {
+  Gaming: {
     intro:
-      'Jungle is having a moment, and the artists who were doing it for a decade are the ones worth booking.',
+      'Gaming audiences are technical and sceptical. Creators who talk about performance honestly, including the drawbacks, land better than pure hype.',
     why: [
-      'Set recordings that pull six-figure plays',
-      'Crowds that arrive early and stay',
-      'Festival and warehouse crossover',
+      'Hardware and accessory conversion',
+      'Live integration on Twitch and YouTube',
+      'Audiences that act on release-day recommendations',
     ],
   },
-  'Dub Techno': {
+  Tech: {
     intro:
-      'Dub techno closes rooms. It is the last-hour genre, and it needs an artist who understands patience.',
+      'Tech is the niche where disclosure of limitations buys credibility. Comparison content converts; unboxing alone rarely does.',
     why: [
-      'Closing and all-night-long sets',
-      'Listening rooms, galleries and brand spaces',
-      'Loyal audiences that stay to the end',
+      'Comparison and setup formats',
+      'Clear price bands you can brief against',
+      'Audiences that research before they buy',
     ],
   },
-  Industrial: {
+  Travel: {
     intro:
-      'Industrial bookings are about atmosphere as much as sound. Live elements and visual rigs change what a promoter can sell.',
+      'Travel creators sell decisions, not dreams. A creator who tells you which hotel to skip will out-convert one who tells you every hotel is wonderful.',
     why: [
-      'Live vocals and hardware integration',
-      'Visual rigs included in the rider',
-      'Distinct programming that stands out',
+      'Destination and hotel decision content',
+      'High bookmark and save rates',
+      'Long consideration windows you can plan around',
     ],
   },
-  Ambient: {
+  'Home & Interiors': {
     intro:
-      'Ambient is the opening hour, the gallery install and the brand space. It needs a different kind of booking conversation.',
+      'Home audiences are usually mid-renovation, which means they are in-market right now. Room-by-room formats work better than mood boards.',
     why: [
-      'Install-friendly setups and long durations',
-      'All-ages and daytime programming',
-      'Brand and gallery placements',
+      'In-market audiences with immediate intent',
+      'Strong Pinterest distribution',
+      'Room-level product integration',
     ],
   },
-  Hyperpop: {
+  Parenting: {
     intro:
-      'Hyperpop is the loudest, youngest audience on the roster. High reach, high energy, short attention span.',
+      'Parents are the most sceptical audience on the roster. Under-promising and over-delivering is the only strategy that survives a second campaign.',
     why: [
-      'Short-form content that travels',
-      'Brand campaigns built on personality',
-      'Live AV options',
+      'High comment depth and trust',
+      'Repeat purchase categories',
+      'Brand-safe, long-form review formats',
     ],
   },
-  Bass: {
+  Finance: {
     intro:
-      'Bass is a sound-system genre. The rig matters as much as the artist, and the good ones will check it before they play.',
+      'Finance content must be accurate before it is persuasive. Creators who can explain a product plainly, and flag the risks, outperform a hard sell every time.',
     why: [
-      'Sound-system riders handled for you',
-      'Dub and bass crossover programming',
-      'B2B and back-to-back flexibility',
+      'Regulated-claim aware creators',
+      'High click-through on explainer formats',
+      'Audiences with long consideration windows',
     ],
   },
-  Trance: {
+  Music: {
     intro:
-      'Trance is back and unashamed. The audience is young, emotional and buys tickets the day they drop.',
+      'Music creators sell through sound. Audio-first formats work for headphones, speakers and streaming, and the audience is quick to try something new.',
     why: [
-      'Peak-time euphoric sets',
-      'Strong youth demographic',
-      'Short-form reach that converts to tickets',
+      'Audio-led creative for hardware brands',
+      'Weekly formats with repeat audiences',
+      'Discovery-minded, early-adopting viewers',
     ],
   },
-  Experimental: {
+  Sustainability: {
     intro:
-      'Experimental is a programming risk with a programming reward. When it lands, the room talks about it for a year.',
+      'Sustainability audiences audit claims. Creators in this niche will refuse a brief that cannot be substantiated, which is exactly why they convert.',
     why: [
-      'Live AV and hybrid setups',
-      'Brand collaborations that need edge',
-      'Line-ups that get written about',
+      'Credible claims, checked before briefing',
+      'Repair and longevity angles',
+      'Low tolerance for greenwashing, high trust when earned',
     ],
   },
 };
@@ -369,43 +349,43 @@ export const genreContent: Record<string, { intro: string; why: string[] }> = {
 export const platformContent: Record<string, { intro: string; formats: string[] }> = {
   Instagram: {
     intro:
-      'Instagram is the announcement channel: line-up drops, artist portraits and story countdowns that convert to ticket links.',
-    formats: ['Line-up carousel', 'Artist portrait', 'Story countdown', 'Reel recap'],
+      'Instagram is the storefront: carousels for detail, reels for reach and stories for the link. Best for beauty, fashion and home.',
+    formats: ['Carousel breakdown', 'Reel', 'Story with link sticker', 'Collab post'],
   },
   TikTok: {
     intro:
-      'TikTok is discovery. Clips have to work with sound off and hold attention for the first two seconds of a drop.',
-    formats: ['Set clip', 'Crowd POV', 'Artist intro', 'Ticket-link CTA'],
-  },
-  SoundCloud: {
-    intro:
-      'SoundCloud is the proof. Promoters check recorded sets before they book, and a good archive closes the deal.',
-    formats: ['Recorded set', 'Guest mix', 'Premiere', 'Track upload'],
+      'TikTok is discovery and it has to work with sound off. Hook in the first second, proof by the fifth, call to action by the end.',
+    formats: ['Hook-led short', 'Tutorial', 'Before/after', 'Spark Ad-ready cut'],
   },
   YouTube: {
     intro:
-      'YouTube carries long-form set recordings and aftermovies that keep selling the next date for months.',
-    formats: ['Full set recording', 'Aftermovie', 'Artist documentary', 'Shorts'],
-  },
-  Bandcamp: {
-    intro:
-      'Bandcamp is where the music is bought. Release drops, limited editions and artwork direction live here.',
-    formats: ['Release drop', 'Limited edition', 'Artwork reveal'],
+      'YouTube carries the long-form proof: reviews, comparisons and integrations that keep converting months after publication.',
+    formats: ['Dedicated review', 'Integration', 'Shorts', 'Live'],
   },
   Twitch: {
     intro:
-      'Twitch is the always-on channel: radio shows, studio streams and live hardware sessions between dates.',
-    formats: ['Studio stream', 'Radio show', 'Live hardware session'],
+      'Twitch is real-time trust. Live integration has to be genuine to survive the chat, which is exactly why it works.',
+    formats: ['Live integration', 'Stream overlay', 'Sponsored segment'],
   },
-  'Resident Advisor': {
+  Pinterest: {
     intro:
-      'Resident Advisor is where the scene checks credibility. A maintained profile with real event history is worth more than follower counts.',
-    formats: ['Event listing', 'Artist profile', 'Mix feature'],
+      'Pinterest is a search engine with a long tail. Pins keep sending traffic for months, which suits home, travel and sustainability.',
+    formats: ['Idea pin', 'Product pin', 'Board takeover'],
+  },
+  LinkedIn: {
+    intro:
+      'LinkedIn works for B2B and finance, where the decision maker is the reader. Founder-led and expert-led content outperforms ads.',
+    formats: ['Text post', 'Carousel document', 'Short video'],
+  },
+  X: {
+    intro:
+      'X is for commentary and speed. Best used for launches and real-time reactions rather than evergreen campaigns.',
+    formats: ['Thread', 'Launch post', 'Quote reaction'],
   },
 };
 
 export const rosterStats = {
-  artists: demoRoster.length,
-  genres: rosterGenres.length,
+  creators: demoCreators.length,
+  niches: rosterNiches.length,
   platforms: rosterPlatforms.length,
 };

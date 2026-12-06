@@ -19,21 +19,21 @@ export default function NotFound() {
             MOVED ON<span className="text-acid">.</span>
           </p>
           <p className="mt-5 max-w-md text-sm leading-relaxed text-industrial">
-            The link is out of date. The roster, the rates and the booking form are all still where
+            The link is out of date. The roster, the rates and the brief form are all still where
             you left them.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link
-              href="/roster"
+              href="/creators"
               className="inline-flex h-12 items-center justify-center border border-acid bg-acid px-5 font-mono text-[11px] uppercase tracking-[0.16em] text-void transition-colors hover:bg-void hover:text-acid"
             >
               Open the roster
             </Link>
             <Link
-              href="/book"
+              href="/brief"
               className="inline-flex h-12 items-center justify-center border border-white/30 px-5 font-mono text-[11px] uppercase tracking-[0.16em] text-offwhite transition-colors hover:border-acid hover:text-acid"
             >
-              Request a date
+              Send a brief
             </Link>
           </div>
         </div>

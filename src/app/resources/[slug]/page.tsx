@@ -128,7 +128,7 @@ export default function ArticlePage({ params }: Params) {
             <BreadcrumbTrail
               items={[
                 { name: 'GATEZERO', path: '/' },
-                { name: 'Field notes', path: '/resources' },
+                { name: 'Playbook', path: '/resources' },
                 { name: article.category, path: '/resources' },
               ]}
             />
@@ -167,13 +167,13 @@ export default function ArticlePage({ params }: Params) {
                   <p className="font-sans text-base font-bold uppercase tracking-[-0.01em] text-offwhite">
                     Want this run for you?
                   </p>
-                  <p className="mt-1 text-[13px] text-industrial">Send a date and we will do the work.</p>
+                  <p className="mt-1 text-[13px] text-industrial">Send a brief and we will do the work.</p>
                 </div>
                 <Link
-                  href="/book"
+                  href="/brief"
                   className="inline-flex h-11 items-center justify-center border border-acid bg-acid px-4 font-mono text-[10px] uppercase tracking-[0.16em] text-void transition-colors hover:bg-void hover:text-acid"
                 >
-                  Request a date ↗
+                  Send a brief ↗
                 </Link>
               </div>
 
@@ -238,7 +238,7 @@ export default function ArticlePage({ params }: Params) {
           },
           breadcrumbSchema([
             { name: 'GATEZERO', path: '/' },
-            { name: 'Field notes', path: '/resources' },
+            { name: 'Playbook', path: '/resources' },
             { name: article.title, path: `/resources/${article.slug}` },
           ]),
         ]}

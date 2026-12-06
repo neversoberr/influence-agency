@@ -4,30 +4,30 @@ import { site } from '@/lib/site';
 
 const columns = [
   {
-    title: 'Bookings',
+    title: 'Work with us',
     links: [
       { href: '/services', label: 'Services' },
       { href: '/pricing', label: 'Rates' },
-      { href: '/roster', label: 'Roster' },
-      { href: '/book', label: 'Request a date' },
+      { href: '/creators', label: 'Creator roster' },
+      { href: '/brief', label: 'Send a brief' },
       { href: '/contact', label: 'Contact desk' },
     ],
   },
   {
-    title: 'Artists',
+    title: 'Creators',
     links: [
-      { href: '/for-artists', label: 'How it works' },
-      { href: '/artists/apply', label: 'Apply to the roster' },
-      { href: '/artists/join', label: 'Artist sign-up' },
-      { href: '/for-artists#faq', label: 'Artist FAQ' },
+      { href: '/for-creators', label: 'How it works' },
+      { href: '/creators/apply', label: 'Apply to the roster' },
+      { href: '/creators/join', label: 'Creator sign-up' },
+      { href: '/for-creators#faq', label: 'Creator FAQ' },
     ],
   },
   {
     title: 'Studio',
     links: [
       { href: '/about', label: 'About' },
-      { href: '/resources', label: 'Field notes' },
-      { href: '/genres/hard-techno', label: 'Genres' },
+      { href: '/resources', label: 'Playbook' },
+      { href: '/niches/beauty', label: 'Niches' },
       { href: '/login', label: 'Client login' },
     ],
   },
@@ -37,7 +37,7 @@ const columns = [
       { href: '/legal/privacy', label: 'Privacy' },
       { href: '/legal/terms', label: 'Terms' },
       { href: '/legal/cookies', label: 'Cookies' },
-      { href: '/legal/artist-terms', label: 'Artist terms' },
+      { href: '/legal/creator-terms', label: 'Creator terms' },
       { href: '/legal/disclosure', label: 'Disclosure' },
     ],
   },
@@ -50,8 +50,8 @@ export function SiteFooter() {
         <div className="lg:col-span-2">
           <Logo />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-industrial">
-            Booking, management and campaigns for underground artists. One invoice, one point of
-            contact, thirty-day payouts.
+            Influencer marketing, run properly. Vetted creators, managed campaigns, content reviewed
+            before it goes out, one consolidated invoice.
           </p>
           <div className="mt-6 space-y-1.5 font-mono text-[11px] uppercase tracking-[0.14em]">
             <a href={`mailto:${site.email}`} className="block text-industrial hover:text-acid">
@@ -87,7 +87,7 @@ export function SiteFooter() {
           </p>
           <p className="max-w-xl normal-case tracking-normal">
             Figures on this site are product rules or illustrative examples, not promises of
-            results. Every booking is priced and contracted individually.
+            results. Every campaign is priced and contracted individually.
           </p>
         </div>
       </div>

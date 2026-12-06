@@ -2,23 +2,20 @@ export const AGENCY_COMMISSION_RATE = 0.2;
 export const PAYMENT_TERMS_DAYS = 30;
 export const INVOICE_PREFIX = 'INV';
 
-export const genres = [
-  'Hard Techno',
-  'Acid',
-  'Electro',
-  'Breakbeat',
-  'Jungle',
-  'Dub Techno',
-  'Industrial',
-  'Ambient',
-  'Hyperpop',
-  'Bass',
-  'Trance',
-  'Experimental',
+export const niches = [
+  'Beauty',
+  'Fashion',
+  'Fitness & Wellbeing',
+  'Food & Drink',
+  'Home & Interiors',
+  'Tech',
+  'Gaming',
+  'Travel',
+  'Parenting',
+  'Money & Finance',
+  'Sustainability',
+  'Entertainment',
 ] as const;
-
-/** Retained alias while legacy dashboard code catches up. */
-export const niches = genres;
 
 export const platformLabels: Record<string, string> = {
   INSTAGRAM: 'Instagram',
@@ -37,7 +34,7 @@ export function commissionFor(creatorSpend: number) {
 export function lineItemsFor(creatorSpend: number) {
   const commission = commissionFor(creatorSpend);
   return [
-    { description: 'Artist fees', amount: creatorSpend },
+    { description: 'Creator fees', amount: creatorSpend },
     { description: `Agency commission (${AGENCY_COMMISSION_RATE * 100}%)`, amount: commission },
   ];
 }

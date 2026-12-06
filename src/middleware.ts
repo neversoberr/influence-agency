@@ -14,9 +14,9 @@ export default withAuth({
       if (demoMode) return true;
       const path = req.nextUrl.pathname;
       if (path.startsWith('/admin')) return token?.role === 'ADMIN';
-      if (path.startsWith('/clients/dashboard')) return token?.role === 'BRAND' || token?.role === 'ADMIN';
-      if (path.startsWith('/artists/dashboard')) {
-        return token?.role === 'CREATOR' || token?.role === 'INFLUENCER' || token?.role === 'ADMIN';
+      if (path.startsWith('/brands/dashboard')) return token?.role === 'BRAND' || token?.role === 'ADMIN';
+      if (path.startsWith('/influencer/dashboard')) {
+        return token?.role === 'INFLUENCER' || token?.role === 'CREATOR' || token?.role === 'ADMIN';
       }
       return Boolean(token);
     },
@@ -24,5 +24,5 @@ export default withAuth({
 });
 
 export const config = {
-  matcher: ['/admin/:path*', '/clients/dashboard/:path*', '/artists/dashboard/:path*'],
+  matcher: ['/admin/:path*', '/brands/dashboard/:path*', '/influencer/dashboard/:path*'],
 };

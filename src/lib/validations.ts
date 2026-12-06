@@ -62,31 +62,31 @@ export const briefSchema = z.object({
   profileId: z.string().optional(),
 });
 
-/** Inbound booking-desk request (promoter / venue / brand). */
-export const bookingRequestSchema = z.object({
+/** Inbound campaign brief (brand / agency). */
+export const campaignBriefSchema = z.object({
   name: z.string().min(2, 'Tell us who you are').max(120),
   email: z.string().email('A working email is required'),
   company: z.string().max(160).optional().or(z.literal('')),
-  message: z.string().min(20, 'A little more detail, 20 characters minimum').max(4000),
+  website: z.string().max(300).optional().or(z.literal('')),
+  message: z.string().min(20, 'A little more detail, 20 characters minimum').max(6000),
   budget: z.string().min(1, 'Select a budget range').max(60),
-  genre: z.string().max(60).optional().or(z.literal('')),
-  artist: z.string().max(60).optional().or(z.literal('')),
-  capacity: z.union([z.string(), z.number()]).optional(),
-  date: z.string().optional().or(z.literal('')),
+  objective: z.string().max(60).optional().or(z.literal('')),
+  niche: z.string().max(60).optional().or(z.literal('')),
+  creator: z.string().max(60).optional().or(z.literal('')),
   consent: z.union([z.boolean(), z.literal('on')]).optional(),
 });
 
-/** Artist roster application. */
-export const artistApplicationSchema = z.object({
-  name: z.string().min(1, 'Artist name is required').max(120),
+/** Creator roster application. */
+export const creatorApplicationSchema = z.object({
+  name: z.string().min(1, 'Your name is required').max(120),
   email: z.string().email('A working email is required'),
-  genre: z.string().min(1, 'Pick a primary genre').max(60),
+  niche: z.string().min(1, 'Pick a primary niche').max(60),
   city: z.string().min(2, 'Where are you based?').max(120),
   platforms: z.array(z.string()).min(1, 'Add at least one platform'),
-  draw: z.union([z.string(), z.number()]).optional(),
-  link: z.string().url('A set or profile link is required').max(300),
+  audience: z.union([z.string(), z.number()]).optional(),
+  link: z.string().url('A profile or portfolio link is required').max(300),
   bio: z.string().min(40, 'At least 40 characters').max(2000),
-  feeMin: z.union([z.string(), z.number()]).optional(),
+  rateMin: z.union([z.string(), z.number()]).optional(),
   consent: z.union([z.boolean(), z.literal('on')]).optional(),
 });
 
@@ -108,5 +108,5 @@ export const applySchema = z.object({
 export type BriefInput = z.infer<typeof briefSchema>;
 export type ApplyInput = z.infer<typeof applySchema>;
 export type RegisterInput = z.infer<typeof registerSchema>;
-export type BookingRequestInput = z.infer<typeof bookingRequestSchema>;
-export type ArtistApplicationInput = z.infer<typeof artistApplicationSchema>;
+export type CampaignBriefInput = z.infer<typeof campaignBriefSchema>;
+export type CreatorApplicationInput = z.infer<typeof creatorApplicationSchema>;

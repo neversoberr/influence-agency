@@ -14,43 +14,43 @@ export const legalDocs: LegalDoc[] = [
   {
     slug: 'terms',
     title: 'Terms of service',
-    summary: 'The terms on which promoters, venues, brands, artists and visitors may use GATEZERO.',
+    summary: 'The terms on which brands, creators and visitors may use GATEZERO.',
     updated: '2026-12-01',
     sections: [
       { heading: 'About these terms', body: [DRAFT_NOTE] },
       {
         heading: '1. Who we are',
         body: [
-          'GATEZERO Ltd ("GATEZERO", "we", "us") operates an artist booking desk, management agency and campaign platform for underground electronic artists. These terms apply to every person or organisation using the platform or the desk ("you").',
+          'GATEZERO Ltd ("GATEZERO", "we", "us") operates an influencer marketing agency and creator campaign platform. These terms apply to every person or organisation using the platform or the desk ("you").',
         ],
       },
       {
         heading: '2. Accounts',
         body: [
-          'You must provide accurate information when creating an account and keep your credentials secure. You are responsible for activity under your account. We may suspend an account that breaches these terms, misrepresents an artist\'s draw or audience, or interferes with the platform.',
+          'You must provide accurate information when creating an account and keep your credentials secure. You are responsible for activity under your account. We may suspend an account that breaches these terms, misrepresents a creator\'s audience, or interferes with the platform.',
         ],
       },
       {
         heading: '3. The service',
         body: [
-          'We provide artist booking, management, campaign management, production, ticketing support, rights clearance, contracting, invoicing and reporting, as described on our services page. The scope of each engagement is set out in the applicable booking confirmation, statement of work or master agreement.',
-          'We act as principal when contracting artists on your behalf unless expressly agreed otherwise in writing. This means you contract with GATEZERO, and we contract each artist.',
+          'We provide creator sourcing, campaign management, UGC production, paid amplification, measurement and compliance support, as described on our services page. The scope of each engagement is set out in the applicable brief confirmation, statement of work or master agreement.',
+          'We act as principal when contracting creators on your behalf unless expressly agreed otherwise in writing. This means you contract with GATEZERO, and we contract each creator.',
         ],
       },
       {
         heading: '4. Fees, commission and payment',
         body: [
-          'Fees comprise artist fees, travel and rider costs, agency commission and, where applicable, a monthly plan fee. Each line is itemised separately on every invoice.',
-          'Commission is charged to the booker. It is never deducted from an artist fee.',
-          'Our standard payment terms are 30 days from invoice date unless otherwise agreed. Late payment may delay artist payment and may incur statutory interest.',
+          'Fees comprise creator fees, usage and amplification costs, agency commission and, where applicable, a monthly plan fee. Each line is itemised separately on every invoice.',
+          'Commission is charged to the brand. It is never deducted from a creator fee.',
+          'Our standard payment terms are 30 days from invoice date unless otherwise agreed. Late payment may delay creator payment and may incur statutory interest.',
           'All amounts are exclusive of VAT, which is charged where applicable.',
         ],
       },
       {
         heading: '5. Confirmation, holds and cancellation',
         body: [
-          'A date is held, not confirmed, until a signed contract and any agreed deposit are in place. Holds expire automatically at the stated date unless extended in writing.',
-          'Cancellation terms, including any deposit treatment and travel already incurred, are set out in the booking contract for each date.',
+          'A creator is held, not booked, until a signed contract and any agreed deposit are in place. Holds expire automatically at the stated date unless extended in writing.',
+          'Cancellation terms, including any deposit treatment and costs already incurred, are set out in the campaign contract for each engagement.',
         ],
       },
       {
@@ -63,14 +63,14 @@ export const legalDocs: LegalDoc[] = [
       {
         heading: '7. Usage, sync and exclusivity rights',
         body: [
-          'Usage, sync, whitelisting and paid amplification rights are licensed only where agreed in writing, for a stated period and territory. Filming a set does not grant commercial usage rights.',
-          'Exclusivity and radius clauses must be agreed in writing, time-limited, and reflected in the artist fee.',
+          'Usage, whitelisting and paid amplification rights are licensed only where agreed in writing, for a stated period and territory. An organic post does not grant paid media rights.',
+          'Category exclusivity must be agreed in writing, time-limited, and reflected in the creator fee.',
         ],
       },
       {
         heading: '8. Conduct and safety',
         body: [
-          'We may decline or end an engagement where an artist or booker behaves in a way that puts staff, artists or audiences at risk, including harassment, discrimination or failure to meet agreed safety requirements at a venue.',
+          'We may decline or end an engagement where a creator or brand behaves in a way that puts staff, creators or audiences at risk, including harassment, discrimination or brand-unsafe content.',
         ],
       },
       {
@@ -85,22 +85,22 @@ export const legalDocs: LegalDoc[] = [
       },
       {
         heading: '11. Contact',
-        body: ['Questions about these terms: bookings@gatezero.co.'],
+        body: ['Questions about these terms: campaigns@gatezero.co.'],
       },
     ],
   },
   {
     slug: 'privacy',
     title: 'Privacy policy',
-    summary: 'What personal data we collect from bookers, artists and visitors, and how we use it.',
+    summary: 'What personal data we collect from brands, creators and visitors, and how we use it.',
     updated: '2026-12-01',
     sections: [
       { heading: 'About this policy', body: [DRAFT_NOTE] },
       {
         heading: '1. Data we collect',
         body: [
-          'Booking enquiries: your name, email, organisation, venue or event details, budget range, and the message you send.',
-          'Artist applications: artist name, contact email, city, genre, platform handles, audience figures, fee range and the link you submit.',
+          'Campaign briefs: your name, email, organisation, campaign details, budget range, and the message you send.',
+          'Creator applications: name, contact email, city, niche, platform handles, audience figures, rate range and the link you submit.',
           'Accounts: name, email, hashed password, role, and activity within the workspace.',
           'Technical: IP address, browser and device information, and pages visited, collected through server logs and analytics.',
         ],
@@ -108,15 +108,15 @@ export const legalDocs: LegalDoc[] = [
       {
         heading: '2. Why we use it',
         body: [
-          'To respond to enquiries, build shortlists, issue contracts and invoices, pay artists, run campaigns, prevent fraud, and meet legal and accounting obligations.',
+          'To respond to briefs, build shortlists, issue contracts and invoices, pay creators, run campaigns, prevent fraud, and meet legal and accounting obligations.',
           'Where we rely on legitimate interests for analytics or marketing, you can object at any time.',
         ],
       },
       {
         heading: '3. Who we share it with',
         body: [
-          'Artists and their representatives, where necessary to progress a booking you have requested.',
-          'Venues or promoters, where you are an artist and a booking requires it.',
+          'Creators and their representatives, where necessary to progress a campaign you have briefed.',
+          'Brands, where you are a creator and a campaign requires it.',
           'Service providers who process data on our behalf under contract: hosting, payments, email and analytics.',
           'Professional advisers, and authorities where legally required.',
         ],
@@ -124,7 +124,7 @@ export const legalDocs: LegalDoc[] = [
       {
         heading: '4. Retention',
         body: [
-          'Enquiries that do not become bookings are deleted after 24 months. Contract, invoice and payment records are kept for six years to meet accounting requirements. Applications that are declined are deleted after 12 months unless you ask us to keep them.',
+          'Briefs that do not become campaigns are deleted after 24 months. Contract, invoice and payment records are kept for six years to meet accounting requirements. Applications that are declined are deleted after 12 months unless you ask us to keep them.',
         ],
       },
       {
@@ -184,45 +184,45 @@ export const legalDocs: LegalDoc[] = [
     ],
   },
   {
-    slug: 'artist-terms',
-    title: 'Artist terms',
-    summary: 'The terms that apply when you apply to the roster, accept a date or take a campaign.',
+    slug: 'creator-terms',
+    title: 'Creator terms',
+    summary: 'The terms that apply when you apply to the roster or accept a campaign.',
     updated: '2026-12-01',
     sections: [
       { heading: 'About these terms', body: [DRAFT_NOTE] },
       {
         heading: '1. Joining the roster',
         body: [
-          'Listing is free and non-exclusive unless a separate exclusivity term is agreed in writing. We review applications on recorded sets, draw and ticket history, professionalism and audience authenticity, and may decline or remove a listing.',
+          'Listing is free and non-exclusive unless a separate exclusivity term is agreed in writing. We review applications on audience authenticity, content quality, past campaign reliability and brand safety, and may decline or remove a listing.',
         ],
       },
       {
-        heading: '2. Accurate draw and audience data',
+        heading: '2. Accurate audience data',
         body: [
-          'You must not purchase followers, engagement or plays, and must not misrepresent audience size, geography, engagement or attendance. If we find inflated figures, the listing is removed and outstanding obligations may be cancelled.',
-          'We may ask for ticket or platform data to verify a claim. Refusal to provide it is normally treated as a decline.',
+          'You must not purchase followers, engagement or views, and must not misrepresent audience size, geography or engagement. If we find inflated figures, the listing is removed and outstanding campaign obligations may be cancelled.',
+          'We may ask for platform or campaign data to verify a claim. Refusal to provide it is normally treated as a decline.',
         ],
       },
       {
         heading: '3. Fees and payment',
         body: [
-          'You set a fee range and a floor. We negotiate within that range and will not agree a fee below your floor without your written agreement.',
-          'Commission is charged to the booker and is not deducted from your fee. Your quoted fee is what you are paid.',
-          'Payment is made within 30 days of the performance date, subject to valid invoicing details being supplied.',
+          'You set a rate range and a floor. We negotiate within that range and will not agree a rate below your floor without your written agreement.',
+          'Commission is charged to the brand and is not deducted from your fee. Your quoted rate is what you are paid.',
+          'Payment is made within 30 days of content approval, subject to valid invoicing details being supplied.',
         ],
       },
       {
         heading: '4. Acceptance, holds and cancellation',
         body: [
-          'We will not confirm a date on your behalf without your approval of the fee, set length, slot, rider and travel. A confirmed date is contractually binding once signed.',
-          'If you cancel a confirmed date outside the agreed terms, the cancellation fee in the contract applies and future bookings may be affected.',
+          'We will not confirm a campaign on your behalf without your approval of the fee, deliverables, usage rights and exclusivity. A confirmed campaign is contractually binding once signed.',
+          'If you cancel a confirmed campaign outside the agreed terms, the cancellation fee in the contract applies and future campaigns may be affected.',
         ],
       },
       {
-        heading: '5. Performance and conduct',
+        heading: '5. Delivery and conduct',
         body: [
-          'You are expected to arrive for the agreed soundcheck, play the agreed set length and slot, and meet the technical requirements in the rider.',
-          'Harassment, discrimination or behaviour that puts staff or audiences at risk will end the engagement.',
+          'You are expected to deliver the agreed formats and counts by the agreed dates, and to meet the brand-safety and disclosure requirements in the contract.',
+          'Harassment, discrimination, undisclosed promotion or brand-unsafe content will end the engagement.',
         ],
       },
       {
@@ -235,14 +235,14 @@ export const legalDocs: LegalDoc[] = [
       {
         heading: '7. Usage, sync and exclusivity',
         body: [
-          'Usage and sync rights are granted only as specified in the booking or campaign contract, with a stated period and territory. Filming does not grant the booker commercial rights by default.',
+          'Usage and whitelisting rights are granted only as specified in the campaign contract, with a stated period and territory. An organic post does not grant paid media rights by default.',
           'Any exclusivity or radius clause must be agreed in writing, time-limited, and reflected in your fee.',
         ],
       },
       {
         heading: '8. Leaving the roster',
         body: [
-          'You can leave at any time by written notice. Dates and campaigns already contracted must be completed or cancelled on the agreed terms.',
+          'You can leave at any time by written notice. Campaigns already contracted must be completed or cancelled on the agreed terms.',
         ],
       },
     ],
@@ -273,9 +273,9 @@ export const legalDocs: LegalDoc[] = [
         ],
       },
       {
-        heading: '4. Live and event integration',
+        heading: '4. Gifted and seeded product',
         body: [
-          'Where a brand is integrated into a live set, the brand presence must be identifiable at the event and in any promotional material for it. Do not present a sponsored night as independent programming.',
+          'Gifted and seeded product still requires clear disclosure where there is any expectation of content, and must not be presented as an independent recommendation.',
         ],
       },
       {
@@ -287,7 +287,7 @@ export const legalDocs: LegalDoc[] = [
       {
         heading: '6. Enforcement',
         body: [
-          'Disclosure is checked at content review. Content that is not compliant will not be approved for publication, and repeated failures may end an artist\'s listing or a booker\'s engagement.',
+          'Disclosure is checked at content review. Content that is not compliant will not be approved for publication, and repeated failures may end a creator\'s listing or a brand engagement.',
         ],
       },
     ],

@@ -10,9 +10,9 @@ import { JsonLd } from '@/components/seo/json-ld';
 import { formatDateLong } from '@/lib/utils';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Field notes — booking, fees, vetting and measurement',
+  title: 'Playbook — booking, fees, vetting and measurement',
   description:
-    'Practical guides from the desk: booking request templates, artist fee cards, fake draw checks, campaign measurement, rights and disclosure.',
+    'Practical guides from the desk: campaign brief templates, creator rate cards, fake audience checks, measurement, rights and disclosure.',
   path: '/resources',
 });
 
@@ -25,21 +25,21 @@ export default function ResourcesPage() {
       <main id="main">
         <div className="border-b border-white/15">
           <div className="gz-container py-5">
-            <BreadcrumbTrail items={[{ name: 'GATEZERO', path: '/' }, { name: 'Field notes', path: '/resources' }]} />
+            <BreadcrumbTrail items={[{ name: 'GATEZERO', path: '/' }, { name: 'Playbook', path: '/resources' }]} />
           </div>
         </div>
 
         <section className="border-b border-white/15">
           <div className="gz-container py-12 lg:py-16">
-            <p className="gz-label-acid">GZ_FIELD_NOTES / {String(articles.length).padStart(2, '0')} ENTRIES</p>
+            <p className="gz-label-acid">GZ_PLAYBOOK / {String(articles.length).padStart(2, '0')} ENTRIES</p>
             <h1 className="gz-display mt-5 text-[clamp(2.5rem,7.5vw,5.5rem)] text-offwhite">
-              FIELD
+              THE
               <br />
-              NOTES<span className="text-acid">.</span>
+              PLAYBOOK<span className="text-acid">.</span>
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-industrial sm:text-lg">
-              Everything we wish promoters and artists knew before the first email. Written from live
-              nights and live invoices, not theory.
+              Everything we wish brands and creators knew before the first email. Written from live
+              campaigns and live invoices, not theory.
             </p>
           </div>
         </section>
@@ -92,8 +92,8 @@ export default function ResourcesPage() {
                 </ul>
                 <p className="mt-5 text-[13px] leading-relaxed text-industrial">
                   Need a template rather than a read?{' '}
-                  <Link href="/book" className="gz-link-underline text-offwhite">
-                    The booking form is the template
+                  <Link href="/brief" className="gz-link-underline text-offwhite">
+                    The brief form is the template
                   </Link>
                   .
                 </p>
@@ -137,13 +137,13 @@ export default function ResourcesPage() {
           </div>
         </section>
 
-        <Marquee items={['FIELD NOTES', 'BOOKING', 'FEES', 'VETTING', 'RIGHTS', 'MEASUREMENT']} ariaLabel="Field notes topics" />
+        <Marquee items={['PLAYBOOK', 'BRIEFS', 'RATES', 'VETTING', 'RIGHTS', 'MEASUREMENT']} ariaLabel="Playbook topics" />
       </main>
       <SiteFooter />
       <JsonLd
         data={breadcrumbSchema([
           { name: 'GATEZERO', path: '/' },
-          { name: 'Field notes', path: '/resources' },
+          { name: 'Playbook', path: '/resources' },
         ])}
       />
     </>

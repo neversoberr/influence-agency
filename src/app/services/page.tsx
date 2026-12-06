@@ -8,11 +8,11 @@ import { breadcrumbSchema, pageMetadata, serviceSchema } from '@/lib/seo';
 import { JsonLd } from '@/components/seo/json-ld';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Services — booking, management, campaigns, production, ticketing, rights',
+  title: 'Services — sourcing, campaigns, UGC, amplification, measurement, compliance',
   description:
-    'Six services for underground artists and the people who book them: booking, management, campaigns, production, ticketing and rights clearance. Contracted and invoiced properly.',
+    'Six services for brands and creators: creator sourcing, campaign management, UGC production, paid amplification, measurement and compliance. Contracted and invoiced properly.',
   path: '/services',
-  keywords: ['artist booking service', 'music management', 'warehouse event production', 'sync licensing'],
+  keywords: ['influencer marketing services', 'UGC production', 'paid amplification', 'creator sourcing'],
 });
 
 export default function ServicesPage() {
@@ -39,7 +39,7 @@ export default function ServicesPage() {
             </h1>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-industrial sm:text-lg">
               Six services, one contract, one invoice. Take the whole thing or the one you are missing.
-              Everything below is run by people who go to the nights.
+              Everything below is run by people who ship campaigns.
             </p>
             <nav aria-label="Jump to service" className="mt-7 flex flex-wrap gap-2">
               {services.map((s) => (
@@ -92,10 +92,10 @@ export default function ServicesPage() {
 
                   <div className="mt-4 flex flex-wrap gap-2">
                     <Link
-                      href={service.slug === 'booking' ? '/book' : '/contact'}
+                      href={service.slug === 'sourcing' ? '/brief' : '/contact'}
                       className="inline-flex h-11 items-center border border-acid bg-acid px-4 font-mono text-[10px] uppercase tracking-[0.16em] text-void transition-colors duration-fast hover:bg-void hover:text-acid"
                     >
-                      {service.slug === 'booking' ? 'Request a date' : 'Enquire'} ↗
+                      {service.slug === 'sourcing' ? 'Send a brief' : 'Enquire'} ↗
                     </Link>
                     <a
                       href={`mailto:${site.email}?subject=${encodeURIComponent(service.title)}`}
@@ -115,8 +115,8 @@ export default function ServicesPage() {
             <div>
               <h2 className="gz-display text-[clamp(1.75rem,4.5vw,3.25rem)]">NEED MORE THAN ONE?</h2>
               <p className="mt-3 max-w-md font-mono text-[11px] uppercase leading-relaxed tracking-[0.12em] text-void/70">
-                Most clients combine booking + production, or campaigns + rights. Bundled in one
-                contract and one invoice.
+                Most clients combine sourcing + campaigns, or UGC + amplification. Bundled in one contract
+                and one invoice.
               </p>
             </div>
             <Link

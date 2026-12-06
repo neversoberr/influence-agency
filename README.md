@@ -1,11 +1,11 @@
 # GATEZERO
 
-**Booking, management and campaigns for underground artists.**
+**Influencer marketing, run like an agency, not a marketplace.**
 
-A one-stop platform for the underground electronic scene: a vetted artist roster, a booking desk
-that contracts and invoices properly, and a workspace where bookers and artists see the same
-numbers. Brands and promoters book DJs, producers and live acts; artists get listed free, approve
-every date, and are paid within thirty days.
+A one-stop platform for influencer marketing: a vetted creator roster, a campaign desk that
+contracts and invoices properly, and a workspace where brands and creators see the same numbers.
+Brands brief campaigns against real creators; creators list free, approve every deliverable, and
+are paid within thirty days.
 
 Built with Next.js 14 (App Router), React 18, Prisma 6 + PostgreSQL, NextAuth, Stripe and Tailwind.
 
@@ -42,23 +42,23 @@ Component classes live in `src/app/globals.css` (`.gz-container`, `.gz-section`,
 
 | Surface | Routes | Notes |
 |---|---|---|
-| Marketing site | `/`, `/about`, `/services`, `/pricing`, `/for-bookers`, `/for-artists`, `/faq`, `/contact` | Statically rendered, JSON-LD on every page |
-| Roster + SEO | `/roster`, `/roster/[id]`, `/genres/[genre]`, `/platforms/[platform]` | 12 artists, 12 genre pages, 7 platform pages |
-| Lead capture | `/book`, `/artists/apply`, `/artists/join`, `/register` | zod-validated, persisted and/or forwarded to `LEADS_WEBHOOK_URL` |
-| Editorial | `/resources`, `/resources/[slug]` | 6 long-form field notes |
-| Legal | `/legal/[slug]` | Terms, privacy, cookies, artist terms, disclosure |
-| Booker workspace | `/clients/dashboard` (+ `campaigns`, `deliverables`, `invoices`) | Dates, contracts, asset queue, itemised invoices |
-| Artist workspace | `/artists/dashboard` (+ `deliverables`, `payouts`) | Dates, assets owed, payout ledger |
-| Admin | `/admin` | Requests, applications, finance |
-| Machine-readable | `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest`, `/api/health`, `/api/roster` | |
+| Marketing site | `/`, `/about`, `/services`, `/pricing`, `/for-brands`, `/for-creators`, `/faq`, `/contact` | Statically rendered, JSON-LD on every page |
+| Roster + SEO | `/creators`, `/creators/[id]`, `/niches/[niche]`, `/platforms/[platform]` | 12 creators, 12 niche pages, 7 platform pages |
+| Lead capture | `/brief`, `/creators/apply`, `/creators/join`, `/register` | zod-validated, persisted and/or forwarded to `LEADS_WEBHOOK_URL` |
+| Editorial | `/resources`, `/resources/[slug]` | 6 long-form playbook entries |
+| Legal | `/legal/[slug]` | Terms, privacy, cookies, creator terms, disclosure |
+| Brand workspace | `/brands/dashboard` (+ `campaigns`, `deliverables`, `invoices`) | Campaigns, contracts, asset queue, itemised invoices |
+| Creator workspace | `/influencer/dashboard` (+ `deliverables`, `payouts`) | Campaigns, assets owed, payout ledger |
+| Admin | `/admin` | Briefs, applications, finance |
+| Machine-readable | `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest`, `/api/health`, `/api/briefs`, `/api/creators/apply` | |
 
 ### Commercial rules (single source of truth: `src/lib/site.ts`)
 
-- Artists are **free** to list — no sign-up, listing or exclusivity fee.
-- **20% commission**, charged to the booker, never deducted from the artist fee.
-- Booker plans: **Open gate £0**, **Night shift £499/mo**, **Residency £1,499/mo**.
-- **30-day** artist payout terms; one consolidated invoice per booking.
-- No booking minimum on the free plan.
+- Creators are **free** to list — no sign-up, listing or exclusivity fee.
+- **20% commission**, charged to the brand, never deducted from the creator fee.
+- Brand plans: **Open gate £0**, **Always on £499/mo**, **Programme £1,499/mo**.
+- **30-day** creator payout terms; one consolidated invoice per campaign.
+- No minimum spend on the free plan.
 
 Every figure on the site resolves from `site.ts`, `roster.ts` or the pricing rules above — change
 it there and the pages follow.
@@ -74,7 +74,7 @@ npm run db:push && npm run db:seed
 npm run dev
 ```
 
-`npm run build` produces a fully static marketing site (75 pages); the workspaces are
+`npm run build` produces a fully static marketing site; the workspaces are
 `force-dynamic` and `noindex`.
 
 ### Demo mode
@@ -83,7 +83,7 @@ Without `DATABASE_URL` the site still runs. Workspaces render illustrative recor
 `src/lib/demo.ts` behind a **demo data** banner, and `src/middleware.ts` leaves workspace routes
 open so they can be explored. The booking and application APIs validate, forward to
 `LEADS_WEBHOOK_URL` if set, and return `{ ok: true, persisted: false }`. Set `DATABASE_URL` and the
-same code paths become real: requests persist to `Brief`, applications to `Profile`, and
+same code paths become real: briefs persist to `Brief`, applications to `Profile`, and
 role-based protection switches back on.
 
 ### Seeded accounts
@@ -91,8 +91,8 @@ role-based protection switches back on.
 | Role | Email | Password |
 |---|---|---|
 | Admin | `admin@gatezero.co` | `password123` |
-| Booker | `booker@tunnels.example` | `password123` |
-| Artist | `artist@gatezero.co` | `password123` |
+| Brand | `brand@nocturne.example` | `password123` |
+| Creator | `creator@gatezero.co` | `password123` |
 
 ---
 
@@ -104,14 +104,14 @@ role-based protection switches back on.
 | `NEXTAUTH_SECRET` | yes (prod) | JWT signing |
 | `NEXTAUTH_URL` | yes (prod) | Canonical auth callback URL |
 | `NEXT_PUBLIC_SITE_URL` | recommended | Absolute URLs in metadata, sitemap, JSON-LD |
-| `LEADS_WEBHOOK_URL` | optional | Forward booking requests and applications to a CRM/Slack |
+| `LEADS_WEBHOOK_URL` | optional | Forward campaign briefs and creator applications to a CRM/Slack |
 | `STRIPE_SECRET_KEY` / `STRIPE_WEBHOOK_SECRET` | optional | Plan billing |
 
 ---
 
 ## Honesty rules for content
 
-The roster names, draw figures, quotes and case-study numbers in this repo are **illustrative placeholders**.
+The roster names, audience figures, quotes and case-study numbers in this repo are **illustrative placeholders**.
 Do not present them as real clients, real sales or verified results. Replace `src/lib/roster.ts`,
 `testimonials` and `proofPoints` in `src/lib/site.ts` with attributable data before launch — and
 never invent a number in its place.
@@ -122,11 +122,11 @@ never invent a number in its place.
 
 ```
 src/
-  app/                    routes (marketing, roster, workspaces, APIs)
+  app/                    routes (marketing, creators, workspaces, APIs)
   components/
     site/                 header, footer, logo, marquee, breadcrumb
-    roster/               artist card, filters
-    forms/                booking, application, register
+    creators/             creator card, roster filters
+    forms/                brief, application, register
     dashboard/            workspace shell, stats, status chips
     ui/                   button, badge, card, input, table, form
     seo/                  JSON-LD injector

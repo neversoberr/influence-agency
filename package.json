@@ -2,7 +2,7 @@
   "name": "gatezero",
   "version": "1.0.0",
   "private": true,
-  "description": "GATEZERO — artist booking desk and talent agency for underground electronic culture",
+  "description": "GATEZERO — influencer marketing agency and managed creator campaign platform",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

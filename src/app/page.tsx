@@ -5,8 +5,8 @@ import { SiteFooter } from '@/components/site/footer';
 import { Marquee } from '@/components/site/marquee';
 import { Badge } from '@/components/ui/badge';
 import {
-  artistSteps,
-  bookerSteps,
+  brandSteps,
+  creatorSteps,
   differentiators,
   faqs,
   manifesto,
@@ -16,27 +16,27 @@ import {
   services,
   site,
 } from '@/lib/site';
-import { demoRoster } from '@/lib/roster';
+import { demoCreators } from '@/lib/roster';
 import { faqSchema, pageMetadata, productSchema, serviceSchema } from '@/lib/seo';
 import { JsonLd } from '@/components/seo/json-ld';
-import { formatCount, formatFee } from '@/lib/utils';
+import { formatCount, formatMoney } from '@/lib/utils';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Underground artist booking & management',
+  title: 'Influencer marketing agency & campaign platform',
   description:
-    'GATEZERO books, manages and runs campaigns for underground electronic artists. Vetted roster of DJs and producers, contracted bookings, one consolidated invoice, thirty-day artist payouts.',
+    'GATEZERO runs influencer campaigns for brands: vetted creators, shortlists in 48 hours, content reviewed before publication, one consolidated invoice and 30-day creator payouts.',
   path: '/',
   keywords: [
-    'underground artist booking agency',
-    'hard techno booking agency',
-    'DJ booking agency UK',
-    'electronic music talent agency',
-    'underground music management',
+    'influencer marketing agency',
+    'creator campaign management',
+    'influencer platform UK',
+    'UGC agency',
+    'influencer shortlist',
   ],
 });
 
 export default function HomePage() {
-  const featured = demoRoster.filter((a) => a.availability).slice(0, 4);
+  const featured = demoCreators.filter((c) => c.availability).slice(0, 4);
 
   return (
     <>
@@ -52,32 +52,32 @@ export default function HomePage() {
           <div className="gz-container relative grid gap-10 py-12 lg:grid-cols-[1.45fr_1fr] lg:items-end lg:py-16">
             <div>
               <div className="flex flex-wrap items-center gap-3">
-                <Badge variant="acid">BOOKINGS OPEN</Badge>
+                <Badge variant="acid">BRIEFS OPEN</Badge>
                 <span className="gz-label">GZ_001 / EST. LONDON</span>
               </div>
 
               <h1 className="gz-display mt-6 text-[clamp(2.75rem,8.4vw,7rem)] text-offwhite">
-                BOOK
+                CREATOR
                 <br />
-                THE
+                MARKETING
                 <br />
-                <span className="text-acid">UNDER</span>
+                <span className="text-acid">WITHOUT</span>
                 <br />
-                GROUND<span className="text-acid">.</span>
+                THE GUESS<span className="text-acid">.</span>
               </h1>
 
               <div className="mt-8 grid gap-6 border-t border-white/15 pt-6 sm:grid-cols-2">
                 <p className="text-base leading-relaxed text-industrial sm:text-lg">
-                  {site.name} is a booking desk and management agency for underground electronic
-                  artists. Vetted DJs, producers and live acts — contracted, invoiced and paid
-                  properly.
+                  {site.name} is an influencer marketing agency and campaign platform. Vetted
+                  creators, shortlists in 48 hours, content reviewed before it goes out — and one
+                  invoice at the end.
                 </p>
                 <ul className="space-y-2">
                   {[
                     'Shortlist in 48 hours',
-                    'One invoice per night',
-                    'Artists paid in 30 days',
-                    'Rights agreed in writing',
+                    'One invoice per campaign',
+                    'Creators paid in 30 days',
+                    'Usage rights in writing',
                   ].map((item) => (
                     <li key={item} className="flex items-baseline gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-offwhite">
                       <span className="text-acid">▸</span>
@@ -89,16 +89,16 @@ export default function HomePage() {
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link
-                  href="/book"
+                  href="/brief"
                   className="group inline-flex h-14 items-center justify-between gap-6 border border-acid bg-acid px-6 font-mono text-xs uppercase tracking-[0.18em] text-void transition-colors duration-fast hover:bg-void hover:text-acid"
                 >
-                  Request a date
+                  Send a brief
                   <span aria-hidden="true" className="transition-transform duration-fast group-hover:translate-x-1 group-hover:-translate-y-1">
                     ↗
                   </span>
                 </Link>
                 <Link
-                  href="/roster"
+                  href="/creators"
                   className="inline-flex h-14 items-center justify-center border border-white/30 px-6 font-mono text-xs uppercase tracking-[0.18em] text-offwhite transition-colors duration-fast hover:border-acid hover:text-acid"
                 >
                   View the roster
@@ -117,11 +117,11 @@ export default function HomePage() {
               </div>
               <dl className="divide-y divide-white/10">
                 {[
-                  ['ARTISTS ON ROSTER', String(demoRoster.length).padStart(2, '0')],
-                  ['GENRES COVERED', '12'],
+                  ['CREATORS ON ROSTER', String(demoCreators.length).padStart(2, '0')],
+                  ['NICHES COVERED', '12'],
                   ['SHORTLIST TURNAROUND', '48H'],
-                  ['INVOICE PER BOOKING', '01'],
-                  ['ARTIST PAYOUT TERMS', '30D'],
+                  ['INVOICE PER CAMPAIGN', '01'],
+                  ['CREATOR PAYOUT TERMS', '30D'],
                 ].map(([label, value]) => (
                   <div key={label} className="flex items-baseline justify-between gap-4 px-4 py-3">
                     <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-concrete">{label}</dt>
@@ -133,7 +133,7 @@ export default function HomePage() {
                 <p className="font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em] text-industrial">
                   {site.address}
                   <br />
-                  <span className="text-concrete">BOOKINGS@GATEZERO.CO</span>
+                  <span className="text-concrete">CAMPAIGNS@GATEZERO.CO</span>
                 </p>
               </div>
             </aside>
@@ -151,7 +151,7 @@ export default function HomePage() {
           <div className="gz-container relative grid gap-8 py-14 lg:grid-cols-[1fr_auto] lg:items-end lg:py-20">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-void/70">
-                GZ_001 — DESIGN DNA
+                GZ_001 — HOW WE WORK
               </p>
               <h2 className="gz-display mt-4 text-[clamp(2rem,6.4vw,5rem)]">
                 {manifesto.map((line) => (
@@ -166,7 +166,7 @@ export default function HomePage() {
                 ['VISUAL', 'INDUSTRIAL BRUTALISM'],
                 ['COLOUR', 'ACID × VOID'],
                 ['TYPE', 'SANS × MONO'],
-                ['ENERGY', 'RAW × UNDERGROUND'],
+                ['ENERGY', 'RAW × DIRECT'],
               ].map(([k, v]) => (
                 <div key={k}>
                   <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-void/60">{k}</p>
@@ -202,28 +202,28 @@ export default function HomePage() {
                 <span className="text-concrete">One gate.</span>
               </h2>
               <p className="max-w-sm text-sm leading-relaxed text-industrial">
-                Promoters and brands book from the roster. Artists join it. Both sides get a
-                contract, a schedule and a real invoice.
+                Brands brief campaigns. Creators take them. Both sides get a contract, a schedule and
+                a real invoice.
               </p>
             </div>
 
             <div className="mt-10 grid gap-px border border-white/15 bg-white/15 lg:grid-cols-2">
               {[
                 {
-                  href: '/for-bookers',
+                  href: '/for-brands',
                   num: '01',
-                  label: 'FOR PROMOTERS, VENUES & BRANDS',
+                  label: 'FOR BRANDS & AGENCIES',
                   title: 'SHORTLIST IN 48H',
-                  body: 'One request: date, capacity, budget, sound. You get available artists with fees, riders and recent sets — then a contract.',
-                  points: ['Vetted roster', 'Contracted dates', 'One invoice'],
-                  cta: 'How booking works',
+                  body: 'One brief: objective, audience, platforms, budget. You get matched creators with rates and audience data — then a contract.',
+                  points: ['Vetted creators', 'Content review', 'One invoice'],
+                  cta: 'How campaigns work',
                 },
                 {
-                  href: '/for-artists',
+                  href: '/for-creators',
                   num: '02',
-                  label: 'FOR ARTISTS, DJS & PRODUCERS',
-                  title: 'FEE STAYS YOURS',
-                  body: 'Get listed free, get matched to dates that fit your sound, and get paid within thirty days. Commission is charged to the booker.',
+                  label: 'FOR CREATORS & UGC MAKERS',
+                  title: 'RATE STAYS YOURS',
+                  body: 'Get listed free, get briefed on work that fits your audience, and get paid within thirty days. Commission is charged to the brand.',
                   points: ['No listing fee', 'No exclusivity', '30-day payout'],
                   cta: 'How representation works',
                 },
@@ -266,24 +266,24 @@ export default function HomePage() {
                 <h2 className="gz-h2 mt-3">Bookable this quarter</h2>
               </div>
               <Link
-                href="/roster"
+                href="/creators"
                 className="font-mono text-[11px] uppercase tracking-[0.16em] text-offwhite transition-colors hover:text-acid"
               >
-                All {demoRoster.length} artists ↗
+                All {demoCreators.length} creators ↗
               </Link>
             </div>
 
             <div className="mt-8 grid gap-px border border-white/15 bg-white/15 sm:grid-cols-2 lg:grid-cols-4">
-              {featured.map((artist) => (
+              {featured.map((creator) => (
                 <Link
-                  key={artist.id}
-                  href={`/roster/${artist.id}`}
+                  key={creator.id}
+                  href={`/creators/${creator.id}`}
                   className="group flex flex-col bg-void p-5 transition-colors duration-fast hover:bg-white/[0.04]"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-[10px] tracking-[0.14em] text-concrete">{artist.code}</span>
+                    <span className="font-mono text-[10px] tracking-[0.14em] text-concrete">{creator.code}</span>
                     <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-acid">
-                      {artist.availability ? 'AVAILABLE' : 'ON HOLD'}
+                      {creator.availability ? 'AVAILABLE' : 'ON HOLD'}
                     </span>
                   </div>
 
@@ -295,23 +295,23 @@ export default function HomePage() {
                       aria-hidden="true"
                     />
                     <span className="absolute inset-0 flex items-center justify-center font-sans text-[clamp(2rem,4vw,3rem)] font-black tracking-[-0.05em] text-white/[0.14] transition-transform duration-300 group-hover:scale-105">
-                      {artist.name.slice(0, 2)}
+                      {creator.name.slice(0, 2)}
                     </span>
                     <span className="absolute bottom-0 left-0 border-t border-r border-white/15 bg-void px-2 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-industrial">
-                      {artist.genre}
+                      {creator.niche}
                     </span>
                   </div>
 
                   <h3 className="mt-4 font-sans text-lg font-black uppercase leading-none tracking-[-0.02em] text-offwhite group-hover:text-acid">
-                    {artist.name}
+                    {creator.name}
                   </h3>
                   <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-concrete">
-                    {artist.city} · DRAW {formatCount(artist.draw)}
+                    {creator.city} · {formatCount(creator.followers)}
                   </p>
 
                   <div className="mt-4 flex items-end justify-between border-t border-white/15 pt-3">
                     <span className="font-mono text-[11px] tracking-[0.06em] text-offwhite">
-                      {formatFee(artist.feeMin, artist.feeMax)}
+                      {formatMoney(creator.rateMin)}–{formatMoney(creator.rateMax)}
                     </span>
                     <span aria-hidden="true" className="font-mono text-xs text-acid transition-transform duration-fast group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                       ↗
@@ -334,8 +334,8 @@ export default function HomePage() {
                 we actually do
               </h2>
               <p className="mt-4 max-w-sm text-sm leading-relaxed text-industrial">
-                No strategy decks. Booking, management, campaigns, production, ticketing and rights —
-                all run by people who go to the nights.
+                No strategy decks. Sourcing, campaigns, UGC, paid amplification, measurement and
+                compliance — run by people who ship the work.
               </p>
               <Link
                 href="/services"
@@ -374,8 +374,8 @@ export default function HomePage() {
         <section className="gz-section border-t border-white/15">
           <div className="gz-container grid gap-12 lg:grid-cols-2">
             {[
-              { title: 'PROMOTERS / BOOKERS', steps: bookerSteps, href: '/for-bookers', cta: 'Booking process' },
-              { title: 'ARTISTS / PRODUCERS', steps: artistSteps, href: '/for-artists', cta: 'Representation process' },
+              { title: 'BRANDS / AGENCIES', steps: brandSteps, href: '/for-brands', cta: 'Campaign process' },
+              { title: 'CREATORS / UGC MAKERS', steps: creatorSteps, href: '/for-creators', cta: 'Creator process' },
             ].map((group) => (
               <div key={group.title}>
                 <h2 className="gz-label-acid">{group.title}</h2>
@@ -502,7 +502,7 @@ export default function HomePage() {
               ))}
             </div>
             <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.14em] text-concrete">
-              ARTIST FEES + 20% COMMISSION BILLED SEPARATELY · ITEMISED ON EVERY INVOICE
+              CREATOR FEES + 20% COMMISSION BILLED SEPARATELY · ITEMISED ON EVERY INVOICE
             </p>
           </div>
         </section>
@@ -512,7 +512,7 @@ export default function HomePage() {
           <div className="gz-container grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
             <div>
               <p className="gz-label-acid">GZ_FAQ</p>
-              <h2 className="gz-h2 mt-3">Asked at the door</h2>
+              <h2 className="gz-h2 mt-3">Asked before the kickoff</h2>
               <p className="mt-4 max-w-sm text-sm leading-relaxed text-industrial">
                 Still unclear? Email{' '}
                 <a href={`mailto:${site.email}`} className="gz-link-underline text-offwhite">
@@ -553,26 +553,26 @@ export default function HomePage() {
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-void/70">GZ_END</p>
               <h2 className="gz-display mt-3 text-[clamp(2rem,6vw,4.5rem)]">
-                BUILT FOR THE
+                BUILT FOR
                 <br />
-                UNDERGROUND.
+                THE BRIEF.
               </h2>
               <p className="mt-4 max-w-md font-mono text-[11px] uppercase leading-relaxed tracking-[0.12em] text-void/70">
-                NOT MADE TO FIT IN. SEND A DATE, A BUDGET AND A SOUND.
+                OBJECTIVE, AUDIENCE, BUDGET. SEND IT AND WE WILL SHORTLIST.
               </p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row">
               <Link
-                href="/book"
+                href="/brief"
                 className="group inline-flex h-14 items-center justify-between gap-8 border border-void bg-void px-6 font-mono text-xs uppercase tracking-[0.18em] text-acid transition-colors duration-fast hover:bg-transparent hover:text-void"
               >
-                Get access
+                Send a brief
                 <span aria-hidden="true" className="transition-transform duration-fast group-hover:translate-x-1 group-hover:-translate-y-1">
                   ↗
                 </span>
               </Link>
               <Link
-                href="/artists/apply"
+                href="/creators/apply"
                 className="inline-flex h-14 items-center justify-center border border-void/40 px-6 font-mono text-xs uppercase tracking-[0.18em] text-void transition-colors duration-fast hover:border-void hover:bg-void hover:text-acid"
               >
                 Join the roster

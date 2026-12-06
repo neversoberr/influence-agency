@@ -3,9 +3,9 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { SiteHeader } from '@/components/site/header';
 import { SiteFooter } from '@/components/site/footer';
-import { ArtistCard } from '@/components/roster/artist-card';
+import { CreatorCard } from '@/components/creators/creator-card';
 import { BreadcrumbTrail } from '@/components/site/breadcrumb';
-import { demoRoster, platformContent, rosterPlatforms } from '@/lib/roster';
+import { demoCreators, platformContent, rosterPlatforms } from '@/lib/roster';
 import { breadcrumbSchema, pageMetadata } from '@/lib/seo';
 import { JsonLd } from '@/components/seo/json-ld';
 import { formatCount } from '@/lib/utils';
@@ -22,18 +22,18 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: Params): Metadata {
   const platform = platformFromSlug(params.platform);
   if (!platform) {
-    return pageMetadata({ title: 'Platform not found', description: '', path: '/roster', noIndex: true });
+    return pageMetadata({ title: 'Platform not found', description: '', path: '/creators', noIndex: true });
   }
-  const artists = demoRoster.filter((a) => a.platforms.some((p) => p.platform === platform));
-  const reach = artists.reduce(
-    (sum, a) => sum + (a.platforms.find((p) => p.platform === platform)?.followers ?? 0),
+  const creators = demoCreators.filter((c) => c.platforms.some((p) => p.platform === platform));
+  const reach = creators.reduce(
+    (sum, c) => sum + (c.platforms.find((p) => p.platform === platform)?.followers ?? 0),
     0
   );
   return pageMetadata({
-    title: `${platform} for underground artists — reach and formats`,
-    description: `${artists.length} roster artists with ${formatCount(
+    title: `${platform} influencers — reach and formats`,
+    description: `${creators.length} roster creators with ${formatCount(
       reach
-    )} followers on ${platform}. See the formats that move tickets, or request a date.`,
+    )} followers on ${platform}. See the formats that convert, or send a brief.`,
     path: `/platforms/${params.platform}`,
   });
 }
@@ -42,12 +42,15 @@ export default function PlatformPage({ params }: Params) {
   const platform = platformFromSlug(params.platform);
   if (!platform) notFound();
 
-  const artists = demoRoster.filter((a) => a.platforms.some((p) => p.platform === platform));
+  const creators = demoCreators.filter((c) => c.platforms.some((p) => p.platform === platform));
   const content = platformContent[platform];
-  const reach = artists.reduce(
-    (sum, a) => sum + (a.platforms.find((p) => p.platform === platform)?.followers ?? 0),
+  const reach = creators.reduce(
+    (sum, c) => sum + (c.platforms.find((p) => p.platform === platform)?.followers ?? 0),
     0
   );
+  const engagement =
+    creators.reduce((s, c) => s + (c.platforms.find((p) => p.platform === platform)?.engagement ?? 0), 0) /
+    Math.max(creators.length, 1);
 
   return (
     <>
@@ -58,7 +61,7 @@ export default function PlatformPage({ params }: Params) {
             <BreadcrumbTrail
               items={[
                 { name: 'GATEZERO', path: '/' },
-                { name: 'Roster', path: '/roster' },
+                { name: 'Creators', path: '/creators' },
                 { name: platform, path: `/platforms/${params.platform}` },
               ]}
             />
@@ -67,7 +70,7 @@ export default function PlatformPage({ params }: Params) {
 
         <section className="border-b border-white/15">
           <div className="gz-container py-10 lg:py-14">
-            <p className="gz-label-acid">GZ_PLATFORM / {String(artists.length).padStart(2, '0')} ARTISTS</p>
+            <p className="gz-label-acid">GZ_PLATFORM / {String(creators.length).padStart(2, '0')} CREATORS</p>
             <h1 className="gz-display mt-4 text-[clamp(2.5rem,8vw,5.5rem)] text-offwhite">
               {platform.toUpperCase()}
               <span className="text-acid">.</span>
@@ -84,10 +87,10 @@ export default function PlatformPage({ params }: Params) {
 
             <dl className="mt-8 grid grid-cols-2 gap-px border border-white/15 bg-white/15 sm:grid-cols-4">
               {[
-                ['ARTISTS', String(artists.length).padStart(2, '0')],
+                ['CREATORS', String(creators.length).padStart(2, '0')],
                 ['FOLLOWERS', formatCount(reach)],
                 ['FORMATS', String(content?.formats.length ?? 0).padStart(2, '0')],
-                ['AVG ENGAGEMENT', `${(artists.reduce((s, a) => s + a.engagement, 0) / Math.max(artists.length, 1)).toFixed(1)}%`],
+                ['AVG ENGAGEMENT', `${engagement.toFixed(1)}%`],
               ].map(([label, value]) => (
                 <div key={label} className="bg-void p-4">
                   <dt className="font-mono text-[9px] uppercase tracking-[0.16em] text-concrete">{label}</dt>
@@ -100,11 +103,11 @@ export default function PlatformPage({ params }: Params) {
 
         <section className="gz-container grid gap-10 py-10 lg:grid-cols-[1.5fr_1fr]">
           <div>
-            <h2 className="gz-label-acid">GZ_ARTISTS_ON_{platform.toUpperCase().replace(/[^A-Z]/g, '_')}</h2>
+            <h2 className="gz-label-acid">GZ_CREATORS_ON_{platform.toUpperCase().replace(/[^A-Z]/g, '_')}</h2>
             <div className="mt-4 grid gap-px border border-white/15 bg-white/15 sm:grid-cols-2">
-              {artists.map((artist) => (
-                <div key={artist.id} className="bg-void">
-                  <ArtistCard artist={artist} />
+              {creators.map((creator) => (
+                <div key={creator.id} className="bg-void">
+                  <CreatorCard creator={creator} />
                 </div>
               ))}
             </div>
@@ -133,13 +136,14 @@ export default function PlatformPage({ params }: Params) {
                 Need {platform} assets?
               </p>
               <p className="mt-1.5 text-[13px] leading-relaxed text-void/80">
-                Announcement clips, artist portraits and set cuts — produced and delivered ready to post.
+                Our UGC studio produces creator-made video and stills you own outright, licensed and
+                delivered ready for paid social.
               </p>
               <Link
-                href="/services#production"
+                href="/services#ugc"
                 className="mt-4 inline-flex h-11 items-center border border-void bg-void px-4 font-mono text-[10px] uppercase tracking-[0.16em] text-acid transition-colors hover:bg-transparent hover:text-void"
               >
-                Production services ↗
+                UGC studio ↗
               </Link>
             </div>
           </aside>
@@ -149,7 +153,7 @@ export default function PlatformPage({ params }: Params) {
       <JsonLd
         data={breadcrumbSchema([
           { name: 'GATEZERO', path: '/' },
-          { name: 'Roster', path: '/roster' },
+          { name: 'Creators', path: '/creators' },
           { name: platform, path: `/platforms/${params.platform}` },
         ])}
       />

@@ -6,9 +6,9 @@ import { cn } from '@/lib/utils';
 export type NavItem = { href: string; label: string; badge?: string };
 
 const roleLabel: Record<string, string> = {
-  BRAND: 'BOOKER WORKSPACE',
-  INFLUENCER: 'ARTIST WORKSPACE',
-  CREATOR: 'ARTIST WORKSPACE',
+  BRAND: 'BRAND WORKSPACE',
+  INFLUENCER: 'CREATOR WORKSPACE',
+  CREATOR: 'CREATOR WORKSPACE',
   ADMIN: 'DESK ADMIN',
 };
 

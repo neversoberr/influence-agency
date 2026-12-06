@@ -20,10 +20,10 @@ async function main() {
 
   // Create a brand user
   const brandUser = await prisma.user.upsert({
-    where: { email: 'booker@tunnels.example' },
+    where: { email: 'brand@nocturne.example' },
     update: {},
     create: {
-      email: 'booker@tunnels.example',
+      email: 'brand@nocturne.example',
       password: passwordHash,
       name: 'Jordan Lee',
       role: 'BRAND',
@@ -33,21 +33,21 @@ async function main() {
   await prisma.brand.create({
     data: {
       userId: brandUser.id,
-      companyName: 'Tunnels Arch',
-      website: 'https://tunnels.example',
-      industry: 'Venue / promoter',
+      companyName: 'NOCTURNE',
+      website: 'https://nocturne.example',
+      industry: 'Beauty & personal care',
       contactName: 'Jordan Lee',
       phone: '+44 20 7946 0000',
-      address: '1 Bowerman Drive, Beaverton, OR 97005',
+      address: '12 Hoxton Square, London N1 6NT',
     },
   });
 
   // Create an influencer user
   const influencerUser = await prisma.user.upsert({
-    where: { email: 'artist@gatezero.co' },
+    where: { email: 'creator@gatezero.co' },
     update: {},
     create: {
-      email: 'artist@gatezero.co',
+      email: 'creator@gatezero.co',
       password: passwordHash,
       name: 'Maya Rodriguez',
       role: 'INFLUENCER',
@@ -59,7 +59,7 @@ async function main() {
       userId: influencerUser.id,
       stageName: 'MayaStyle',
       realName: 'Maya Rodriguez',
-      email: 'artist@gatezero.co',
+      email: 'creator@gatezero.co',
       phone: '+1-555-0199',
       bio: 'Fashion and lifestyle content creator based in Los Angeles. Sharing daily outfits, styling tips, and travel adventures.',
       location: 'Los Angeles, CA',
@@ -156,8 +156,8 @@ async function main() {
 
   console.log('GATEZERO seed data created.');
   console.log('Admin: admin@gatezero.co / password123');
-  console.log('Booker: booker@tunnels.example / password123');
-  console.log('Artist: artist@gatezero.co / password123');
+  console.log('Brand: brand@nocturne.example / password123');
+  console.log('Creator: creator@gatezero.co / password123');
 }
 
 main()

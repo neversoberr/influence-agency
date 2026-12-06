@@ -3,35 +3,35 @@ import type { Metadata } from 'next';
 import { SiteHeader } from '@/components/site/header';
 import { SiteFooter } from '@/components/site/footer';
 import { BreadcrumbTrail } from '@/components/site/breadcrumb';
-import { artistPlan, commission, faqs, plans, site } from '@/lib/site';
+import { creatorPlan, commission, faqs, plans, site } from '@/lib/site';
 import { breadcrumbSchema, faqSchema, pageMetadata, productSchema } from '@/lib/seo';
 import { JsonLd } from '@/components/seo/json-ld';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Rates — plans, commission and artist payouts',
+  title: 'Rates — plans, commission and creator payouts',
   description:
-    'Transparent rates: free to browse and book, £499 and £1,499 monthly plans for promoters and brands, 20% commission charged to the booker, artists paid in 30 days.',
+    'Transparent rates: free to browse and brief, £499 and £1,499 monthly plans for brands and agencies, 20% commission charged to the brand, creators paid in 30 days.',
   path: '/pricing',
-  keywords: ['DJ booking fees', 'artist agency commission', 'talent agency pricing'],
+  keywords: ['influencer agency fees', 'creator commission', 'influencer marketing pricing'],
 });
 
 const feeRows = [
-  ['Artist fee', 'Agreed per date with the artist', 'Paid to the artist in full within 30 days'],
-  ['Agency commission', '20% of artist fee', 'Charged to the booker, itemised on the invoice'],
-  ['Travel', 'At cost, quoted up front', 'Trains, flights, transfers, overnight'],
-  ['Rider / backline', 'At cost, quoted up front', 'Booth gear, monitors, hospitality per the rider'],
+  ['Creator fee', 'Agreed per deliverable with the creator', 'Paid to the creator in full within 30 days'],
+  ['Agency commission', '20% of creator fee', 'Charged to the brand, itemised on the invoice'],
+  ['Usage rights', '10–25% of creator fee', 'Organic, paid media or perpetual — priced per term'],
+  ['Paid amplification', '10–20% of creator fee', 'Whitelisting and media buying, quoted separately'],
   ['Plan fee', '£0 / £499 / £1,499 per month', 'Only where a monthly plan is in place'],
 ];
 
 const included = [
   'Availability checks against the roster and wider network',
-  'Fee negotiation within the artist floor and ceiling',
+  'Rate negotiation within the creator floor and ceiling',
   'Contract drafting and issuance',
-  'Rider and tech spec coordination',
-  'Travel booking and confirmation',
-  'Artist payout processing on 30-day terms',
-  'One consolidated invoice per booking',
-  'Announcement assets and set links',
+  'Usage, whitelisting and exclusivity terms',
+  'Content review and revision handling',
+  'Creator payout processing on 30-day terms',
+  'One consolidated invoice per campaign',
+  'Tracking links, promo codes and reporting',
 ];
 
 export default function PricingPage() {
@@ -56,7 +56,7 @@ export default function PricingPage() {
               THE <span className="text-acid">WALL.</span>
             </h1>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-industrial sm:text-lg">
-              {commission.agency * 100}% commission, charged to the booker. Artists are never charged
+              {commission.agency * 100}% commission, charged to the brand. Creators are never charged
               a listing fee and commission is never taken out of their fee. No minimum spend.
             </p>
           </div>
@@ -67,10 +67,10 @@ export default function PricingPage() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="gz-label-acid">GZ_PLANS / 03</p>
-              <h2 className="gz-h2 mt-3">Booker plans</h2>
+              <h2 className="gz-h2 mt-3">Brand plans</h2>
             </div>
             <p className="max-w-xs font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em] text-concrete">
-              Monthly plans, cancel with 30 days notice. Booking commission applies on every plan.
+              Monthly plans, cancel with 30 days notice. Campaign commission applies on every plan.
             </p>
           </div>
 
@@ -162,15 +162,15 @@ export default function PricingPage() {
           </div>
         </section>
 
-        {/* Artists */}
+        {/* Creators */}
         <section className="gz-container py-10 lg:py-14">
           <div className="grid gap-px border border-white/15 bg-white/15 lg:grid-cols-2">
             <div className="bg-void p-6 sm:p-8">
-              <p className="gz-label-acid">GZ_ARTISTS</p>
-              <h2 className="gz-h2 mt-3">{artistPlan.name}</h2>
-              <p className="mt-4 text-sm leading-relaxed text-industrial">{artistPlan.summary}</p>
+              <p className="gz-label-acid">GZ_CREATORS</p>
+              <h2 className="gz-h2 mt-3">{creatorPlan.name}</h2>
+              <p className="mt-4 text-sm leading-relaxed text-industrial">{creatorPlan.summary}</p>
               <ul className="mt-5 space-y-2 border-t border-white/15 pt-4">
-                {artistPlan.points.map((p) => (
+                {creatorPlan.points.map((p) => (
                   <li key={p} className="flex items-start gap-2 text-[13px] text-industrial">
                     <span className="text-acid">▸</span>
                     {p}
@@ -178,10 +178,10 @@ export default function PricingPage() {
                 ))}
               </ul>
               <p className="mt-5 border-l-2 border-acid pl-3 font-mono text-[10px] uppercase leading-relaxed tracking-[0.12em] text-offwhite">
-                {artistPlan.commissionNote}
+                {creatorPlan.commissionNote}
               </p>
               <Link
-                href="/artists/apply"
+                href="/creators/apply"
                 className="mt-6 inline-flex h-12 items-center border border-acid bg-acid px-5 font-mono text-[11px] uppercase tracking-[0.16em] text-void transition-colors hover:bg-void hover:text-acid"
               >
                 Apply to the roster ↗
@@ -249,10 +249,10 @@ export default function PricingPage() {
               </p>
             </div>
             <Link
-              href="/book"
+              href="/brief"
               className="inline-flex h-12 shrink-0 items-center border border-void bg-void px-5 font-mono text-[11px] uppercase tracking-[0.16em] text-acid transition-colors hover:bg-transparent hover:text-void"
             >
-              Send a date ↗
+              Send a brief ↗
             </Link>
           </div>
         </section>

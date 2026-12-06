@@ -6,12 +6,12 @@ import { BreadcrumbTrail } from '@/components/site/breadcrumb';
 import { differentiators, proofPoints, site } from '@/lib/site';
 import { breadcrumbSchema, pageMetadata } from '@/lib/seo';
 import { JsonLd } from '@/components/seo/json-ld';
-import { demoRoster, rosterGenres } from '@/lib/roster';
+import { demoCreators, rosterNiches } from '@/lib/roster';
 
 export const metadata: Metadata = pageMetadata({
   title: 'About GATEZERO',
   description:
-    'GATEZERO is a booking desk and management agency for underground electronic artists: vetted roster, contracted dates, one invoice, thirty-day payouts, rights in writing.',
+    'GATEZERO is an influencer marketing agency and campaign platform: vetted creators, managed campaigns, content review, one invoice, thirty-day creator payouts.',
   path: '/about',
 });
 
@@ -19,31 +19,31 @@ const principles = [
   {
     code: 'GZ_P01',
     title: 'The roster is vetted, not scraped',
-    body: 'Artists are checked on recorded sets, draw and ticket history before listing. Inflated numbers are the most common reason an application is declined, however good the mix is.',
+    body: 'Creators are checked on audience authenticity, engagement quality and campaign history before listing. Inflated numbers are the most common reason an application is declined, however good the content looks.',
   },
   {
     code: 'GZ_P02',
     title: 'Commission is disclosed in writing',
-    body: 'Every invoice itemises artist fees, travel, rider and agency commission separately. Bookers always know what the artist was paid.',
+    body: 'Every invoice itemises creator fees, usage and agency commission separately. Brands always know what the creator was paid.',
   },
   {
     code: 'GZ_P03',
-    title: 'Artists are paid in thirty days',
-    body: 'Payout terms are contractual, tracked in the workspace and visible to the artist. Late payment is the fastest way to lose the good ones.',
+    title: 'Creators are paid in thirty days',
+    body: 'Payout terms are contractual, tracked in the workspace and visible to the creator. Late payment is the fastest way to lose the good ones.',
   },
   {
     code: 'GZ_P04',
-    title: 'We say no to dates that will not work',
-    body: 'If a budget cannot carry the artist you want, you hear it before the announcement, not at the door.',
+    title: 'We say no to briefs that will not work',
+    body: 'If a budget cannot deliver the objective, you hear it before the campaign, not in the post-mortem.',
   },
 ];
 
 const timeline = [
-  { year: '2019', title: 'First night', body: 'A basement, a borrowed rig and a line-up run out of a group chat.' },
-  { year: '2021', title: 'The desk', body: 'Promoters kept asking who to book. The desk became a full-time job.' },
-  { year: '2023', title: 'The roster', body: 'Vetting formalised: draw data, ticket history and references, not follower counts.' },
-  { year: '2025', title: 'The platform', body: 'Bookings, contracts, deliverables and payouts moved into one workspace.' },
-  { year: '2026', title: 'Always on', body: 'Residency programmes for promoters and brands running regular programming.' },
+  { year: '2019', title: 'First campaign', body: 'A skincare launch, six creators and a spreadsheet that broke.' },
+  { year: '2021', title: 'The desk', body: 'Brands kept asking which creators were worth it. The desk became a full-time job.' },
+  { year: '2023', title: 'The roster', body: 'Vetting formalised: audience data, engagement quality and references, not follower counts.' },
+  { year: '2025', title: 'The platform', body: 'Briefs, contracts, deliverables and payouts moved into one workspace.' },
+  { year: '2026', title: 'Always on', body: 'Always-on programmes for brands and agencies running regular campaigns.' },
 ];
 
 export default function AboutPage() {
@@ -64,20 +64,20 @@ export default function AboutPage() {
             <h1 className="gz-display mt-5 max-w-4xl text-[clamp(2.5rem,7.5vw,5.5rem)] text-offwhite">
               AN AGENCY FOR
               <br />
-              THE PEOPLE
+              THE WORK
               <br />
-              IN THE <span className="text-acid">ROOM.</span>
+              BEHIND THE <span className="text-acid">POST.</span>
             </h1>
             <div className="mt-8 grid gap-6 border-t border-white/15 pt-6 lg:grid-cols-2">
               <p className="text-base leading-relaxed text-industrial sm:text-lg">
-                {site.name} started as a night. It became a desk because promoters kept asking who
-                to book and artists kept asking who would answer the email. Today we book, manage and
-                run campaigns for underground electronic artists across the UK and EU.
+                {site.name} started as a side project for one brand launch. It became a desk because brands kept
+                asking which creators were worth the fee and creators kept asking who would answer the
+                email. Today we run influencer campaigns across the UK and EU.
               </p>
               <p className="text-base leading-relaxed text-industrial">
-                We are not a directory and not a marketplace. We contract every artist, invoice every
-                booker and pay on thirty-day terms — which means somebody is accountable when the
-                date goes wrong.
+                We are not a directory and not a marketplace. We contract every creator, invoice every
+                brand and pay on thirty-day terms — which means somebody is accountable when the
+                campaign goes sideways.
               </p>
             </div>
           </div>
@@ -86,10 +86,10 @@ export default function AboutPage() {
         <section className="border-b border-white/15">
           <div className="gz-container grid grid-cols-2 divide-white/15 sm:grid-cols-4 sm:divide-x">
             {[
-              { code: 'GZ_A1', value: String(demoRoster.length).padStart(2, '0'), label: 'Artists on roster' },
-              { code: 'GZ_A2', value: String(rosterGenres.length).padStart(2, '0'), label: 'Genres covered' },
+              { code: 'GZ_A1', value: String(demoCreators.length).padStart(2, '0'), label: 'Creators on roster' },
+              { code: 'GZ_A2', value: String(rosterNiches.length).padStart(2, '0'), label: 'Niches covered' },
               { code: 'GZ_A3', value: '02', label: 'Markets: UK + EU' },
-              { code: 'GZ_A4', value: '30D', label: 'Artist payout terms' },
+              { code: 'GZ_A4', value: '30D', label: 'Creator payout terms' },
             ].map((s) => (
               <div key={s.code} className="border-b border-white/15 py-6 sm:border-b-0 sm:px-5 sm:first:pl-0">
                 <p className="font-mono text-[10px] tracking-[0.16em] text-concrete">{s.code}</p>
@@ -187,18 +187,18 @@ export default function AboutPage() {
                 THE GATE.
               </h2>
               <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-void/70">
-                BOOKINGS@GATEZERO.CO · EU + UK
+                CAMPAIGNS@GATEZERO.CO · UK + EU
               </p>
             </div>
             <div className="flex flex-col gap-2 sm:flex-row">
               <Link
-                href="/book"
+                href="/brief"
                 className="inline-flex h-12 items-center justify-center border border-void bg-void px-5 font-mono text-[11px] uppercase tracking-[0.16em] text-acid transition-colors hover:bg-transparent hover:text-void"
               >
-                Request a date
+                Send a brief
               </Link>
               <Link
-                href="/artists/apply"
+                href="/creators/apply"
                 className="inline-flex h-12 items-center justify-center border border-void/40 px-5 font-mono text-[11px] uppercase tracking-[0.16em] text-void transition-colors hover:border-void"
               >
                 Join the roster
